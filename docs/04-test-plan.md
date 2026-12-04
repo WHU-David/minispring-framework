@@ -16,7 +16,7 @@
 - JDK 21（本机 21.0.8）
 - Maven 3.9+
 - 全量：`mvn clean verify`
-- 定向：`mvn -pl minispring-tests -Dtest=类名#方法名 test`
+- 定向：`mvn -pl minispring-tests -am -Dtest=类名#方法名 "-Dsurefire.failIfNoSpecifiedTests=false" test`
 - 测试框架：JUnit 5；需要 mock final `LegacySmsClient` 时用 Mockito。
 
 ## 3. T01–T18
@@ -42,6 +42,8 @@
 | T17 | 业务 | 短信适配器调用 `pushText` 一次；`true/false` 正确映射 | D | 未开始 |
 | T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 未开始 |
 
+`B/V/L` 是验收场景，`T/F` 是自动化测试 ID；测试类按 T-ID 归属，测试包共享。场景映射：T14 覆盖 V01–V02；T15/T16 覆盖 L01–L05；T17 覆盖 L07–L08；T18 覆盖 L06。
+
 ## 4. 补充异常测试
 
 | ID | 场景 | 期望 | Owner |
@@ -49,7 +51,7 @@
 | F01 | 重复注册同名 Bean | `DuplicateBeanException`，不覆盖旧定义 | A |
 | F02 | 获取未注册 Bean | `BeanNotFoundException`，消息含名称/类型 | A |
 | F03 | 注册类有多个 public 构造器 | `InvalidBeanDefinitionException`，消息列出构造器 | A |
-| F04 | `close()` 后 `getBean` | `ContainerClosedException` | A |
+| F04 | `close()` 后 `getBean` | `ContainerClosedException` | B |
 | F05 | 无接口类标 `@Monitored` | `ProxyCreationException`，消息说明需接口 | B |
 
 至少选 2 项；本项目计划 5 项全覆盖。
@@ -74,7 +76,7 @@ log-enter -> timer-start -> target -> timer-end -> log-exit -> 原异常
 
 | 日期 | ID | 命令 | 环境 | 结果 | 证据/备注 |
 |---|---|---|---|---|---|
-| 待填 | T01 | `mvn -pl minispring-tests -Dtest=... test` | JDK 21.0.8 / Maven 3.9.16 | 未开始 | 真实输出一行 |
+| 待填 | T01 | `mvn -pl minispring-tests -am -Dtest=... "-Dsurefire.failIfNoSpecifiedTests=false" test` | JDK 21.0.8 / Maven 3.9.16 | 未开始 | 真实输出一行 |
 | 待填 | T14 | `mvn clean verify` | JDK 21.0.8 / Maven 3.9.16 | 未开始 | 真实输出一行 |
 
 当前状态：契约骨架已建立，测试类尚未实现；不得把本表任何“未开始”写成“通过”。

@@ -6,7 +6,7 @@
 
 ## 范围内
 
-- `Scope`、`SingletonScope`、`PrototypeScope`：身份与复用规则。
+- `ScopeType`、`Scope`、`SingletonScope`、`PrototypeScope`：身份与复用规则。
 - `LifecycleManager`：`@Init` 一次、`@Destroy` 逆序一次、异常继续并汇总。
 - `ProxyFactory`、`MethodInvocation`、`ReflectiveMethodInvocation`：JDK 接口代理、每次调用新上下文、`proceed()` 顺序推进、目标只执行一次。
 - `LoggingInterceptor`、`TimingInterceptor`：日志外、计时内；异常路径 `finally`。
@@ -21,7 +21,8 @@
 ## 验收
 
 - T02、T03、T08–T11。
-- F05 无接口却标 `@Monitored`。
+- F04 关闭后获取（独立测试 A 的 Context 关闭语义）、F05 无接口却标 `@Monitored`。
+- 文档：`02` 生命周期/AOP、`05` P02/P04/P05、AOP 时序。
 - 轨迹必须为 `log-enter -> timer-start -> target -> timer-end -> log-exit`；异常路径仍退出。
 
 ## 依赖与交接

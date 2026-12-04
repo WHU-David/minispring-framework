@@ -18,9 +18,9 @@
 
 | 角色 | 责任 |
 |---|---|
-| 组长 | 范围、接口冻结、任务分派、最终评审、总 ZIP 打包 |
+| 组长 | 初始化、规范基线、范围与接口冻结组织、最终评审、总 ZIP 打包；这些职责不计入 A/B/C/D 工作包 |
 | 模块 owner | 本模块设计、代码、测试、文档、答辩讲解；对合并结果负责 |
-| 评审人 | 非作者评审；A↔B、C↔D 互审；检查接口、测试、文档和边界 |
+| 评审人 | 非作者评审；A↔B、C↔D 互审；D 的 metrics 由 A 或 B 复审；检查接口、测试、文档和边界 |
 | 全员 | 任务卡更新、真实测试记录、交叉备份、答辩互问 |
 
 决策规则：
@@ -96,11 +96,11 @@ Definition of Done：
 - 测试命名包含 T-ID，例如 `t04_constructorDependencyIsInjected`。
 - 断言可观察行为：返回值、状态、调用次数、异常类型与消息、轨迹顺序；不要只依赖 `System.out`。
 - 测试必须独立、无顺序依赖、无 `Thread.sleep`、无真实网络/数据库。
-- 统一命令：`mvn clean verify`；定向测试可用 `mvn -pl minispring-tests -Dtest=... test`。
+- 统一命令：`mvn clean verify`；定向测试可用 `mvn -pl minispring-tests -am -Dtest=... "-Dsurefire.failIfNoSpecifiedTests=false" test`。
 
 ## 7. 文档与图
 
-- 统一 ID：`B01–B07`（业务规则）、`V01–V02`（场地场景）、`L01–L08`（借阅场景）、`T01–T18`（测试）、`ADR-00x`（决策）。
+- 统一 ID：`B01–B07`、`V01–V02`、`L01–L08`（验收场景），`T01–T18`、`F01–F05`（自动化测试），`P01–P11`（模式），`ADR-00x`（决策）。
 - `01-architecture.md` 管结构与依赖；`02-behavior-spec.md` 管行为语义；`03-scope-and-acceptance.md` 管范围与验收；`05-pattern-matrix.md` 管模式证据。
 - 单一事实源：同一规则只在一处定义，其他文档引用 ID，不复制整段。
 - 图源使用 PlantUML，放 `docs/diagrams/`；导出 PNG 放 `docs/diagrams/export/`，DOCX 只引用导出图。
@@ -153,7 +153,7 @@ Definition of Done：
 ```markdown
 | 日期 | ID | 命令 | 环境 | 结果 | 证据/备注 |
 |---|---|---|---|---|---|
-| 2026-12-10 | T04 | mvn -pl minispring-tests -Dtest=... test | JDK 21.0.8 / Maven 3.9.16 | PASS | 关键输出一行 |
+| 2026-12-10 | T04 | mvn -pl minispring-tests -am -Dtest=... "-Dsurefire.failIfNoSpecifiedTests=false" test | JDK 21.0.8 / Maven 3.9.16 | PASS | 关键输出一行 |
 ```
 
 ## 附录 D：PR 检查表

@@ -18,7 +18,7 @@ Read `docs/00-project-standards.md`, `docs/02-behavior-spec.md` and `docs/03-sco
 
 ```bash
 mvn clean verify
-mvn -pl minispring-tests test
+mvn -pl minispring-tests -am test
 mvn -pl demo-venue -am exec:java -Dexec.mainClass=edu.course.demo.venue.app.VenueApplication
 mvn -pl demo-library -am exec:java -Dexec.mainClass=edu.course.demo.library.app.LibraryApplication
 ```

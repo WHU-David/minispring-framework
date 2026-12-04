@@ -7,7 +7,7 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-This repository is currently a **contract skeleton**. The public contracts, module structure and project documents are in place; implementations and tests are being filled in. Do not claim that T01–T18 pass until real `mvn clean verify` output has been recorded in `docs/04-test-plan.md`.
+This repository currently contains the module skeleton and core boundary contracts. The `MiniApplicationContext` public signature is frozen in `docs/01-architecture.md` §4.1; implementations and tests are being filled in. Do not claim that T01–T18 pass until real `mvn clean verify` output has been recorded in `docs/04-test-plan.md`.
 
 ## Requirements
 

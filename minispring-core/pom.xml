@@ -31,8 +31,9 @@
                                     <excludes>
                                         <exclude>org.springframework:*</exclude>
                                         <exclude>com.google.inject:*</exclude>
+                                        <exclude>edu.course.minispring:demo-*</exclude>
                                     </excludes>
-                                    <message>minispring-core must not depend on Spring or Guice.</message>
+                                    <message>minispring-core must not depend on Spring, Guice, or any demo module.</message>
                                 </bannedDependencies>
                             </rules>
                         </configuration>

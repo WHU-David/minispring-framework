@@ -9,8 +9,9 @@
 - `demo-venue`：`VenueOperations`、`VenueService`、`VenueStore`、`NoticeSender` 实现、`VenueConfig`、`VenueApplication`。
 - `MetricsBeanFactory`、`BeanAccessStats`：包装 `BeanFactory`，只统计外部 `getBean`。
 - `SmsNoticeAdapter`、`LegacySmsClient` 使用、`NotificationException`、邮件/短信两套 `LibraryConfig`。
-- `minispring-tests/support`、`integration`：记录型通知器、测试 Bean、T14/T18。
-- README、模块依赖图、`03/04/06` 汇总、最终打包清单。
+- `minispring-tests/support`、`integration`：记录型通知器、测试 Bean、T14/T18；D 所属 T12/T13/T17 测试类按 T-ID 放对应层。
+- README、模块依赖图、`03/04/06` 汇总（正文由各 owner 提供）、最终打包清单。
+- 文档：`05` P06/P11、ADR-004；答辩“无侵入统计、短信适配与两个 demo 集成”。
 
 ## 范围外
 
@@ -20,7 +21,7 @@
 
 ## 验收
 
-- T12–T14、T17、T18；L07、L08。
+- T12–T14、T17、T18；覆盖 V01–V02、L06–L08 场景。
 - 场地回执/计数/通知内容正确；统计 `total = success + failed`；`false` 转 `NotificationException`。
 - `mvn clean verify` 在干净环境通过；README 命令可执行；总 ZIP 结构正确。
 

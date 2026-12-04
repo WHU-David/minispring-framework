@@ -54,7 +54,7 @@ minispring-tests -> demo-venue  -> minispring-core
 
 ### minispring-tests
 
-`support` 放测试 Bean、记录型通知器、故障 Bean；`framework` 放 T01–T13；`business` 放 T15–T17 与 L01–L08；`integration` 放 T14、T18；`failure` 放五类异常测试。测试不放在 core/demo 模块内，避免业务模块反向携带测试依赖。
+`support` 放测试 Bean、记录型通知器、故障 Bean；`framework` 放 T01–T13；`business` 放 T15–T17；`integration` 放 T14、T18；`failure` 放 F01–F05。`T/F` 是自动化测试 ID，`B/V/L` 是验收场景；一个 T 可以覆盖多个场景。测试不放在 core/demo 模块内，避免业务模块反向携带测试依赖。
 
 ## 4. 关键接口
 
@@ -72,6 +72,22 @@ minispring-tests -> demo-venue  -> minispring-core
 | `VenueOperations` / `LibraryOperations` | 两个 demo 的对外业务接口 |
 | `NoticeSender` | 两个 demo 各自的边界接口，不共享 |
 | `BorrowSucceededEvent` | 借阅成功事实，通知与审计的共同输入 |
+
+### 4.1 公开 API 冻结清单
+
+`MiniApplicationContext` 是任务书要求的外部入口，阶段二实现；签名先冻结如下，A/B/C/D 以这份清单交接，不在实现时静默改名：
+
+```text
+MiniApplicationContext implements AutoCloseable
+  void register(String name, Class<?> beanClass, ScopeType scopeType)
+  void start()
+  Object getBean(String name)
+  <T> T getBean(Class<T> type)
+  BeanAccessStats getBeanAccessStats()
+  void close()
+```
+
+约束：`register` 只允许在 `NEW` 状态保存 `BeanDefinition`；`start` 只切换状态；`getBean` 才触发创建；`close` 可重复调用。实现类落地前，不创建空壳类，避免“有文件无行为”。
 
 ## 5. 对象管理边界
 

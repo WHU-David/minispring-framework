@@ -8,7 +8,7 @@
 
 - `demo-venue`：`VenueOperations`、`VenueService`、`VenueStore`、`NoticeSender` 实现、`VenueConfig`、`VenueApplication`。
 - `MetricsBeanFactory`、`BeanAccessStats`：包装 `BeanFactory`，只统计外部 `getBean`。
-- `SmsNoticeAdapter`、`LegacySmsClient` 使用、`NotificationException`、邮件/短信两套 `LibraryConfig`。
+- `demo-library` 的 `NoticeSender` 接口、邮件实现、`SmsNoticeAdapter`、`LegacySmsClient` 使用、`NotificationException`、邮件/短信两套 `LibraryConfig`。
 - `minispring-tests/support`、`integration`：记录型通知器、测试 Bean、T14/T18；D 所属 T12/T13/T17 测试类按 T-ID 放对应层。
 - README、模块依赖图、`03/04/06` 汇总（正文由各 owner 提供）、最终打包清单。
 - 文档：`05` P06/P11、ADR-004；答辩“无侵入统计、短信适配与两个 demo 集成”。

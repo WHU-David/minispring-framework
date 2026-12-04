@@ -28,7 +28,7 @@
 
 ## 依赖与交接
 
-- 依赖 A 的 `MiniApplicationContext` 注册与注入；依赖 B 的代理增强。
+- 依赖 A 的 `MiniApplicationContext` 注册与注入；依赖 B 的代理增强；依赖 D 的 `NoticeSender` 接口（`NoticeListener` 发送通知用）。
 - 向 D 提供 `BorrowSucceededEvent`、`BorrowEventListener` 与两套配置所需的构造器签名。
 
 ## 风险

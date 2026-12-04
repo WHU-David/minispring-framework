@@ -4,7 +4,7 @@
 
 - 组长负责初始化、规范基线、接口冻结组织、最终审查和总 ZIP；这些职责不进入 A/B/C/D 工作包。A/B/C/D 只对模块、测试、文档章节和答辩负责。
 - 按包/模块分 ownership，不按方法分；一个人对一个包有最终解释权。
-- 代码按包 ownership；测试按 T-ID ownership。`tests/framework`、`tests/business`、`tests/failure` 是共享测试区，不按包切 owner；D 只维护 `tests/support`、`tests/integration` 基础设施。
+- 代码按包 ownership；测试按 T-ID ownership。`tests/framework`、`tests/business`、`tests/failure` 是共享测试区，不按包切 owner。
 - `B/V/L` 是验收场景，`T/F` 是自动化测试 ID；一个 T 可以覆盖多个场景，不要为每个 L/V 场景硬造一个测试类。
 - 公共接口第 2 天冻结；改签名先 ADR、再通知、再改测试。
 - A↔B、C↔D 互审；D 的 `core/metrics` 由 A 或 B 复审。每人有一个备份人，保证答辩可互问。
@@ -20,13 +20,13 @@
 | C | `demo-library`：`api`、`domain`、`domain/state`、`policy`、`workflow`、`store`、`event`、`listener`、`service` | 借阅/归还、三态、学生/教师策略、模板方法、成功事件与两个监听器 | T15、T16 | 覆盖 L01–L05 | 图书借阅计算模型、`05` P07–P10、ADR-003/005；答辩“规则如何随身份/状态/流程变化” |
 | D | `demo-venue` 全部；`core/metrics`；`demo-library` 的 `notice`、`legacy`、`config`、`app`、`exception`；`tests` 的 `support`、`integration` | 场地登记、MetricsBeanFactory、SmsNoticeAdapter、邮件/短信两套配置、集成测试、README/DOCX 汇总、最终打包清单 | T12–T14、T17、T18 | 覆盖 V01–V02、L06–L08 | 模块依赖图、`03`/`04`/`06` 汇总（正文由各 owner 提供）、ADR-004、`05` P06/P11；答辩“无侵入统计 + 第三方适配 + 两个 demo 集成” |
 
-测试包共享规则：A 的测试类通常放 `tests/framework`、`tests/failure`；B 的放 `tests/framework`、`tests/failure`；C 的放 `tests/business`；D 的放 `tests/framework`、`tests/business`、`tests/integration`。D 维护 `support` 和 `integration` 基础设施，但不独占其他层的测试类。
+测试类放置：A/B 放 `tests/framework`、`tests/failure`；C 放 `tests/business`；D 放 `tests/framework`、`tests/business`、`tests/integration`。`tests/support`、`tests/integration` 的公共设施由 D 维护，测试类仍按 T-ID 归属，D 不独占其他层。
 
 ## 3. 为什么这样配平
 
 - A 是“定义—创建—注入—Context—异常”的深水区；B 是“作用域—生命周期—代理—拦截器”的第二深水区。把 `scope`/`lifecycle` 从 A 挪给 B，避免 A 成为单点瓶颈，也让 B 的答辩主线从“只会 AOP”变成“对象从创建后管理到调用增强”的完整链条。
 - C 拿图书业务四个模式，规则密度最高；D 拿“统计装饰器 + 短信适配 + 场地 + 集成/构建”，横向最宽。
-- 四人都是“一条深线 + 一条可见交付 + 一组测试 + 一段文档”，按设计深度、代码量、测试数、答辩复杂度配平，不按类数量平均。
+- 四人都是“一条深线 + 一条可见交付 + 一组测试 + 一段文档”，按设计深度、代码量、测试覆盖面、答辩复杂度综合配平，不按类数量或测试条数平均。
 - D 不是“只写文档”：`MetricsBeanFactory` 是框架装饰器，`SmsNoticeAdapter` 是必做适配器，T12/T13/T14/T17/T18 都是硬验收；文档只是汇总，不替代代码。
 - A 的测试量与 B 接近，D 的横向跨度最大；因此 D 的 `03/04/06` 只做汇总和格式，正文由各 owner 提供；F04（关闭后获取）由 B 独立测试、A 修复，避免 A 过载并形成交叉验证。
 
@@ -37,7 +37,7 @@
 - A 提供：`BeanDefinition`、`BeanDefinitionRegistry`、`BeanFactory`、`MiniApplicationContext` 公开方法（见 `01-architecture` §4.1）、异常族。
 - B 提供：`Scope`、`ScopeType`、`LifecycleManager`、`ProxyFactory`、`MethodInvocation`、`MethodInterceptor`、`TraceSink`。
 - C 提供：`LibraryOperations`、`BookStatus`、`BorrowerType`、`BorrowRecord`、`BorrowSucceededEvent`、`BorrowEventListener`。
-- D 提供：`VenueOperations`；`demo-venue` 与 `demo-library` 各自的 `NoticeSender` 接口及邮件/记录实现；`SmsNoticeAdapter`；`MetricsBeanFactory`；`BeanAccessStats`；测试支持类。
+- D 提供：`VenueOperations`；`demo-venue` 的 `NoticeSender` 接口与邮件/记录实现；`demo-library` 的 `NoticeSender` 接口与邮件实现；`SmsNoticeAdapter`；`MetricsBeanFactory`；`BeanAccessStats`；测试支持类。
 
 变更流程：写 ADR → 通知 A/B/C/D → 更新受影响测试 → 合并。不得在 PR 里静默改签名。
 

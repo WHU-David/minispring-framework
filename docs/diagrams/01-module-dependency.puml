@@ -1,0 +1,31 @@
+@startuml
+title MiniSpring module dependency
+
+skinparam componentStyle rectangle
+
+package "minispring-project" {
+  [minispring-core] as Core
+  [demo-venue] as Venue
+  [demo-library] as Library
+  [minispring-tests] as Tests
+}
+
+Venue --> Core
+Library --> Core
+Tests --> Core
+Tests --> Venue
+Tests --> Library
+
+note right of Core
+  No Spring / Guice
+  No demo dependency
+end note
+
+note bottom of Venue
+  Does not depend on Library
+end note
+
+note bottom of Library
+  Does not depend on Venue
+end note
+@enduml

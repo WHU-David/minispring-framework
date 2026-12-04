@@ -1,0 +1,35 @@
+@startuml
+title MiniSpring core structure
+
+skinparam componentStyle rectangle
+
+package "minispring-core" {
+  [MiniApplicationContext] as Context
+  [BeanDefinitionRegistry] as Registry
+  [BeanFactory] as BeanFactory
+  [DefaultBeanFactory] as Factory
+  [MetricsBeanFactory] as Metrics
+  [Scope] as Scope
+  [LifecycleManager] as Lifecycle
+  [ProxyFactory] as Proxy
+  [MethodInterceptor] as Interceptor
+}
+
+Context --> Metrics : external getBean
+Metrics --> Factory : delegate original lookup
+Factory --> Registry : find definition
+Factory --> Scope : create/reuse
+Factory --> Lifecycle : init/destroy
+Factory --> Proxy : create proxy
+Proxy --> Interceptor : fixed chain
+
+note right of Metrics
+  Decorator: same BeanFactory
+  contract, statistics only
+end note
+
+note right of Factory
+  Owns creation and injection.
+  Must not become a statistics shell.
+end note
+@enduml

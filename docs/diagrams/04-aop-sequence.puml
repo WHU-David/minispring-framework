@@ -1,0 +1,30 @@
+@startuml
+title AOP proxy invocation sequence
+
+autonumber
+actor Caller
+participant "JDK Proxy" as Proxy
+participant "ReflectiveMethodInvocation" as Invocation
+participant "LoggingInterceptor" as Log
+participant "TimingInterceptor" as Timer
+participant "VenueService" as Target
+
+Caller -> Proxy: reserve("A-801", "教学楼201", "小林")
+Proxy -> Invocation: invoke(proxy, method, args)
+Invocation -> Log: intercept(invocation)
+note over Log: log-enter
+Log -> Invocation: proceed()
+Invocation -> Timer: intercept(invocation)
+note over Timer: timer-start
+Timer -> Invocation: proceed()
+Invocation -> Target: reserve(...)
+Target --> Invocation: receipt
+note over Timer: timer-end (finally)
+Invocation --> Timer: receipt
+Timer --> Invocation: receipt
+note over Log: log-exit (finally)
+Invocation --> Log: receipt
+Log --> Invocation: receipt
+Invocation --> Proxy: receipt
+Proxy --> Caller: receipt
+@enduml

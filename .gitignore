@@ -1,0 +1,17 @@
+target/
+out/
+bin/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+deliverables/
+.env
+*.key
+*.pem

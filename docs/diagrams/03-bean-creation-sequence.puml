@@ -1,0 +1,30 @@
+@startuml
+title Bean creation and injection sequence
+
+autonumber
+actor Caller
+participant "MiniApplicationContext" as Context
+participant "MetricsBeanFactory" as Metrics
+participant "DefaultBeanFactory" as Factory
+participant "BeanDefinitionRegistry" as Registry
+participant "Scope" as Scope
+participant "LifecycleManager" as Lifecycle
+participant "ProxyFactory" as Proxy
+
+Caller -> Context: getBean(VenueOperations.class)
+Context -> Metrics: getBean(VenueOperations.class)
+Metrics -> Factory: getBean(VenueOperations.class)
+Factory -> Registry: find definitions by type
+Registry --> Factory: matching BeanDefinition
+Factory -> Scope: get(definition, creator)
+Scope -> Factory: create target
+Factory -> Factory: resolve constructor dependencies
+Factory -> Lifecycle: initialize(target, definition)
+Factory -> Proxy: createProxy(target, interfaces)
+Proxy --> Factory: proxy or target
+Factory --> Scope: final external object
+Scope --> Factory: cached or new object
+Factory --> Metrics: final external object
+Metrics --> Context: final external object
+Context --> Caller: final external object
+@enduml

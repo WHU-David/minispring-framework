@@ -42,7 +42,8 @@
 
 | 编号 | 条件 | 结果 |
 |---|---|---|
-| R1 | `state = NEW` 或 `CLOSED` | 拒绝，抛 `ContainerClosedException` |
+| R1 | `state = NEW` | 抛 `IllegalStateException`（尚未启动） |
+| R1' | `state = CLOSED` | 抛 `ContainerClosedException` |
 | R2 | 按名称，`name ∉ D` | 抛 `BeanNotFoundException`，含名称 |
 | R3 | 按类型，候选为空 | 抛 `BeanNotFoundException`，含期望类型 |
 | R3' | 候选多于 1 且无 `@Qualifier` | 抛 `AmbiguousBeanException`，列候选名 |

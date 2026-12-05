@@ -33,7 +33,7 @@
 
 - 包名：`edu.course.minispring`、`edu.course.demo.venue`、`edu.course.demo.library`、`edu.course.minispring.tests`。
 - 接口只放在需要替换或跨模块的边界，不为每个类预先抽接口。
-- 容器运行时异常统一继承 `MiniSpringException`，消息含 bean 名称、类型、候选列表或依赖路径；元数据参数校验口径见 `02` §9。
+- 容器语义异常统一继承 `MiniSpringException`，消息含 bean 名称、类型、候选列表或依赖路径；参数校验用 `IllegalArgumentException`，调用时机错误用 `IllegalStateException`，口径见 `02` §9。
 - `minispring-core` 不写 `System.out`，可观察轨迹走 `TraceSink`；demo 可以打印。
 - 不用静态可变状态保存容器数据，容器实例各自独立。
 - 测试用 JUnit 5；mock final `LegacySmsClient` 用 Mockito；方法名带 T-ID（如 `t04_constructorDependencyIsInjected`）。

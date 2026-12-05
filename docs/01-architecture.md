@@ -46,7 +46,7 @@ minispring-tests -> demo-venue   -> minispring-core
 
 ### demo-library
 
-`api` 放 `LibraryOperations`；`domain` 放 `Book`、`BookStatus`、`BorrowerType`、`BorrowRequest`、`BorrowRecord` 与三态对象；`policy` 放学生/教师策略与路由；`workflow` 放 `AbstractBorrowWorkflow` 及借/还子类；`store` 放图书与记录；`event` 放成功事件、发布器、监听接口；`listener` 放通知与审计；`notice` 放邮件与 `SmsNoticeAdapter`；`legacy` 放不可修改的 `LegacySmsClient`；`service` 放 `LibraryService`；`config` 放两套装配；`app` 放入口；`exception` 放 `NotificationException`。
+`api` 放 `LibraryOperations`；`domain` 放 `Book`、`BookStatus`、`BorrowerType`、`BorrowRequest`、`BorrowRecord`；`domain.state` 放三态对象；`policy` 放学生/教师策略与路由；`workflow` 放 `AbstractBorrowWorkflow` 及借/还子类；`store` 放图书与记录；`event` 放成功事件、发布器、监听接口；`listener` 放通知与审计；`notice` 放邮件与 `SmsNoticeAdapter`；`legacy` 放不可修改的 `LegacySmsClient`；`service` 放 `LibraryService`；`config` 放两套装配；`app` 放入口；`exception` 放 `NotificationException`。
 
 ### minispring-tests
 

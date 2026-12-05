@@ -6,23 +6,24 @@
 
 | 状态 | 允许动作 | 说明 |
 |---|---|---|
-| `NEW` | `register(...)`、`start()` | `register` 只保存 `BeanDefinition`，不创建对象 |
+| `NEW` | `register(...)`、`start()`、`close()` | `register` 只保存 `BeanDefinition`，不创建对象；`close` 不执行清理 |
 | `RUNNING` | `getBean(...)`、`close()` | 首次外部 `getBean` 或解析依赖时才创建 |
-| `CLOSED` | 无 | `getBean` 必须拒绝；`close` 可重复调用 |
+| `CLOSED` | `close()` | `getBean` 拒绝；`close` 可重复调用 |
 
 规则：
 
-- Bean 名称唯一；重复注册立即抛出清晰异常，不得覆盖。
-- `register` 在 `RUNNING` 或 `CLOSED` 状态调用必须拒绝。
-- `start()` 只切换状态，不预创建 singleton。
-- `close()` 可重复调用，实际清理只发生一次；关闭后 `getBean` 抛 `ContainerClosedException`。
+- Bean 名称唯一；重复注册立即抛 `DuplicateBeanException`，不得覆盖。
+- `register` 只能在 `NEW` 调用；`start` 之后再调抛 `IllegalStateException`。
+- `start()` 只切换状态，不预创建 singleton；重复 `start` 无副作用。
+- `NEW` 时 `getBean` 抛 `IllegalStateException`（尚未启动）；`CLOSED` 时抛 `ContainerClosedException`。
+- `close()` 可重复调用，实际清理只发生一次；`NEW` 时 `close` 不执行任何清理，便于 try-with-resources 不掩盖原异常。
 - 没有注册的类不会因为出现在构造器参数里就被自动发现；缺失依赖必须报错，不得静默 `new`。
 
 ## 2. 查找规则
 
 - 按名称：精确匹配；找不到抛 `BeanNotFoundException`。
 - 按类型：按“注册实现类可赋值”匹配；零候选抛缺失，多候选抛 `AmbiguousBeanException`。
-- `@Qualifier("name")`：按已注册 Bean 精确名称选择；名称不存在、或名称存在但类型不兼容，都必须明确报错。
+- `@Qualifier("name")`：按已注册 Bean 精确名称选择；名称不存在抛 `BeanNotFoundException`，名称存在但类型与参数不兼容抛 `InvalidBeanDefinitionException`。
 - 对外获取增强 Bean 时使用业务接口类型；按具体实现类请求已代理 Bean 时，抛出清晰的类型错误，不要求代理可转实现类。
 
 ## 3. 创建与构造器注入
@@ -116,6 +117,6 @@ log-enter -> timer-start -> target -> timer-end -> log-exit
 
 异常族以 `MiniSpringException` 为基类，至少覆盖：重复注册、缺失 Bean、歧义、非法定义、创建失败、循环依赖、生命周期失败、代理创建失败、容器已关闭。业务通知失败用 `NotificationException`。
 
-异常口径：容器运行时错误一律继承 `MiniSpringException`；`BeanDefinition` 这类不可变元数据在构造时用 `IllegalArgumentException` 拒绝空名称与 `null`，属编程期参数校验，两者不冲突。
+异常口径：容器语义错误一律继承 `MiniSpringException`；`BeanDefinition` 这类元数据在构造时用 `IllegalArgumentException` 拒绝非法参数；调用时机错误（未 `start` 就 `getBean`、`start` 后再 `register`）用 `IllegalStateException`。三者都是明确失败，不静默容忍。
 
 模式辨析（singleton 作用域不等于 GoF Singleton、枚举加 switch 不等于 State 等）见 `05` §2。此处只强调一条：用了接口不等于完成 DI，`register` 与注解都不会自动创建对象，只有 `getBean` 才触发创建。

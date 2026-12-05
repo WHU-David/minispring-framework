@@ -74,12 +74,13 @@ log-enter -> timer-start -> target -> timer-end -> log-exit -> 原异常
 
 只记录真实执行结果。每次全量或定向测试追加一行；失败保留，不删除。
 
+本表只记录**真实跑过**的命令与结果；未执行的测试一律不占行，其状态在 §3 的“状态”列维护。
+
 | 日期 | ID | 命令 | 环境 | 结果 | 证据/备注 |
 |---|---|---|---|---|---|
-| 待填 | T01 | `mvn -pl minispring-tests -am -Dtest=... "-Dsurefire.failIfNoSpecifiedTests=false" test` | JDK 21.0.8 / Maven 3.9.16 | 未开始 | 真实输出一行 |
-| 待填 | T14 | `mvn clean verify` | JDK 21.0.8 / Maven 3.9.16 | 未开始 | 真实输出一行 |
+| 2026-12-05 | — | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 骨架复验：5 模块编译通过，surefire 无测试可执行 |
 
-当前状态：契约骨架已建立，测试类尚未实现；不得把本表任何“未开始”写成“通过”。
+当前状态：契约骨架已建立，T01–T18 尚未实现；不得把本表任何一行当成测试通过证据。
 
 骨架构建记录（不是 T01–T18 通过）：
 

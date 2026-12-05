@@ -50,6 +50,7 @@ Dependency direction: `minispring-tests -> demo-* -> minispring-core`. `minispri
 - `docs/05-pattern-matrix.md`: eleven required pattern applications.
 - `docs/06-ai-usage.md`: AI usage log and review rules.
 - `docs/07-division.md`: A/B/C/D ownership, handoff, review and defense.
+- `docs/08-four-models.md`: problem model, two calculation models, four execution paths; the source for the DOCX four-model chapter.
 - `docs/adr/`: design decision records.
 - `docs/tasks/`: one-page work packages for A/B/C/D.
 - `docs/diagrams/`: PlantUML sources for the four required diagrams.

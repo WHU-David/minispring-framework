@@ -123,6 +123,8 @@ log-enter -> timer-start -> target -> timer-end -> log-exit
 
 异常族以 `MiniSpringException` 为基类，至少覆盖：重复注册、缺失 Bean、歧义、非法定义、创建失败、循环依赖、生命周期失败、代理创建失败、容器已关闭。业务通知失败用 `NotificationException`。
 
+异常口径：容器运行时错误（注册冲突、查找失败、创建失败、生命周期、代理、已关闭）一律继承 `MiniSpringException`；`BeanDefinition` 这类不可变元数据对象在构造时用 `IllegalArgumentException` 拒绝空名称与 `null` 参数，属编程期参数校验，不属于容器运行时错误，两者不冲突。
+
 必须能区分：
 
 - singleton 作用域 ≠ GoF Singleton；prototype 作用域 ≠ GoF Prototype。

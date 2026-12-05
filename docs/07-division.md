@@ -22,6 +22,18 @@
 
 测试类放置：A/B 放 `tests/framework`、`tests/failure`；C 放 `tests/business`；D 放 `tests/framework`、`tests/business`、`tests/integration`。`tests/support`、`tests/integration` 的公共设施由 D 维护，测试类仍按 T-ID 归属，D 不独占其他层。
 
+四模型文档 `docs/08-four-models.md` 按节归属，验收时各讲自己那节：
+
+| 节 | 内容 | 主写 |
+|---|---|---|
+| §1 | 问题模型 | A |
+| §2 | 计算模型①：Bean 获取 | A |
+| §3 | 计算模型②：图书借阅 | C |
+| §4.1、§4.2 | 执行模型：普通获取、依赖装配与失败 | A |
+| §4.3 | 执行模型：AOP 与业务协作 | B + C |
+| §4.4 | 执行模型：关闭容器 | B |
+| §5、§6 | 结构模型引用、模型与验证对应 | D 汇总 |
+
 ## 3. 为什么这样配平
 
 - A 是“定义—创建—注入—Context—异常”的深水区；B 是“作用域—生命周期—代理—拦截器”的第二深水区。把 `scope`/`lifecycle` 从 A 挪给 B，避免 A 成为单点瓶颈，也让 B 的答辩主线从“只会 AOP”变成“对象从创建后管理到调用增强”的完整链条。
@@ -32,16 +44,14 @@
 
 ## 4. 接口交接
 
-第 2 天冻结以下公共契约：
+以下公共契约即为**实现基线**，已分别落在代码契约文件与 `01-architecture` §4.1，实现时不得静默改名或改语义（不单独组织冻结会）：
 
 - A 提供：`BeanDefinition`、`BeanDefinitionRegistry`、`BeanFactory`、`MiniApplicationContext` 公开方法（见 `01-architecture` §4.1）、异常族。
 - B 提供：`Scope`、`ScopeType`、`LifecycleManager`、`ProxyFactory`、`MethodInvocation`、`MethodInterceptor`、`TraceSink`。
 - C 提供：`LibraryOperations`、`BookStatus`、`BorrowerType`、`BorrowRecord`、`BorrowSucceededEvent`、`BorrowEventListener`。
 - D 提供：`VenueOperations`；`demo-venue` 的 `NoticeSender` 接口与邮件/记录实现；`demo-library` 的 `NoticeSender` 接口与邮件实现；`SmsNoticeAdapter`；`MetricsBeanFactory`；`BeanAccessStats`；测试支持类。
 
-变更流程：写 ADR → 通知 A/B/C/D → 更新受影响测试 → 合并。不得在 PR 里静默改签名。
-
-## 5. 评审与备份
+变更流程：写 ADR → 通知 A/B/C/D → 更新受影响测试 → 合并。不得在 PR 里静默改签名。## 5. 评审与备份
 
 - A↔B 互审：A 的注册/DI/Context 由 B 审；B 的 scope/lifecycle/AOP 由 A 审。
 - C↔D 互审：C 的借阅规则/状态/事件由 D 审；D 的场地/短信适配/集成由 C 审；D 的 `core/metrics` 由 A 或 B 复审。

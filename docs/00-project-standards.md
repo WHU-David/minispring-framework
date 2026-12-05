@@ -20,13 +20,13 @@
 |---|---|---|
 | Git / PR | 改了什么 | 提交信息 `feat|fix|test|docs|refactor(scope): summary (T-ID)` |
 | 任务卡 | 为什么改、验收是什么、当前状态 | `docs/tasks/*.md` |
-| ADR / 台账 / AI 日志 | 不可逆决策、真实证据、AI 参与方式 | `docs/adr/`、`04` §6、`06` |
+| ADR / 台账 / AI 日志 | 不可逆决策、真实证据、AI 参与方式 | `docs/adr/`、`04` §5、`06` |
 
 底线四条：
 
 - 每个 PR 关联一个任务卡和至少一个 T-ID。
 - 公共接口变更必须先有 ADR。
-- 每次 `mvn clean verify` 在 `04` §6 追加一行真实结果，失败也记。
+- 每次 `mvn clean verify` 在 `04` §5 追加一行真实结果，失败也记。
 - 有代表性的 AI 决策在 `06` 记一行，结论只能是 `ACCEPT / MODIFY / REJECT`。
 
 ## 3. 代码与测试

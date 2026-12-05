@@ -119,18 +119,10 @@ log-enter -> timer-start -> target -> timer-end -> log-exit
 - 单个监听器抛异常时记录失败并继续通知后续监听器；借阅结果仍视为成功，不回滚。
 - 审计监听器不能因为通知监听器失败而跳过。
 
-## 9. 异常与常见混淆
+## 9. 异常
 
 异常族以 `MiniSpringException` 为基类，至少覆盖：重复注册、缺失 Bean、歧义、非法定义、创建失败、循环依赖、生命周期失败、代理创建失败、容器已关闭。业务通知失败用 `NotificationException`。
 
-异常口径：容器运行时错误（注册冲突、查找失败、创建失败、生命周期、代理、已关闭）一律继承 `MiniSpringException`；`BeanDefinition` 这类不可变元数据对象在构造时用 `IllegalArgumentException` 拒绝空名称与 `null` 参数，属编程期参数校验，不属于容器运行时错误，两者不冲突。
+异常口径：容器运行时错误一律继承 `MiniSpringException`；`BeanDefinition` 这类不可变元数据在构造时用 `IllegalArgumentException` 拒绝空名称与 `null`，属编程期参数校验，两者不冲突。
 
-必须能区分：
-
-- singleton 作用域 ≠ GoF Singleton；prototype 作用域 ≠ GoF Prototype。
-- 枚举 + switch ≠ GoF State；状态对象必须承担行为与迁移。
-- 固定流程、没有真实扩展点 ≠ Template Method。
-- 顺序调用两个函数 ≠ 可扩展的责任链。
-- 装饰器与代理结构相似，但意图不同：装饰器叠加职责，代理控制访问/增强。
-- 适配器与桥接不同：适配器转换已有接口，桥接分离两个独立变化维度。
-- 用了接口 ≠ 完成 DI；`register`/注解不会自动创建对象，`getBean` 才触发创建。
+模式辨析（singleton 作用域不等于 GoF Singleton、枚举加 switch 不等于 State 等）见 `05` §2。此处只强调一条：用了接口不等于完成 DI，`register` 与注解都不会自动创建对象，只有 `getBean` 才触发创建。

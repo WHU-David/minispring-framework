@@ -7,7 +7,7 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-This repository currently contains the module skeleton and core boundary contracts. The `MiniApplicationContext` public signature is frozen in `docs/01-architecture.md` §4.1; implementations and tests are being filled in. Do not claim that T01–T18 pass until real `mvn clean verify` output has been recorded in `docs/04-test-plan.md`.
+Module skeleton and core boundary contracts are in place; implementations and tests are being filled in. T01–T18 are **not** implemented yet — do not claim they pass until real `mvn clean verify` output is recorded in `docs/04-test-plan.md` §5.
 
 ## Requirements
 
@@ -22,7 +22,7 @@ mvn clean verify
 
 ## Demo commands
 
-These commands become available after the application entry classes are implemented.
+Available after the application entry classes are implemented.
 
 ```bash
 mvn -pl demo-venue -am exec:java -Dexec.mainClass=edu.course.demo.venue.app.VenueApplication
@@ -33,28 +33,30 @@ mvn -pl demo-library -am exec:java -Dexec.mainClass=edu.course.demo.library.app.
 
 | Module | Responsibility |
 |---|---|
-| `minispring-core` | Bean definition/registry, factory, constructor injection, scopes, lifecycle, JDK proxy, interceptors, metrics decorator |
-| `demo-venue` | Venue registration demo; verifies registration, `@Qualifier`, interface proxy and notification |
+| `minispring-core` | Registry, factory, constructor injection, scopes, lifecycle, JDK proxy, interceptors, metrics decorator |
+| `demo-venue` | Venue registration; verifies registration, `@Qualifier`, interface proxy and notification |
 | `demo-library` | Library demo; verifies state, policy, template method, observer and SMS adapter |
 | `minispring-tests` | Framework, business, integration and failure tests |
 
-Dependency direction: `minispring-tests -> demo-* -> minispring-core`. `minispring-core` must not depend on any demo or on Spring/Guice. The two demos must not depend on each other.
+Dependency direction: `minispring-tests -> demo-* -> minispring-core`. `minispring-core` must not depend on any demo or on Spring/Guice; the two demos must not depend on each other.
 
 ## Documents
 
-- `docs/00-project-standards.md`: red lines, traceability, code/test conventions, review and delivery rules.
-- `docs/01-architecture.md`: module boundaries, package responsibilities and dependency direction.
-- `docs/02-behavior-spec.md`: container, DI, scope, lifecycle, AOP and metrics semantics.
-- `docs/03-scope-and-acceptance.md`: scope, acceptance IDs and known limitations.
-- `docs/04-test-plan.md`: T01–T18 plan, failure tests and test ledger.
-- `docs/05-pattern-matrix.md`: eleven required pattern applications.
-- `docs/06-ai-usage.md`: AI usage log and review rules.
-- `docs/07-division.md`: A/B/C/D ownership, handoff, review and defense.
-- `docs/08-four-models.md`: problem model, two calculation models, four execution paths; the source for the DOCX four-model chapter.
-- `docs/adr/`: design decision records.
-- `docs/tasks/`: one-page work packages for A/B/C/D.
-- `docs/diagrams/`: PlantUML sources for the four required diagrams.
+| File | Content |
+|---|---|
+| `docs/00-project-standards.md` | red lines, traceability, code/test conventions, review and delivery |
+| `docs/01-architecture.md` | module boundaries, packages, key interfaces, frozen API |
+| `docs/02-behavior-spec.md` | container, DI, scope, lifecycle, AOP, metrics, business semantics |
+| `docs/03-scope-and-acceptance.md` | scope, B01–B07, V/L scenarios, known limitations, submission |
+| `docs/04-test-plan.md` | T01–T18, F01–F05, test ledger |
+| `docs/05-pattern-matrix.md` | eleven required pattern applications |
+| `docs/06-ai-usage.md` | AI boundary, log, task-book conflict checklist |
+| `docs/07-division.md` | A/B/C/D ownership, handoff, review, contribution |
+| `docs/08-four-models.md` | problem model, two calculation models, four execution paths |
+| `docs/adr/` | design decision records |
+| `docs/tasks/` | one-page work packages |
+| `docs/diagrams/` | PlantUML sources and exported PNG |
 
 ## Known limitations
 
-The optional `@Component` scanner and in-memory command queue are **not implemented**. Their design notes are still required and are recorded in `docs/03-scope-and-acceptance.md` and `ADR-004`. Additional limitations will be maintained in `docs/03-scope-and-acceptance.md`.
+The optional `@Component` scanner and in-memory command queue are **not implemented**; only design notes are kept (see `docs/03-scope-and-acceptance.md` §2 and ADR-004). The full limitation list is in `docs/03-scope-and-acceptance.md` §6.

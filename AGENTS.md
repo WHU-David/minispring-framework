@@ -1,20 +1,12 @@
 # AGENTS.md
 
-Read `docs/00-project-standards.md`, `docs/02-behavior-spec.md` and `docs/03-scope-and-acceptance.md` before changing code.
+改代码前读 `docs/00-project-standards.md`、`docs/02-behavior-spec.md`、`docs/03-scope-and-acceptance.md`、`docs/08-four-models.md`。红线见 `00` §1，这里只列容易忘的几条：
 
-## Hard rules
-
-- `minispring-core` must not import Spring, Guice, or any demo package.
-- `demo-venue` and `demo-library` must not depend on each other.
-- Only constructor injection is supported; every registered bean has exactly one public constructor.
-- `register(...)` only stores a `BeanDefinition` in `NEW` state. Do not instantiate beans during registration.
-- Public contracts are frozen after the first review. Change them only with an ADR and update the affected tests.
-- Run `mvn clean verify` after changes. Report the real result; never invent test output.
-- Do not commit `target/`, `.idea/`, `*.zip`, secrets, or generated DOCX files.
-- Keep `docs/` in sync with code and tests. Use T01–T18 IDs in test names and PR descriptions.
-- AI-generated code must be reviewed, understood and explainable by the module owner. Do not submit code you cannot defend.
-
-## Useful commands
+- `minispring-core` 不得 import Spring、Guice 或任何 demo 包；两个 demo 不得互相依赖。
+- `register(...)` 只存 `BeanDefinition`，不要在注册时创建对象。
+- 公共签名以 `docs/01-architecture.md` §4.1 为基线，改动先写 ADR。
+- 测试与 PR 用 T01–T18 编号；不伪造 `mvn` 输出。
+- 不提交 `target/`、`.idea/`、`*.zip`、密钥、生成的 DOCX。
 
 ```bash
 mvn clean verify

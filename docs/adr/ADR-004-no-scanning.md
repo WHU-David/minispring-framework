@@ -27,4 +27,4 @@
 
 - 基础交付更小、更可控；已知限制明确。
 - 答辩能解释扩展点，而不是把“没做”说成“不会”。
-- 相关证据：`03-scope-and-acceptance` 第 3 节；DOCX 已知限制。
+- 相关证据：`03-scope-and-acceptance` §2、`01-architecture` §6；DOCX 已知限制。

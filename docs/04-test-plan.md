@@ -1,25 +1,14 @@
 # 测试计划
 
-## 1. 测试分层
+## 1. 分层与命令
 
-| 层 | 位置 | 目的 |
-|---|---|---|
-| 框架单元测试 | `tests/framework` | 证明注册、查找、DI、作用域、生命周期、代理、统计语义 |
-| 业务单元测试 | `tests/business` | 证明借阅规则、状态、策略、事件、适配器 |
-| 集成测试 | `tests/integration` | 用真实容器装配场地/图书并验证 AOP |
-| 异常测试 | `tests/failure` | 证明错误输入与错误状态被明确拒绝 |
+四层，测试统一放 `minispring-tests`，不放在 core/demo 内：`framework`（T01–T13）、`business`（T15–T17）、`integration`（T14、T18）、`failure`（F01–F05）。业务示例运行成功不能替代框架测试。
 
-测试不放在 core/demo 模块，统一在 `minispring-tests`。业务示例运行成功不能替代框架测试。
-
-## 2. 环境与命令
-
-- JDK 21（本机 21.0.8）
-- Maven 3.9+
+- 环境：JDK 21（本机 21.0.8）、Maven 3.9+、JUnit 5，mock final `LegacySmsClient` 用 Mockito。
 - 全量：`mvn clean verify`
 - 定向：`mvn -pl minispring-tests -am -Dtest=类名#方法名 "-Dsurefire.failIfNoSpecifiedTests=false" test`
-- 测试框架：JUnit 5；需要 mock final `LegacySmsClient` 时用 Mockito。
 
-## 3. T01–T18
+## 2. T01–T18
 
 | ID | 类别 | 关键断言 | Owner | 状态 |
 |---|---|---|---|---|
@@ -42,9 +31,9 @@
 | T17 | 业务 | 短信适配器调用 `pushText` 一次；`true/false` 正确映射 | D | 未开始 |
 | T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 未开始 |
 
-`B/V/L` 是验收场景，`T/F` 是自动化测试 ID；测试类按 T-ID 归属，测试包共享。场景映射：T14 覆盖 V01–V02；T15/T16 覆盖 L01–L05；T17 覆盖 L07–L08；T18 覆盖 L06。
+场景映射：T14 覆盖 V01–V02；T15/T16 覆盖 L01–L05；T17 覆盖 L07–L08；T18 覆盖 L06。
 
-## 4. 补充异常测试
+## 3. 补充异常测试
 
 | ID | 场景 | 期望 | Owner |
 |---|---|---|---|
@@ -54,36 +43,24 @@
 | F04 | `close()` 后 `getBean` | `ContainerClosedException` | B |
 | F05 | 无接口类标 `@Monitored` | `ProxyCreationException`，消息说明需接口 | B |
 
-至少选 2 项；本项目计划 5 项全覆盖。
+任务书要求至少 2 项，本项目 5 项全覆盖。
 
-## 5. 关键轨迹断言
+## 4. 关键轨迹
 
-T09/T14/T18 至少断言以下顺序，不能只断言“有输出”：
+T09/T14/T18 断言顺序，不能只断言“有输出”：
 
 ```text
 log-enter -> timer-start -> target -> timer-end -> log-exit
 ```
 
-异常路径 T10 断言：
+T10 异常路径断言同一顺序后原异常再抛出，即 `...-> log-exit -> 原异常`。
 
-```text
-log-enter -> timer-start -> target -> timer-end -> log-exit -> 原异常
-```
+## 5. 测试台账
 
-## 6. 测试台账
-
-只记录真实执行结果。每次全量或定向测试追加一行；失败保留，不删除。
-
-本表只记录**真实跑过**的命令与结果；未执行的测试一律不占行，其状态在 §3 的“状态”列维护。
+只记录真实执行结果，未执行的测试不占行（状态见 §2）。每次全量或定向测试追加一行，失败保留不删。
 
 | 日期 | ID | 命令 | 环境 | 结果 | 证据/备注 |
 |---|---|---|---|---|---|
 | 2026-12-05 | — | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 骨架复验：5 模块编译通过，surefire 无测试可执行 |
 
 当前状态：契约骨架已建立，T01–T18 尚未实现；不得把本表任何一行当成测试通过证据。
-
-骨架构建记录（不是 T01–T18 通过）：
-
-| 日期 | 命令 | 环境 | 结果 | 说明 |
-|---|---|---|---|---|
-| 2026-12-04 | `mvn -B -f pom.xml clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 5 个模块编译通过；无测试执行；T01–T18 仍未开始 |

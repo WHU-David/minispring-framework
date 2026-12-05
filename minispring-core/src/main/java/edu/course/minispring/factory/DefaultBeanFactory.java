@@ -1,0 +1,79 @@
+package edu.course.minispring.factory;
+
+import edu.course.minispring.annotation.Qualifier;
+import edu.course.minispring.definition.*;
+import edu.course.minispring.exception.*;
+import edu.course.minispring.injection.ConstructorResolver;
+import edu.course.minispring.scope.*;
+import java.lang.reflect.Parameter;
+import java.util.*;
+import java.util.function.BiFunction;
+
+public final class DefaultBeanFactory implements BeanFactory {
+    private final BeanDefinitionRegistry registry;
+    private final Map<ScopeType, Scope> scopes;
+    private final BiFunction<Object, BeanDefinition, Object> initializeAndExpose;
+    private final ConstructorResolver resolver = new ConstructorResolver();
+    private final Deque<String> path = new ArrayDeque<>();
+
+    public DefaultBeanFactory(BeanDefinitionRegistry registry, Map<ScopeType, Scope> scopes,
+                              BiFunction<Object, BeanDefinition, Object> initializeAndExpose) {
+        this.registry = registry;
+        this.scopes = Map.copyOf(scopes);
+        this.initializeAndExpose = initializeAndExpose;
+    }
+
+    private BeanDefinition named(String name) {
+        return registry.find(name).orElseThrow(() -> new BeanNotFoundException("Unknown bean: " + name));
+    }
+
+    public Object getBean(String name) {
+        return obtain(named(name));
+    }
+
+    public <T> T getBean(Class<T> type) {
+        var candidates = registry.getAll().stream()
+                .filter(d -> type.isAssignableFrom(d.beanClass())).toList();
+        if (candidates.isEmpty()) {
+            throw new BeanNotFoundException("No bean of type " + type.getName());
+        }
+        if (candidates.size() > 1) {
+            throw new AmbiguousBeanException(type.getName() + " matches "
+                    + candidates.stream().map(BeanDefinition::name).toList());
+        }
+        return typed(type, candidates.get(0));
+    }
+
+    private <T> T typed(Class<T> type, BeanDefinition definition) {
+        if (!type.isAssignableFrom(definition.beanClass())) {
+            throw new InvalidBeanDefinitionException(definition.name() + " is incompatible with " + type.getName());
+        }
+        Object exposed = obtain(definition);
+        if (!type.isInstance(exposed)) {
+            throw new InvalidBeanDefinitionException(definition.name() + " exposes "
+                    + exposed.getClass().getName() + ", requested " + type.getName());
+        }
+        return type.cast(exposed);
+    }
+
+    private Object dependency(Parameter parameter) {
+        Qualifier qualifier = parameter.getAnnotation(Qualifier.class);
+        return qualifier == null ? getBean(parameter.getType())
+                : typed(parameter.getType(), named(qualifier.value()));
+    }
+
+    private Object obtain(BeanDefinition definition) {
+        if (path.contains(definition.name())) {
+            throw new CircularDependencyException(String.join(" -> ", path) + " -> " + definition.name());
+        }
+        path.addLast(definition.name());
+        try {
+            return scopes.get(definition.scopeType()).get(definition, () -> {
+                Object target = resolver.create(definition.beanClass(), this::dependency);
+                return initializeAndExpose.apply(target, definition);
+            });
+        } finally {
+            path.removeLast();
+        }
+    }
+}

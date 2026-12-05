@@ -7,7 +7,7 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-Module skeleton and core boundary contracts are in place; implementations and tests are being filled in. T01–T18 are **not** implemented yet — do not claim they pass until real `mvn clean verify` output is recorded in `docs/04-test-plan.md` §5.
+The container registration and constructor-injection tests (T01, T04–T07, F01–F03) pass with test collaborators. Production wiring awaits the scope, lifecycle, proxy and metrics implementations. See the test ledger in `docs/04-test-plan.md` §5.
 
 ## Requirements
 

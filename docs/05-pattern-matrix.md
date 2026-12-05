@@ -6,7 +6,7 @@
 
 | ID | 层 | 模式/思想 | 真实问题 | 关键类/接口 | 关键方法 | 为什么这样设计 | 替代方案与代价 | 证据 |
 |---|---|---|---|---|---|---|---|---|
-| P01 | 框架 | 工厂思想（非 GoF 工厂方法） | 创建事先未知的 Bean 类型 | `DefaultBeanFactory`、`BeanDefinition`、`ReflectionUtils` | `createBean` | 按定义反射创建，core 不写死任何 demo 类 | 写死 if/else：新增 Bean 就要改 core | T01、T04、T14 |
+| P01 | 框架 | 工厂思想（非 GoF 工厂方法） | 创建事先未知的 Bean 类型 | `DefaultBeanFactory`、`BeanDefinition`、`ConstructorResolver` | `obtain / ConstructorResolver.create` | 按定义反射创建，core 不写死任何 demo 类 | 写死 if/else：新增 Bean 就要改 core | T01、T04、T14 |
 | P02 | 框架 | 策略 | singleton 与 prototype 规则不同 | `Scope`、`SingletonScope`、`PrototypeScope` | `Scope#get` | 把“是否复用实例”封装成可替换策略，工厂不堆分支 | 工厂内按 `ScopeType` 分支：规则扩散 | T02、T03 |
 | P03 | 框架 | 外观 | 使用方不应操作多个子系统 | `MiniApplicationContext` | `register/start/getBean/close` | 统一入口，内部委托 registry、factory、scope、lifecycle、metrics | 调用方自己组装：重复代码、顺序易错 | T01、T14、T18 |
 | P04 | 框架 | 代理 | 不改业务方法即可加日志/计时 | `ProxyFactory`、`MethodInvocation`、JDK `Proxy` | `createProxy`、`invoke` | 对外只暴露业务接口，调用前后插入增强 | 每个方法手写日志：侵入、易漏 | T09、T10、T11 |

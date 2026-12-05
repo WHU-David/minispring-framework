@@ -42,7 +42,7 @@ Dependency direction: `minispring-tests -> demo-* -> minispring-core`. `minispri
 
 ## Documents
 
-- `docs/00-project-standards.md`: collaboration, traceability, task execution, review and delivery rules.
+- `docs/00-project-standards.md`: red lines, traceability, code/test conventions, review and delivery rules.
 - `docs/01-architecture.md`: module boundaries, package responsibilities and dependency direction.
 - `docs/02-behavior-spec.md`: container, DI, scope, lifecycle, AOP and metrics semantics.
 - `docs/03-scope-and-acceptance.md`: scope, acceptance IDs and known limitations.

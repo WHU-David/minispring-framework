@@ -28,7 +28,7 @@
 ## 3. 创建与构造器注入
 
 - 每个注册 Bean 必须是具体类，且恰好有一个 `public` 构造器（可为无参）；零个或多个 `public` 构造器都抛 `InvalidBeanDefinitionException`。
-- 解析构造器每个参数：先按类型查找候选；多候选必须用 `@Qualifier`；名字匹配但类型不兼容必须报错。
+- 解析构造器每个参数：按 §2 的查找规则（类型优先，多候选用 `@Qualifier`）；任一参数解析失败即整体失败。
 - 缺失依赖不得注入 `null`；不支持值类型、可选依赖、集合注入。
 - 检测 `A -> B -> A` 等构造器循环依赖，错误信息展示完整路径；不自动解决。
 - 创建失败的对象不得进入 singleton 缓存；创建中的依赖链标记必须复位，避免污染下一次请求。
@@ -88,14 +88,7 @@ log-enter -> timer-start -> target -> timer-end -> log-exit
 
 ### 场地登记
 
-`reserve(activityId, room, leader)` 按“保存记录 -> 生成回执 -> 发送通知 -> 返回回执”执行：
-
-- 保存内容：`activityId:room`。
-- 回执：`场地已登记:activityId:room`。
-- 通知接收者：`leader`；通知内容与回执完全相同。
-- `getRegisteredCount()` 返回当前记录数。
-- `reserve` 实现方法标 `@Monitored`；构造器参数用 `@Qualifier("emailNotice")`。
-- 不实现审批、场地冲突、真实邮件、数据库或 UI。
+`reserve(activityId, room, leader)` 按“保存记录 → 生成回执 → 发送通知 → 返回回执”执行：保存 `activityId:room`；回执为 `场地已登记:activityId:room`；通知接收者 `leader`，内容与回执完全相同；`getRegisteredCount()` 返回记录数。`reserve` 标 `@Monitored`，构造器参数用 `@Qualifier("emailNotice")`。
 
 ### 图书借阅
 

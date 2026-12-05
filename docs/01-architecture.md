@@ -4,7 +4,7 @@
 
 MiniSpring 只做四件事：对象定义与注册、构造器依赖装配、作用域与生命周期、基于接口的透明方法增强。业务 demo 只写业务规则，不实现容器机制。
 
-不做：字段/Setter/集合注入、`BeanPostProcessor`、类代理、事务、切点表达式、多线程容器、数据库、前端、登录、HTTP API、真实短信网关。选做扫描与命令队列不实现，只留设计说明。
+边界与禁止事项见 `03` §1，此处不重复。
 
 ## 2. 模块与依赖
 
@@ -104,4 +104,3 @@ singleton 同时保存两份引用：原始目标（用于 `@Destroy`）与对�
 - 接口只放在边界：容器 API、两个业务 API、通知边界、事件监听边界；内部实现类不先抽接口。
 - 不硬套 `controller/repository/dto` 分层，`api/service/store/notice/config/app` 足够。
 - 异常信息要能定位问题：bean 名称、期望类型、实际类型、候选列表、依赖路径。
-- 图源用 PlantUML 放 `docs/diagrams/`，导出图放 `export/`，DOCX 只引用导出图。

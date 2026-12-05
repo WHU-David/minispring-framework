@@ -59,4 +59,4 @@ Dependency direction: `minispring-tests -> demo-* -> minispring-core`. `minispri
 
 ## Known limitations
 
-The optional `@Component` scanner and in-memory command queue are **not implemented**; only design notes are kept (see `docs/03-scope-and-acceptance.md` §2 and ADR-004). The full limitation list is in `docs/03-scope-and-acceptance.md` §6.
+The optional `@Component` scanner and in-memory command queue are **not implemented**; only design notes are kept (see `docs/03-scope-and-acceptance.md` §2). The full limitation list is in that file §5.

@@ -62,41 +62,7 @@
 - I4：`S[name]` 存在后，同容器后续请求返回同一引用（含同一代理）。
 - I5：未登记的类型不会因为出现在构造器参数里而被创建。
 
-### 2.4 伪代码
-
-```text
-getBean(name):
-    require state == RUNNING                 # R1
-    d = D[name] or throw BeanNotFound(name)  # R2
-    if d.scope == SINGLETON and S has name:
-        return S[name]                       # R4
-    if name in C:
-        throw Circular(path(C) + name)       # R5
-    C.add(name)
-    try:                                     # R6
-        args = [resolve(p) for p in ctorParams(d)]
-        target = reflectNew(d.beanClass, args)
-        lifecycle.init(target)
-        external = proxyFor(target) if needsMonitoring(d) else target
-        if d.scope == SINGLETON:             # R7
-            T[name] = target
-            S[name] = external
-        return external
-    finally:                                 # R8
-        C.remove(name)
-
-resolve(p):
-    if p has @Qualifier("q"):
-        d = D[q] or throw BeanNotFound(q)
-        require p.type.isAssignableFrom(d.beanClass) else throw InvalidBeanDefinition
-        return getBeanInternal(d)            # 内部路径，不计数
-    candidates = byType(p.type)
-    if empty: throw BeanNotFound(p.type)
-    if candidates.size > 1: throw Ambiguous(candidates)
-    return getBeanInternal(candidates[0])
-```
-
-两个易错点：递归必须走内部路径，不能回头调 Context 计数入口（否则 T13 失败）；`C.remove` 必须在 `finally`，否则构造器或 `@Init` 抛异常后，下次请求会被误判成循环。
+补充两条：递归解析依赖必须走内部路径，不能回头调 Context 的计数入口，否则外部统计会多计（T13）；`C.remove` 必须放在 `finally`，否则构造器或 `@Init` 抛异常后，下一次请求会被误判成循环。
 
 ## 3. 计算模型②：图书借阅
 
@@ -128,25 +94,6 @@ resolve(p):
 - I3：拒绝是原子的——状态、记录数、事件计数全部不变，不允许半完成。
 - I4：`BorrowSucceededEvent` 只在 `AVAILABLE → BORROWED` 且记录写入后发布，每次成功恰好一次。
 - I5：记录只增不减，记录数等于历史成功借阅次数。
-
-### 3.5 伪代码
-
-```text
-borrow(borrowerId, type, bookId):
-    book = store.find(bookId) or throw BookNotFound
-    if not book.state.canBorrow():            # 由状态对象判断
-        throw BorrowRejected(book.state)      # I3：不改任何数据
-    days = policyRouter.select(type).loanDays()   # B01
-    book.state = book.state.onBorrow()             # → BORROWED
-    record = store.addRecord(borrowerId, bookId, days)
-    publisher.publish(BorrowSucceeded(...))        # I4：仅成功路径
-    return record
-
-returnBook(borrowerId, bookId):
-    book = store.find(bookId) or throw BookNotFound
-    if not book.state.canReturn(): throw ReturnRejected(book.state)
-    book.state = book.state.onReturn()        # → AVAILABLE
-```
 
 本节只回答“满足什么条件得到什么结果”，谁按什么顺序执行、异常如何退出见 §4.3。
 

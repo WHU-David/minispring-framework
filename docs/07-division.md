@@ -20,17 +20,7 @@
 
 测试类放置：A/B 放 `tests/framework`、`tests/failure`；C 放 `tests/business`；D 放 `tests/framework`、`tests/business`、`tests/integration`。`tests/support`、`tests/integration` 的公共设施由 D 维护，测试类仍按 T-ID 归属。
 
-四模型 `docs/08-four-models.md` 按节归属，验收时各讲自己那节：
-
-| 节 | 内容 | 主写 |
-|---|---|---|
-| §1 | 问题模型 | A |
-| §2 | 计算模型①：Bean 获取 | A |
-| §3 | 计算模型②：图书借阅 | C |
-| §4.1、§4.2 | 执行模型：普通获取、依赖装配与失败 | A |
-| §4.3 | 执行模型：AOP 与业务协作 | B + C |
-| §4.4 | 执行模型：关闭容器 | B |
-| §5、§6 | 结构模型引用、模型与验证对应 | D 汇总 |
+四模型 `docs/08-four-models.md` 各节的编写与验收归属见该文件 §0，验收时各讲自己那节。
 
 ## 3. 接口交接
 

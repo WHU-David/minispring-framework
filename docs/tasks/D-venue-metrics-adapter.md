@@ -1,7 +1,7 @@
 # D 场地登记、统计与短信适配
 
 - Owner：D
-- 状态：未开始
+- 状态：进行中。可独立完成的部分已落地并真跑测试（`04` §5，21 tests 全绿）；剩余项被 B 的代理/作用域、C 的借阅工作流、A 的无参 Context 门禁阻塞。
 - 目标：完成场地 demo、访问统计装饰器、短信适配与集成打包。
 
 ## 范围内
@@ -35,3 +35,25 @@
 - `MetricsBeanFactory` 不能把 `DefaultBeanFactory` 变成空壳；统计只包外部请求。
 - 适配器不能修改 `LegacySmsClient` 类声明与公开方法签名；`false` 分支用 Mockito 测。
 - 文档汇总不能替代各 owner 的章节，D 只做总装与格式。
+
+## 进展（2026-12-06，分支 `feat/d-venue-metrics`）
+
+已完成，且已由真实构建验证（`mvn clean verify`：21 tests，0 失败）：
+
+| 项 | 落点 | 证据 |
+|---|---|---|
+| 统计装饰器 | `core/metrics/MetricsBeanFactory` | T12（2 成功 + 1 失败）、T12 异常不被吞、T12 生命周期调用不计数、T13 递归不计数、T13 失败只计一次、T13 作用域语义不变 |
+| 场地 demo（除入口） | `store/VenueStore`、`notice/CampusNoticeSender`、`notice/EmailNoticeSender`、`service/VenueService`（`@Monitored` + `@Qualifier("emailNotice")`）、`config/VenueConfig` | `VenueServiceTest`（回执/记录/通知/计数）、`VenueWiringTest`（注册 + Qualifier + 接口查找 + 双渠道歧义） |
+| 短信适配 + 邮件实现 | `notice/SmsNoticeAdapter`、`notice/EmailNoticeSender`（library） | T17 三条（`pushText` 一次、false → `NotificationException`、第三方类声明与签名未变） |
+| 测试支撑 | `tests/support`：`RecordingVenueNotice`、`RecordingLibraryNotice`、`RecordingTraceSink`、`TestBeans`、`TestContexts` | 被上述测试共用 |
+| 决策记录 | `docs/adr/ADR-006-production-wiring.md`（提议） | 待 A 确认 |
+
+被门禁阻塞、**尚未开工**（不写“通过”）：
+
+| 待办 | 阻塞原因 | 解锁条件 |
+|---|---|---|
+| `VenueApplication`、README 两 demo 命令 | 无参 `new MiniApplicationContext()` 不存在 | ADR-006 被 A 接受并落地 |
+| T13b（装饰器不破坏代理语义）、V02 轨迹 | B 的 `ProxyFactory`/拦截器未实现 | B 交付 `ProxyFactory` + 两个拦截器 + `TraceSink` 实现 |
+| T14、T18、L06–L08 | 同上，且 C 的 `LibraryService`/工作流/监听器未实现 | B、C 交付后联调（计划里的 D5 门禁） |
+| 两套 `LibraryConfig`、`LibraryApplication` | 依赖 C 的 `LibraryService`、`NoticeListener`、`BorrowEventPublisher` 构造签名 | C 交付签名 |
+| 总装打包、DOCX | 依赖全套测试结果 | T14/T18 绿后 |

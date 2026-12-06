@@ -23,12 +23,12 @@
 | T09 | 框架 | 轨迹 `log-enter/timer-start/target/timer-end/log-exit`；目标一次 | B | 未开始 |
 | T10 | 框架 | 目标抛运行时异常：原异常传播，两层 `finally` 仍执行 | B | 未开始 |
 | T11 | 框架 | 增强 Bean 经其他 Bean 接口注入仍经过代理；实现类获取明确失败 | B | 未开始 |
-| T12 | 框架 | 装饰器外部 2 成功 + 1 失败统计准确；异常不被吞 | D | 未开始 |
-| T13 | 框架 | 递归依赖不增加外部统计；装饰器不改变作用域/代理语义 | D | 未开始 |
+| T12 | 框架 | 装饰器外部 2 成功 + 1 失败统计准确；异常不被吞 | D | 已通过 |
+| T13 | 框架 | 递归依赖不增加外部统计；装饰器不改变作用域/代理语义 | D | 部分通过（计数与作用域已验；代理语义待 B 的 `ProxyFactory`，T13b） |
 | T14 | 集成 | 场地回执、记录数、通知内容正确；监控增强生效 | D | 未开始 |
 | T15 | 业务 | 学生 14 天/教师 30 天；状态转换；失败不产生记录或事件 | C | 未开始 |
 | T16 | 业务 | 成功事件通知/审计各一次；失败不触发；单监听器失败不阻断另一个 | C | 未开始 |
-| T17 | 业务 | 短信适配器调用 `pushText` 一次；`true/false` 正确映射 | D | 未开始 |
+| T17 | 业务 | 短信适配器调用 `pushText` 一次；`true/false` 正确映射 | D | 已通过 |
 | T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 未开始 |
 
 场景映射：T14 覆盖 V01–V02；T15/T16 覆盖 L01–L05；T17 覆盖 L07–L08；T18 覆盖 L06。
@@ -64,3 +64,7 @@ T10 异常路径断言同一顺序后原异常再抛出，即 `...-> log-exit ->
 | 2026-12-05 | — | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 骨架复验：5 模块编译通过，surefire 无测试可执行 |
 | 2026-12-05 | A：T01、T04–T07、F01–F03 | 离线 clean verify | Java 21 / Maven 3.9.16 | BUILD FAILURE | 本机缺少 Byte Buddy 依赖，测试尚未执行 |
 | 2026-12-05 | A：T01、T04–T07、F01–F03 | mvn -B clean verify | Java 21 / Maven 3.9.16 | BUILD SUCCESS | 8 tests，0 failures/errors/skipped；作用域等使用测试协作者 |
+| 2026-12-06 | 基线复验（D 接手前） | `mvn -B -s _local-maven-settings.xml clean verify` | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 8 tests；确认 A 的 5 个容器测试 + 3 个定义失败测试仍全绿 |
+| 2026-12-06 | D：T12、T13（计数/作用域）、T17、场地业务与装配 | 同上 | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 21 tests，0 failures（新增 13 个：`MetricsBeanFactoryTest` 6、`SmsNoticeAdapterTest` 3、`VenueServiceTest` 2、`VenueWiringTest` 2） |
+
+说明：本地因 `~/.m2` 不在工作区且中央仓库不可达，统一用工作区内仓库与镜像（`_local-maven-settings.xml`，位于仓库之外，不进提交包）；换到普通环境仍是标准 `mvn clean verify`。

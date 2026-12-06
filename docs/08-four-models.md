@@ -166,6 +166,12 @@ LibraryService.borrow(...)
 
 关键点：事件只在状态迁移与记录写入都成功后发布；单个监听器失败被记录后继续，审计不会因通知失败而丢失（ADR-005）。
 
+适配层在这条路径上的位置：`NoticeListener` 只认识 `NoticeSender.send(recipient, message)`，不知道短信 SDK 的存在；
+`SmsNoticeAdapter` 是唯一出现 `pushText` 的地方，`LegacySmsClient` 的类声明与公开签名保持不变。因此把邮件换成短信时，
+`AbstractBorrowWorkflow`、`LibraryService`、`NoticeListener`、`BorrowEventPublisher` 都不改，只有装配（哪套 `LibraryConfig`）变。
+返回 `false` 时适配器抛 `NotificationException`，是否影响借阅结果由 ADR-005 的失败策略决定，不由适配器决定。
+证据：T17（`pushText` 恰好一次、`false` → `NotificationException`、第三方类 `final` 且签名不变）。
+
 ### 4.4 关闭容器
 
 ```text

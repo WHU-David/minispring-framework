@@ -12,6 +12,9 @@ import java.util.Objects;
  * adapter owns the impedance mismatch (recipient vs. phone argument, boolean result vs.
  * exception). Switching channels therefore only changes assembly, not the borrowing
  * workflow or the notice listener.</p>
+ *
+ * <p>Known limitation: the domain model has no phone number, so the {@code recipient}
+ * identifier is passed through as {@code phone} unchanged.</p>
  */
 public class SmsNoticeAdapter implements NoticeSender {
 

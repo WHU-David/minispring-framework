@@ -52,8 +52,14 @@
 
 | 待办 | 阻塞原因 | 解锁条件 |
 |---|---|---|
-| `VenueApplication`、README 两 demo 命令 | 无参 `new MiniApplicationContext()` 不存在 | ADR-006 被 A 接受并落地 |
+| `VenueApplication`、`LibraryApplication`、README 两 demo 命令 | 无参 `new MiniApplicationContext()` 不存在 | ADR-006 被 A 接受并落地 |
 | T13b（装饰器不破坏代理语义）、V02 轨迹 | B 的 `ProxyFactory`/拦截器未实现 | B 交付 `ProxyFactory` + 两个拦截器 + `TraceSink` 实现 |
-| T14、T18、L06–L08 | 同上，且 C 的 `LibraryService`/工作流/监听器未实现 | B、C 交付后联调（计划里的 D5 门禁） |
-| 两套 `LibraryConfig`、`LibraryApplication` | 依赖 C 的 `LibraryService`、`NoticeListener`、`BorrowEventPublisher` 构造签名 | C 交付签名 |
+| 两套 `LibraryConfig` | 签名已到手（C 2026-12-07 交付），但装配后无法运行 | 与 `VenueApplication` 同批，等无参 Context |
+| T14 | 等 B 的代理 + 无参 Context | 同上 |
+| T18、L06–L08 | 等 B 的代理（AOP 生效）且需 C 的装配名 | B 交付后联调 |
 | 总装打包、DOCX | 依赖全套测试结果 | T14/T18 绿后 |
+
+## 交接记录
+
+- 2026-12-07：C 交付图书业务域（T15 7 例、T16 3 例，18 tests 全绿）。给出的装配名：`bookStore`、`borrowRecordStore`、`borrowPolicyRouter`、`borrowEventPublisher`、`noticeListener`、`auditListener`、`borrowWorkflow`、`returnWorkflow`、`libraryService`；`@Monitored` 只在 `LibraryService.borrow`；同一容器只注册一个 `NoticeSender` 实现，否则 `NoticeListener` 按类型解析会歧义；监听器由入口在 `start()` 后 `publisher.addListener(...)` 加入；通知正文固定为 `借阅成功:{bookId}:{loanDays}天`。
+- 2026-12-07：D 分支已合并 `main`（含 C 的提交）并把冲突（README、`04` 台账）按“两边都不丢”解决，合并后全量 31 tests 通过；分支已推送，PR #1 更新到 `b450eaf`。

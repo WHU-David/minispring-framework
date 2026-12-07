@@ -54,7 +54,7 @@
 |---|---|---|
 | `VenueApplication`、`LibraryApplication`、README 两 demo 命令 | 无参 `new MiniApplicationContext()` 不存在 | ADR-006 被 A 接受并落地 |
 | T13b（装饰器不破坏代理语义）、V02 轨迹 | B 的 `ProxyFactory`/拦截器未实现 | B 交付 `ProxyFactory` + 两个拦截器 + `TraceSink` 实现 |
-| 两套 `LibraryConfig` | 签名已到手（C 2026-12-07 交付），但装配后无法运行 | 与 `VenueApplication` 同批，等无参 Context |
+| 两套 `LibraryConfig`、`LibraryApplication` | 配置已写、装配已测（`LibraryAssemblyTest` 3 例，34 tests 全绿）；入口类仍需无参 Context | 与 `VenueApplication` 同批，等无参 Context |
 | T14 | 等 B 的代理 + 无参 Context | 同上 |
 | T18、L06–L08 | 等 B 的代理（AOP 生效）且需 C 的装配名 | B 交付后联调 |
 | 总装打包、DOCX | 依赖全套测试结果 | T14/T18 绿后 |

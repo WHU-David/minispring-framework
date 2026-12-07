@@ -29,7 +29,7 @@
 | T15 | 业务 | 学生 14 天/教师 30 天；状态转换；失败不产生记录或事件 | C | 已通过（2026-12-07） |
 | T16 | 业务 | 成功事件通知/审计各一次；失败不触发；单监听器失败不阻断另一个 | C | 已通过（2026-12-07） |
 | T17 | 业务 | 短信适配器调用 `pushText` 一次；`true/false` 正确映射 | D | 已通过 |
-| T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 未开始 |
+| T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 部分通过（两套装配与短信执行已验，`LibraryAssemblyTest`；AOP 待 B） |
 
 场景映射：T14 覆盖 V01–V02；T15/T16 覆盖 L01–L05；T17 覆盖 L07–L08；T18 覆盖 L06。
 
@@ -68,6 +68,7 @@ T10 异常路径断言同一顺序后原异常再抛出，即 `...-> log-exit ->
 | 2026-12-06 | D：T12、T13（计数/作用域）、T17、场地业务与装配 | 同上 | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 21 tests，0 failures（新增 13 个：`MetricsBeanFactoryTest` 6、`SmsNoticeAdapterTest` 3、`VenueServiceTest` 2、`VenueWiringTest` 2） |
 | 2026-12-07 | C：T15、T16 | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 18 tests，0 failures；`LibraryBorrowRulesTest` 7 例 + `LibraryBorrowEventTest` 3 例 |
 | 2026-12-07 | 合并 main（含 C 的 T15/T16）后全量 | `mvn -B -s _local-maven-settings.xml clean verify` | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 31 tests，0 failures；合并冲突只在 README 与本节，已按“两边都不丢”解决 |
+| 2026-12-07 | D：T18 装配部分（两套 `LibraryConfig` + `LibraryAssemblyTest`） | 同上 | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 34 tests，0 failures；邮件装配 30 天、短信装配 14 天、只换渠道时 `NoticeListener` 与工作流零改动；AOP 仍待 B |
 
 当前状态：T01、T04–T07、F01–F03、T12、T15、T16、T17 已通过；T13 部分通过（代理语义待 B）；T14、T18、T02、T03、T08–T11、F04–F05 未实现。
 

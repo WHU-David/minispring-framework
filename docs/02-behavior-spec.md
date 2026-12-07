@@ -104,6 +104,7 @@ log-enter -> timer-start -> target -> timer-end -> log-exit
 通知渠道：
 
 - 邮件实现与 `SmsNoticeAdapter` 都实现 `NoticeSender.send(recipient, message)`。
+- 通知正文固定为 `借阅成功:{bookId}:{loanDays}天`，收件人为借阅者标识；渠道实现只负责投递，不改文案。
 - `SmsNoticeAdapter` 组合不可修改的 `LegacySmsClient`；`send` 内调用 `pushText(recipient, message)`；返回 `false` 映射为 `NotificationException`。
 - 切换邮件/短信只改装配，不改 `AbstractBorrowWorkflow`、`LibraryService` 或 `NoticeListener` 主体逻辑。
 

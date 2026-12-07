@@ -26,8 +26,8 @@
 | T12 | 框架 | 装饰器外部 2 成功 + 1 失败统计准确；异常不被吞 | D | 未开始 |
 | T13 | 框架 | 递归依赖不增加外部统计；装饰器不改变作用域/代理语义 | D | 未开始 |
 | T14 | 集成 | 场地回执、记录数、通知内容正确；监控增强生效 | D | 未开始 |
-| T15 | 业务 | 学生 14 天/教师 30 天；状态转换；失败不产生记录或事件 | C | 未开始 |
-| T16 | 业务 | 成功事件通知/审计各一次；失败不触发；单监听器失败不阻断另一个 | C | 未开始 |
+| T15 | 业务 | 学生 14 天/教师 30 天；状态转换；失败不产生记录或事件 | C | 通过（2026-12-06） |
+| T16 | 业务 | 成功事件通知/审计各一次；失败不触发；单监听器失败不阻断另一个 | C | 通过（2026-12-06） |
 | T17 | 业务 | 短信适配器调用 `pushText` 一次；`true/false` 正确映射 | D | 未开始 |
 | T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 未开始 |
 
@@ -64,3 +64,6 @@ T10 异常路径断言同一顺序后原异常再抛出，即 `...-> log-exit ->
 | 2026-12-05 | — | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 骨架复验：5 模块编译通过，surefire 无测试可执行 |
 | 2026-12-05 | A：T01、T04–T07、F01–F03 | 离线 clean verify | Java 21 / Maven 3.9.16 | BUILD FAILURE | 本机缺少 Byte Buddy 依赖，测试尚未执行 |
 | 2026-12-05 | A：T01、T04–T07、F01–F03 | mvn -B clean verify | Java 21 / Maven 3.9.16 | BUILD SUCCESS | 8 tests，0 failures/errors/skipped；作用域等使用测试协作者 |
+| 2026-12-07 | C：T15、T16 | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | C 分支 rebase 到 A 之后全量 18 tests，0 failures；`LibraryBorrowRulesTest` 7 例 + `LibraryBorrowEventTest` 3 例 |
+
+当前状态：T01、T04–T07、F01–F03、T15、T16 已通过；其余 T-ID 尚未实现。

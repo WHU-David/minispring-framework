@@ -7,17 +7,21 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-Currently `mvn clean verify` runs 21 tests with 0 failures: container registration and constructor
-injection (T01, T04–T07, F01–F03), the metrics decorator (T12, T13 counting and scope semantics),
-the venue registration business rules and wiring (receipt, record, `@Qualifier`, interface lookup),
-and the SMS adapter (T17). See the real ledger in `docs/04-test-plan.md` §5.
+Currently `mvn clean verify` runs 31 tests with 0 failures:
+
+- container registration and constructor injection (T01, T04–T07, F01–F03);
+- the metrics decorator (T12, and T13's counting and scope semantics);
+- the venue registration business rules and wiring (receipt, record, `@Qualifier`, interface lookup);
+- the SMS adapter (T17);
+- the library business tests (T15 borrowing rules and state transitions, T16 success events and listener isolation).
 
 Not done yet, and therefore not claimed as working:
 
 - the production no-arg `new MiniApplicationContext()` assembly (proposal in `docs/adr/ADR-006-production-wiring.md`),
   so the two demo entry classes cannot run yet;
 - scopes, lifecycle and the JDK proxy (owner B), so `@Monitored` tracing (T09–T11, T13b, T14, V02) is unverified;
-- the borrowing workflow, policies, states and listeners (owner C), so T15/T16/T18 are not implemented.
+- the container-level library/proxy integration (T18, L06–L08) and the demo entry classes.
+
 
 ## Requirements
 

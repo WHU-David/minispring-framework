@@ -1,7 +1,7 @@
 # C 图书借阅业务规则与流程
 
 - Owner：C
-- 状态：未开始
+- 状态：已完成（2026-12-06，T15/T16 通过）
 - 目标：完成图书借阅业务域与四个业务模式。
 
 ## 范围内
@@ -35,3 +35,10 @@
 - 模板方法只有一个子类会退化成假模板；`BorrowWorkflow` 必须真实覆盖 `afterCommitted`。
 - 枚举 + switch 会退化成非 State；行为必须委托给状态对象。
 - 事件必须在保存成功后发布，拒绝路径零事件。
+
+## 进展
+
+- 2026-12-06：业务域、三态、策略、模板流程、事件、监听器与服务全部落地；T15（7 例）、T16（3 例）真实通过。
+- 装配名（交给 D）：`bookStore`、`borrowRecordStore`、`borrowPolicyRouter`、`borrowEventPublisher`、`noticeListener`、`auditListener`、`borrowWorkflow`、`returnWorkflow`、`libraryService`；`@Monitored` 只在 `LibraryService.borrow`。
+- 同一容器只注册一个 `NoticeSender` 实现（邮件或短信），否则 `NoticeListener` 按类型解析会歧义；监听器由入口在 `start()` 后 `publisher.addListener(...)` 显式加入。
+- 通知正文固定为 `借阅成功:{bookId}:{loanDays}天`，收件人为借阅者标识。

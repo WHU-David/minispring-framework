@@ -4,21 +4,21 @@ import edu.course.demo.library.domain.BorrowRecord;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
- * 内存借阅记录表：记录只增不减，数量等于历史成功借阅次数。
- *
- * <p>归还不会删除记录；图书状态由 {@code Book} 自己维护，记录表不做状态判断。
+ * 内存借阅记录表：记录只追加，不因归还而删除。
  */
 public final class BorrowRecordStore {
 
     private final List<BorrowRecord> records = new ArrayList<>();
 
+    /** 追加一条成功借阅记录。 */
     public void add(BorrowRecord record) {
-        records.add(record);
+        records.add(Objects.requireNonNull(record, "record must not be null"));
     }
 
-    /** 对外只暴露数量，避免调用方绕过流程直接改记录。 */
+    /** 返回历史成功借阅次数。 */
     public int count() {
         return records.size();
     }

@@ -1,4 +1,4 @@
 /**
- * Email and SMS container configurations. Owner: D.
+ * 邮件与短信装配配置。
  */
 package edu.course.demo.library.config;

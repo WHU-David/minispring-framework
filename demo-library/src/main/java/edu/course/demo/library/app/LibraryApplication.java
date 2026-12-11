@@ -13,8 +13,7 @@ import edu.course.demo.library.store.BookStore;
 import edu.course.minispring.context.MiniApplicationContext;
 
 /**
- * Library demo entry point. The default channel is the SMS adapter; pass {@code email}
- * as the first argument to run the same workflow with the email implementation.
+ * 图书演示入口：默认短信渠道，传入 email 使用邮件渠道。
  */
 public final class LibraryApplication {
 
@@ -48,6 +47,7 @@ public final class LibraryApplication {
         }
     }
 
+    /** 放入三本演示书：两本可借，一本维修中。 */
     private static void seedBooks(BookStore books) {
         books.add(new Book("b-1", "设计模式"));
         books.add(new Book("b-2", "软件框架设计"));

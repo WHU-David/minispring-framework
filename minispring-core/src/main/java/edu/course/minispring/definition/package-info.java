@@ -1,4 +1,4 @@
 /**
- * Bean definition and registry contracts. Owner: A.
+ * Bean definition and registry contracts.
  */
 package edu.course.minispring.definition;

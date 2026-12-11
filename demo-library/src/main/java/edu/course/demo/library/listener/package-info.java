@@ -1,4 +1,4 @@
 /**
- * Notification and audit listeners. Owner: C.
+ * 通知与审计监听器。
  */
 package edu.course.demo.library.listener;

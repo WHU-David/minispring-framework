@@ -1,4 +1,4 @@
 /**
- * Venue application service. Owner: D.
+ * Venue application service.
  */
 package edu.course.demo.venue.service;

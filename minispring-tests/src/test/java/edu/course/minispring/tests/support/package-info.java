@@ -1,4 +1,4 @@
 /**
- * Shared test beans and recording doubles. Owner: D.
+ * Shared test beans and recording doubles.
  */
 package edu.course.minispring.tests.support;

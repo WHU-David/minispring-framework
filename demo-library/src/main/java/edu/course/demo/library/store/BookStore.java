@@ -4,25 +4,25 @@ import edu.course.demo.library.domain.Book;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 
 /**
- * 内存图书表：按编号保存图书，由容器管理为单例。
- *
- * <p>只做存取，不判断状态、不创建记录；换数据库时才需要改本类。
+ * 内存图书表：负责存取和重复编号校验，不参与状态判断。
  */
 public final class BookStore {
 
-    /** LinkedHashMap 只为演示时输出顺序稳定，业务不依赖顺序。 */
+    /** 保持插入顺序，便于演示输出稳定；业务不依赖该顺序。 */
     private final Map<String, Book> books = new LinkedHashMap<>();
 
-    /** 上架一本图书；编号重复立即报错，避免静默覆盖已有图书。 */
+    /** 上架图书；编号重复直接报错，避免静默覆盖。 */
     public void add(Book book) {
+        Objects.requireNonNull(book, "book must not be null");
         if (books.putIfAbsent(book.id(), book) != null) {
             throw new IllegalArgumentException("duplicate book id: " + book.id());
         }
     }
 
-    /** 取图书；编号不存在说明调用方给了错误输入，直接报错而不是返回 null。 */
+    /** 按编号取书；不存在时直接拒绝错误输入。 */
     public Book require(String bookId) {
         Book book = books.get(bookId);
         if (book == null) {

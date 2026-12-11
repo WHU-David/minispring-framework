@@ -1,10 +1,9 @@
 package edu.course.demo.library.notice;
 
 /**
- * Simulated email notice for library borrowing. One of the two interchangeable
- * {@code NoticeSender} implementations selected at assembly time.
+ * 模拟邮件通知：把消息输出到标准输出。
  */
-public class EmailNoticeSender implements NoticeSender {
+public final class EmailNoticeSender implements NoticeSender {
 
     @Override
     public void send(String recipient, String message) {

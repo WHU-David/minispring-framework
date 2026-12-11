@@ -1,7 +1,12 @@
 package edu.course.minispring.definition;
 
 import edu.course.minispring.exception.DuplicateBeanException;
-import java.util.*;
+
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 public final class DefaultBeanDefinitionRegistry implements BeanDefinitionRegistry {
     private final Map<String, BeanDefinition> definitions = new LinkedHashMap<>();

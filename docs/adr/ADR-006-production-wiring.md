@@ -16,7 +16,7 @@ try (MiniApplicationContext ctx = new MiniApplicationContext()) {
 }
 ```
 
-`01-architecture` §4.1 也把无参构造列入公开 API 基线。此前 `MiniApplicationContext` 只有一个 5 参协作者构造器，生产入口、两个 demo 和 T14/T18 的 AOP 部分都无法落地。
+`01-architecture` §4.1 也把无参构造列入公开 API 基线。此前 `MiniApplicationContext` 没有无参生产构造，生产入口、两个 demo 和 T14/T18 的 AOP 部分都无法落地。
 
 ## 决策
 
@@ -56,7 +56,7 @@ public MiniApplicationContext(TraceSink trace) {
 - `LifecycleManager.initializeAndExpose` 先执行 `@Init`，再暴露对象；只有暴露成功后，singleton 的原始目标才进入销毁队列。这样代理对象不会被误当成销毁目标。
 - `MetricsBeanFactory` 只装饰最外层 `BeanFactory`；递归构造器依赖在 `DefaultBeanFactory` 内部解析，不计入外部统计。
 - `cleanup` 先逆序销毁 singleton，再清空 scope 缓存；重复 `close()` 由 Context 状态机保证不重复执行。
-- 5 参协作者构造器保留为测试装配缝；生产装配与 `TraceSink` 测试装配共用同一段接线。
+- `MiniApplicationContext(TraceSink)` 保留为测试装配缝；生产装配与测试装配共用同一段接线。
 - 构造器不创建 Bean；仍然在 `start()` 后首次 `getBean` 时懒创建。
 
 ## 替代方案

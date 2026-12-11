@@ -1,4 +1,4 @@
 /**
- * Venue notification implementations. Owner: D.
+ * Venue notification implementations.
  */
 package edu.course.demo.venue.notice;

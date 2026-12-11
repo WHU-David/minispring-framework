@@ -1,8 +1,7 @@
 package edu.course.demo.library.notice;
 
 /**
- * Library notification boundary. The email implementation and the SMS adapter
- * implement this same interface.
+ * 通知发送边界；邮件实现和短信适配器可互换。
  */
 public interface NoticeSender {
 

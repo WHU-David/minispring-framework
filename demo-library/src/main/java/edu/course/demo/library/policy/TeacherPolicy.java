@@ -1,6 +1,6 @@
 package edu.course.demo.library.policy;
 
-/** 教师借期 30 天（B01）。 */
+/** 教师借期 30 天。 */
 public final class TeacherPolicy implements BorrowPolicy {
 
     @Override

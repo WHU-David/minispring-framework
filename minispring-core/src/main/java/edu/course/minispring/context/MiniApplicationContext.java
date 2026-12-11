@@ -3,19 +3,28 @@ package edu.course.minispring.context;
 import edu.course.minispring.aop.ProxyFactory;
 import edu.course.minispring.aop.trace.SystemLoggerTraceSink;
 import edu.course.minispring.aop.trace.TraceSink;
-import edu.course.minispring.definition.*;
+import edu.course.minispring.definition.BeanDefinition;
+import edu.course.minispring.definition.DefaultBeanDefinitionRegistry;
 import edu.course.minispring.exception.ContainerClosedException;
-import edu.course.minispring.factory.*;
+import edu.course.minispring.factory.BeanFactory;
+import edu.course.minispring.factory.DefaultBeanFactory;
 import edu.course.minispring.lifecycle.DefaultLifecycleManager;
 import edu.course.minispring.metrics.BeanAccessStats;
 import edu.course.minispring.metrics.MetricsBeanFactory;
-import edu.course.minispring.scope.*;
-import java.util.*;
-import java.util.function.*;
+import edu.course.minispring.scope.PrototypeScope;
+import edu.course.minispring.scope.Scope;
+import edu.course.minispring.scope.ScopeType;
+import edu.course.minispring.scope.SingletonScope;
+
+import java.util.Map;
+import java.util.function.Supplier;
 
 import static edu.course.minispring.scope.ScopeType.PROTOTYPE;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 
+/**
+ * 容器对外外观：统一注册、启动、获取、统计和关闭入口。
+ */
 public final class MiniApplicationContext implements AutoCloseable {
     private enum State { NEW, RUNNING, CLOSED }
 
@@ -58,15 +67,6 @@ public final class MiniApplicationContext implements AutoCloseable {
                 singletons.clear();
             }
         };
-    }
-
-    public MiniApplicationContext(Map<ScopeType, Scope> scopes,
-                                  BiFunction<Object, BeanDefinition, Object> initializeAndExpose,
-                                  UnaryOperator<BeanFactory> decorate,
-                                  Supplier<BeanAccessStats> stats, Runnable cleanup) {
-        this.external = decorate.apply(new DefaultBeanFactory(registry, scopes, initializeAndExpose));
-        this.stats = stats;
-        this.cleanup = cleanup;
     }
 
     public void register(String name, Class<?> beanClass, ScopeType scopeType) {

@@ -3,7 +3,7 @@ package edu.course.demo.library.domain;
 import java.util.Objects;
 
 /**
- * Input value for a borrow operation.
+ * 借阅请求；构造时校验借阅者、身份和图书编号。
  */
 public record BorrowRequest(String borrowerId, BorrowerType borrowerType, String bookId) {
 

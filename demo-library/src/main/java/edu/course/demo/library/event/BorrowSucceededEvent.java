@@ -5,7 +5,7 @@ import edu.course.demo.library.domain.BorrowRecord;
 import java.util.Objects;
 
 /**
- * Published exactly once after a successful borrow.
+ * 借阅成功后发布一次的事件，携带成功记录。
  */
 public record BorrowSucceededEvent(BorrowRecord record) {
 

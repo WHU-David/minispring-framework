@@ -6,17 +6,14 @@ import edu.course.demo.library.legacy.LegacySmsClient;
 import java.util.Objects;
 
 /**
- * Adapts the immutable third-party SMS client to the {@link NoticeSender} boundary.
+ * 把不可修改的 {@link LegacySmsClient} 适配为 {@link NoticeSender}。
  *
- * <p>{@code LegacySmsClient} keeps its class declaration and public method signature; the
- * adapter owns the impedance mismatch (recipient vs. phone argument, boolean result vs.
- * exception). Switching channels therefore only changes assembly, not the borrowing
- * workflow or the notice listener.</p>
+ * <p>适配器负责参数与返回值的转换；第三方返回 false 时抛出
+ * {@link NotificationException}，不把 boolean 泄漏给业务层。</p>
  *
- * <p>Known limitation: the domain model has no phone number, so the {@code recipient}
- * identifier is passed through as {@code phone} unchanged.</p>
+ * <p>已知限制：领域模型没有电话号码，recipient 会原样作为 phone 传入。</p>
  */
-public class SmsNoticeAdapter implements NoticeSender {
+public final class SmsNoticeAdapter implements NoticeSender {
 
     private final LegacySmsClient client;
 

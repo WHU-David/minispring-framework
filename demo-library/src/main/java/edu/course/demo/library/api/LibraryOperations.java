@@ -5,7 +5,8 @@ import edu.course.demo.library.domain.BorrowRecord;
 import edu.course.demo.library.domain.BorrowerType;
 
 /**
- * Public library operations used by callers and tests.
+ * 图书借阅对外接口：借书、归还、查询状态与成功记录数。
+ * 调用方只依赖本接口，不依赖具体服务或代理实现。
  */
 public interface LibraryOperations {
 

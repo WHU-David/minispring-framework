@@ -1,4 +1,4 @@
 /**
- * Init and destroy lifecycle management. Owner: B.
+ * Init and destroy lifecycle management.
  */
 package edu.course.minispring.lifecycle;

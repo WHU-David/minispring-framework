@@ -1,4 +1,4 @@
 /**
- * Framework exception family. Owner: A.
+ * Framework exception family.
  */
 package edu.course.minispring.exception;

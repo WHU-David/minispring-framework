@@ -1,4 +1,4 @@
 /**
- * Observable trace sink. Owner: B.
+ * Observable trace sink.
  */
 package edu.course.minispring.aop.trace;

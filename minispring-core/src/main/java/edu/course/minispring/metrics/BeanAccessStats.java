@@ -13,8 +13,4 @@ public record BeanAccessStats(long totalRequests, long successfulRequests, long 
             throw new IllegalArgumentException("totalRequests must equal successfulRequests + failedRequests");
         }
     }
-
-    public static BeanAccessStats empty() {
-        return new BeanAccessStats(0, 0, 0);
-    }
 }

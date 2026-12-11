@@ -1,4 +1,4 @@
 /**
- * Venue public operations. Owner: D.
+ * Venue public operations.
  */
 package edu.course.demo.venue.api;

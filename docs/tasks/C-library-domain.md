@@ -55,7 +55,7 @@
   - `LibraryAssemblyTest` 原先使用测试协作者 scope；2026-12-11 已改为生产 scope/proxy，并补默认 Context 与四段轨迹断言。
   - `SmsNoticeAdapter` 把借阅者标识当手机号传入 `pushText`，属已声明限制；`false → NotificationException` 由 T17 覆盖。
 - 结论：D 的图书装配与短信适配可以合入；C 侧无需改业务代码。
-- 待办：D 对 C 的互审尚未回签；D 可在 PR 或本任务卡补意见，重点看状态迁移顺序、事件发布点和监听器失败策略。
+- 待办：无。本轮代码审查已复核状态迁移顺序、事件发布点和监听器失败策略，无阻塞问题；C 侧无需改业务代码。
 
 ## 验收结果
 

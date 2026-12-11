@@ -1,4 +1,4 @@
 /**
- * MiniApplicationContext facade. Owner: A.
+ * MiniApplicationContext facade.
  */
 package edu.course.minispring.context;

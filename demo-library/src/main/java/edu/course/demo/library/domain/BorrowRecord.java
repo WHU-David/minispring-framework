@@ -1,7 +1,7 @@
 package edu.course.demo.library.domain;
 
 /**
- * Successful borrow record. The loan period is stored in days.
+ * 成功借阅记录；loanDays 为借期天数。
  */
 public record BorrowRecord(String borrowerId, String bookId, int loanDays) {
 

@@ -1,4 +1,4 @@
 /**
- * Singleton and prototype scope strategies. Owner: B.
+ * Singleton and prototype scope strategies.
  */
 package edu.course.minispring.scope;

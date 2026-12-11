@@ -1,4 +1,4 @@
 /**
- * JDK proxy and invocation contracts. Owner: B.
+ * JDK proxy and invocation contracts.
  */
 package edu.course.minispring.aop;

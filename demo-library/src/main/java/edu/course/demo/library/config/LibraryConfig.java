@@ -16,18 +16,17 @@ import edu.course.minispring.context.MiniApplicationContext;
 import edu.course.minispring.scope.ScopeType;
 
 /**
- * Explicit registration shared by both library assemblies.
+ * 两套图书装配共用的注册入口。
  *
- * <p>Everything except the notification channel is identical between the email and the
- * SMS variant, so it is registered here once. The caller passes the single
- * {@link NoticeSender} to use: exactly one implementation must be registered per
- * container, otherwise {@code NoticeListener}'s type-based lookup would be ambiguous.</p>
+ * <p>除通知渠道外，其余协作对象完全一致；调用方必须提供唯一的
+ * {@link NoticeSender} 实现，否则按类型注入会歧义。</p>
  */
 public final class LibraryConfig {
 
     private LibraryConfig() {
     }
 
+    /** 注册共用协作对象；通知渠道由 noticeName/noticeType 指定。 */
     public static void register(MiniApplicationContext context, String noticeName,
                                 Class<? extends NoticeSender> noticeType) {
         context.register("bookStore", BookStore.class, ScopeType.SINGLETON);
@@ -45,10 +44,9 @@ public final class LibraryConfig {
     }
 
     /**
-     * Adds the two success listeners in a fixed order (notice first, audit second).
+     * 按固定顺序登记通知与审计监听器。
      *
-     * <p>This stays in the entry layer on purpose: the publisher is a business object, and
-     * MiniSpring does not provide collection injection or a framework-level event bus.</p>
+     * <p>监听器装配放在入口层：发布器是业务对象，容器不提供集合注入或事件总线。</p>
      */
     public static void attachListeners(MiniApplicationContext context) {
         BorrowEventPublisher publisher = context.getBean(BorrowEventPublisher.class);

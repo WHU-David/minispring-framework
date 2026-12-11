@@ -1,4 +1,4 @@
 /**
- * Annotation contracts. Owner: A.
+ * Annotation contracts.
  */
 package edu.course.minispring.annotation;

@@ -10,7 +10,7 @@
 - `BeanFactory`、`DefaultBeanFactory`：按名/按类型查找、懒创建、失败不入缓存。
 - `ConstructorResolver`：唯一 public 构造器、类型匹配、`@Qualifier`、缺失/歧义/循环依赖路径。
 - `MiniApplicationContext`：`register/start/getBean/close/getBeanAccessStats` 外观。
-- `util` 反射小工具与异常族。
+- 异常族与统一错误信息。
 
 ## 范围外
 

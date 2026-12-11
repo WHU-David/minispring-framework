@@ -1,16 +1,37 @@
+# Maven / 编译产物
 target/
 out/
 bin/
+*.class
+dependency-reduced-pom.xml
+
+# IDE 与工具链
 .idea/
 *.iml
 .classpath
 .project
 .settings/
 .vscode/
+.factorypath
+
+# 运行与调试输出
 *.log
-*.zip
+hs_err_pid*
+replay_pid*
+.attach_pid*
+
+# 合并与临时文件
+*.orig
+*.rej
+*.bak
+*~
+
+# 系统文件
 .DS_Store
 Thumbs.db
+
+# 打包与本地资料
+*.zip
 deliverables/
 .env
 *.key

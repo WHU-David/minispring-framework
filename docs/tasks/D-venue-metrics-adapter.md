@@ -1,7 +1,7 @@
 # D 场地登记、统计与短信适配
 
 - Owner：D
-- 状态：进行中。可独立完成的部分已落地并真跑测试（`04` §5，21 tests 全绿）；剩余项被 B 的代理/作用域、C 的借阅工作流、A 的无参 Context 门禁阻塞。
+- 状态：代码与验证已完成，只剩两个 demo 入口类等 A 的无参 Context（`04` §5 最新一行：52 tests 全绿）。
 - 目标：完成场地 demo、访问统计装饰器、短信适配与集成打包。
 
 ## 范围内
@@ -53,11 +53,19 @@
 | 待办 | 阻塞原因 | 解锁条件 |
 |---|---|---|
 | `VenueApplication`、`LibraryApplication`、README 两 demo 命令 | 无参 `new MiniApplicationContext()` 不存在 | ADR-006 被 A 接受并落地 |
-| T13b（装饰器不破坏代理语义）、V02 轨迹 | B 的 `ProxyFactory`/拦截器未实现 | B 交付 `ProxyFactory` + 两个拦截器 + `TraceSink` 实现 |
-| 两套 `LibraryConfig`、`LibraryApplication` | 配置已写、装配已测（`LibraryAssemblyTest` 3 例，34 tests 全绿）；入口类仍需无参 Context | 与 `VenueApplication` 同批，等无参 Context |
-| T14 | 等 B 的代理 + 无参 Context | 同上 |
-| T18、L06–L08 | 等 B 的代理（AOP 生效）且需 C 的装配名 | B 交付后联调 |
-| 总装打包、DOCX | 依赖全套测试结果 | T14/T18 绿后 |
+| 总装打包、DOCX 定稿 | 依赖全套测试结果与小组名 | 入口类落地后 |
+
+## 集成验证补齐（2026-12-11，合并 B 之后）
+
+B 的作用域/生命周期/代理进主线后，D 的剩余三块验证已全部落地（`mvn clean verify`：52 tests，0 失败）：
+
+| 项 | 落点 | 断言 |
+|---|---|---|
+| T13b：装饰器不破坏代理语义 | `tests/framework/MetricsProxyTest`（3 例） | 单例返回同一代理且计数 2；原型不缓存、两个代理都被拦截；按实现类查找仍报清晰类型错误并计入 failed |
+| T14 + V01/V02 | `tests/integration/VenueIntegrationTest`（3 例） | 回执/记录/计数一致；`@Qualifier` 选中邮件渠道且通知内容等于回执；两次获取同一代理，查询方法不产生轨迹 |
+| T18 的 AOP 半边 + L06 | `tests/integration/LibraryAopIntegrationTest`（2 例） | 短信装配下 `borrow` 经代理、四段轨迹、审计 1 条；按 `LibraryService` 查找报错；查询/归还方法不拦截 |
+
+说明：L07 的“`pushText` 被调用一次”只能在适配器层用 Mockito 证明（第三方类不记录调用），已由 T17 覆盖；此处证明的是装配与代理语义。
 
 ## 交接记录
 

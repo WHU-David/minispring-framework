@@ -7,15 +7,17 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-The latest `mvn clean verify` ran 44 tests with 0 failures. See the test ledger in `docs/04-test-plan.md` §5.
+The latest `mvn clean verify` ran 52 tests with 0 failures. See the test ledger in `docs/04-test-plan.md` §5.
 
 - Container registration and constructor injection (T01, T04–T07, F01–F03).
 - Scopes, lifecycle callbacks and JDK proxies through the context's collaborator constructor (T02, T03, T08–T11, F04–F05).
-- The metrics decorator (T12 and T13's counting and scope semantics).
-- Venue registration rules and wiring, including receipt, record, `@Qualifier` and interface lookup.
-- Library borrowing rules, state transitions and event delivery (T15, T16), the SMS adapter (T17), and library email/SMS wiring (part of T18).
+- The metrics decorator (T12, and T13 counting, scope and proxy semantics).
+- Venue registration end to end: receipt, record, `@Qualifier` notification and the `@Monitored` trace (T14, V01–V02).
+- Library borrowing rules, state transitions and event delivery (T15, T16), the SMS adapter (T17),
+  and the library email/SMS assemblies including the proxied borrow path (T18, L06).
 
-Default context wiring (ADR-006), the demo entry points, and the remaining proxy integration tests (T13b, T14 and the AOP portion of T18) are pending.
+Default context wiring (ADR-006) and the two demo entry points are still pending; until they land,
+the business paths are verified by the commands below.
 
 ## Requirements
 

@@ -3,14 +3,13 @@ package edu.course.minispring.tests.framework;
 import edu.course.minispring.annotation.Qualifier;
 import edu.course.minispring.context.MiniApplicationContext;
 import edu.course.minispring.exception.*;
-import edu.course.minispring.tests.support.ManagedContexts;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 
 public class ContainerTest {
     public static MiniApplicationContext context() {
-        return ManagedContexts.withTrace(message -> {});
+        return new MiniApplicationContext(message -> {});
     }
 
     interface Port {}

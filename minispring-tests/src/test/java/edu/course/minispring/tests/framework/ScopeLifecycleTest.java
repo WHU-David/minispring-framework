@@ -7,7 +7,6 @@ import edu.course.minispring.context.MiniApplicationContext;
 import edu.course.minispring.exception.BeanCreationException;
 import edu.course.minispring.exception.ContainerClosedException;
 import edu.course.minispring.exception.LifecycleException;
-import edu.course.minispring.tests.support.ManagedContexts;
 import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Proxy;
@@ -129,7 +128,7 @@ public class ScopeLifecycleTest {
     }
 
     @Test void t08_closeDestroysOriginalTargetsInReverseOrderAndReportsAllFailures() {
-        try (var context = ManagedContexts.withTrace(message -> {})) {
+        try (var context = new MiniApplicationContext(message -> {})) {
             context.register("dependent", Dependent.class, SINGLETON);
             context.register("client", Client.class, SINGLETON);
             context.register("resource", Resource.class, SINGLETON);
@@ -151,7 +150,7 @@ public class ScopeLifecycleTest {
     }
 
     @Test void t08_failedInitCanRetryAndOnlySuccessfulTargetIsDestroyed() {
-        try (var context = ManagedContexts.withTrace(message -> {})) {
+        try (var context = new MiniApplicationContext(message -> {})) {
             context.register("flaky", Flaky.class, SINGLETON);
             context.register("events", Events.class, SINGLETON);
             context.start();
@@ -167,7 +166,7 @@ public class ScopeLifecycleTest {
     }
 
     @Test void t08_invalidLifecycleSignaturesReportBeanAndAnnotation() {
-        try (var context = ManagedContexts.withTrace(message -> {})) {
+        try (var context = new MiniApplicationContext(message -> {})) {
             context.register("invalidInit", InvalidInit.class, SINGLETON);
             context.register("invalidDestroy", InvalidDestroy.class, PROTOTYPE);
             context.start();
@@ -178,8 +177,20 @@ public class ScopeLifecycleTest {
         }
     }
 
+    @Test void t08_defaultContextAlsoDestroysInitializedSingletons() {
+        Events events;
+        try (var context = new MiniApplicationContext()) {
+            context.register("events", Events.class, SINGLETON);
+            context.register("resource", Resource.class, SINGLETON);
+            context.start();
+            events = context.getBean(Events.class);
+            assertTrue(Proxy.isProxyClass(context.getBean(ResourcePort.class).getClass()));
+        }
+        assertEquals(List.of("construct resource", "init resource", "destroy resource"), events.steps);
+    }
+
     private static MiniApplicationContext resourceContext() {
-        var context = ManagedContexts.withTrace(message -> {});
+        var context = new MiniApplicationContext(message -> {});
         context.register("events", Events.class, SINGLETON);
         context.register("resource", Resource.class, SINGLETON);
         return context;

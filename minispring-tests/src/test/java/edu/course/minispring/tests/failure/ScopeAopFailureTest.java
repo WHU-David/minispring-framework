@@ -2,9 +2,9 @@ package edu.course.minispring.tests.failure;
 
 import edu.course.minispring.annotation.Destroy;
 import edu.course.minispring.annotation.Monitored;
+import edu.course.minispring.context.MiniApplicationContext;
 import edu.course.minispring.exception.ContainerClosedException;
 import edu.course.minispring.exception.ProxyCreationException;
-import edu.course.minispring.tests.support.ManagedContexts;
 import org.junit.jupiter.api.Test;
 
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
@@ -29,7 +29,7 @@ public class ScopeAopFailureTest {
     }
 
     @Test void f04_closedContextRejectsLookupByNameAndType() {
-        try (var context = ManagedContexts.withTrace(message -> {})) {
+        try (var context = new MiniApplicationContext(message -> {})) {
             context.register("attempts", Attempts.class, SINGLETON);
             context.start();
             assertInstanceOf(Attempts.class, context.getBean("attempts"));
@@ -40,7 +40,7 @@ public class ScopeAopFailureTest {
     }
 
     @Test void f05_monitoredClassWithoutInterfaceFailsAndIsNeverCached() {
-        try (var context = ManagedContexts.withTrace(message -> {})) {
+        try (var context = new MiniApplicationContext(message -> {})) {
             context.register("noInterface", NoInterface.class, SINGLETON);
             context.register("attempts", Attempts.class, SINGLETON);
             context.start();

@@ -18,6 +18,7 @@
 | 2026-12-10 | Doubao | C↔D 互审：图书装配与短信适配 | `LibraryConfig`、`LibraryEmailConfig`、`LibrarySmsConfig`、`SmsNoticeAdapter`、`LibraryAssemblyTest` | 核对单一 `NoticeSender`、`attachListeners` 一次、入口 seed、`false → NotificationException` | T17/T18 装配测试 34 tests | MODIFY：D 的入口需补 seed，`attachListeners` 加一次性说明 |
 | 2026-12-10 | Doubao | C 答辩材料与个人总结整理 | 主项目目录 `C-答辩材料.md`、`C-个人总结.md` | 与代码、测试、任务卡逐项核对，不虚构未实现项 | 文档交叉检查；`04` 台账有真实 34-test 记录 | ACCEPT |
 | 2026-12-07 | Codex | B 作用域、生命周期与代理 | `scope`、`lifecycle`、`aop`、B 验收测试 | 评审时核对代理创建失败的登记时机、逆序销毁与异常汇总 | JDK 21.0.10 下 `clean verify` 通过，见 `04` §5 | ACCEPT |
+| 2026-12-11 | Doubao | 全项目收口：合并 B、无参 Context、两个入口、T13b/T14/T18、最终打包 | `MiniApplicationContext`、`VenueApplication`、`LibraryApplication`、`VenueIntegrationTest`、`LibraryAssemblyTest`、`MetricsBeanFactoryTest`、`README`、`ADR-006` | 逐项核对接口契约、代理轨迹、统计边界与 demo 输出；`target` 只作为测试目标自记标记，不写进业务代码 | `mvn -B -o -ntp clean verify`：49 tests，0 failures；两个入口冒烟通过 | ACCEPT |
 
 ## 3. 阶段一：任务书冲突核对
 

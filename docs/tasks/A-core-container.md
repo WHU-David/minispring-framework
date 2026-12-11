@@ -1,7 +1,7 @@
 # A 容器核心与依赖注入
 
 - Owner：A
-- 状态：A 独立实现与八项测试通过；生产无参 Context 装配待 B、D 组件到位。
+- 状态：已完成（2026-12-11，T01/T04–T07/F01–F03 通过，生产无参 Context 已落地）。
 - 目标：完成“定义—创建—注入—上下文—异常”主链路。
 
 ## 范围内
@@ -32,3 +32,9 @@
 
 - 构造器解析与循环依赖路径容易写乱，先用最小 Bean 做 T04/T07。
 - 创建失败后缓存清理不彻底；创建标记必须在 `finally` 复位。
+
+## 进展
+
+- 2026-12-11：无参 `MiniApplicationContext()` 落地；每个 Context 独立装配 `SingletonScope`、`PrototypeScope`、`DefaultLifecycleManager`、`ProxyFactory(SystemLoggerTraceSink)`，最外层只包一次 `MetricsBeanFactory`；`close()` 逆序销毁后清空 scope 缓存。
+- 2026-12-11：`LifecycleManager` 统一为 `initializeAndExpose(target, definition, expose)`，避免“初始化了但没有登记销毁目标”的接口裂缝；ADR-006 已按实现更新。
+- 2026-12-11：`VenueApplication`、`LibraryApplication` 已可运行；T13b/T14/T18 集成测试通过，全量 49 tests。

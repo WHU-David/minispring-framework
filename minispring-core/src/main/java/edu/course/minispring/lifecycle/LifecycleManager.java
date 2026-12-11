@@ -2,13 +2,19 @@ package edu.course.minispring.lifecycle;
 
 import edu.course.minispring.definition.BeanDefinition;
 
+import java.util.function.Supplier;
+
 /**
- * Applies init callbacks and destroys successfully initialized singleton
- * targets in reverse initialization order.
+ * Applies init callbacks, exposes the object callers should see, and destroys
+ * successfully initialized singleton targets in reverse initialization order.
  */
 public interface LifecycleManager {
 
-    void initialize(Object target, BeanDefinition definition);
+    /**
+     * Runs {@code @Init} on the raw target, then exposes it (for example through a proxy).
+     * The raw singleton target is enlisted for destruction only after exposure succeeds.
+     */
+    <T> T initializeAndExpose(Object target, BeanDefinition definition, Supplier<T> expose);
 
     void close();
 }

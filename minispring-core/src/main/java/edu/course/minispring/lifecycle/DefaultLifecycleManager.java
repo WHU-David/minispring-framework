@@ -26,11 +26,6 @@ public final class DefaultLifecycleManager implements LifecycleManager {
     private boolean closed;
 
     @Override
-    public void initialize(Object target, BeanDefinition definition) {
-        initializeAndExpose(target, definition, () -> target);
-    }
-
-    /** Runs init on the target and enlists it for cleanup after successful exposure. */
     public <T> T initializeAndExpose(Object target, BeanDefinition definition, Supplier<T> expose) {
         if (closed) {
             throw new IllegalStateException("Lifecycle manager is closed");

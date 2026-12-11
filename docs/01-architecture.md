@@ -72,6 +72,7 @@ minispring-tests -> demo-venue   -> minispring-core
 
 ```text
 MiniApplicationContext implements AutoCloseable
+  MiniApplicationContext()          // production wiring, ADR-006
   void register(String name, Class<?> beanClass, ScopeType scopeType)
   void start()
   Object getBean(String name)
@@ -104,4 +105,4 @@ singleton 同时保存两份引用：原始目标（用于 `@Destroy`）与对�
 - 接口只放在边界：容器 API、两个业务 API、通知边界、事件监听边界；内部实现类不先抽接口。
 - 不硬套 `controller/repository/dto` 分层，`api/service/store/notice/config/app` 足够。
 - 异常信息要能定位问题：bean 名称、期望类型、实际类型、候选列表、依赖路径。
-当前 `MiniApplicationContext` 的协作者构造器接收作用域映射、初始化和代理函数、工厂装饰函数、统计快照与清理动作。B 的接线见 `docs/tasks/B-scope-lifecycle-aop.md`。无参生产装配由 A 接入 B 的组件与 D 的统计装饰器。
+当前 `MiniApplicationContext` 的协作者构造器接收作用域映射、初始化和代理函数、工厂装饰函数、统计快照与清理动作，保留为测试装配缝。无参生产构造器已完成：每个 Context 独立装配 `SingletonScope`、`PrototypeScope`、`DefaultLifecycleManager`、`ProxyFactory(SystemLoggerTraceSink)`，最外层只包装一次 `MetricsBeanFactory`；接线细节见 ADR-006。

@@ -69,6 +69,8 @@
 log-enter -> timer-start -> target -> timer-end -> log-exit
 ```
 
+`target` 不是拦截器输出：它是 `AopTest` 的测试目标在方法内部自己写入的标记。`VenueService`/`LibraryService` 的真实业务轨迹是四段 `log-enter -> timer-start -> timer-end -> log-exit`。
+
 - `timer-end` 同时向 `TraceSink` 提供 `System.nanoTime()` 的纳秒差值（ADR-007）。
 - 业务方法抛运行时异常时，原异常原样向调用者传播；`timer-end` 与 `log-exit` 仍执行（`finally` 语义）。
 - 每次代理调用创建新的 `MethodInvocation`；`proceed()` 按链顺序推进，业务目标只执行一次。

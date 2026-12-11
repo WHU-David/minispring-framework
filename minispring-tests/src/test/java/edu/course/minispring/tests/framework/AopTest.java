@@ -4,7 +4,6 @@ import edu.course.minispring.annotation.Monitored;
 import edu.course.minispring.aop.trace.TraceSink;
 import edu.course.minispring.context.MiniApplicationContext;
 import edu.course.minispring.exception.InvalidBeanDefinitionException;
-import edu.course.minispring.tests.support.ManagedContexts;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -145,7 +144,7 @@ public class AopTest {
         }
 
         var trace = new RecordingTrace();
-        var context = ManagedContexts.withTrace(trace);
+        var context = new MiniApplicationContext(trace);
         context.register("calls", Calls.class, SINGLETON);
         context.register("service", InheritedService.class, SINGLETON);
         context.register("client", Client.class, SINGLETON);

@@ -7,15 +7,13 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-The latest `mvn clean verify` ran 44 tests with 0 failures. See the test ledger in `docs/04-test-plan.md` §5.
+The latest `mvn clean verify` ran 49 tests with 0 failures. See the test ledger in `docs/04-test-plan.md` §5.
 
-- Container registration and constructor injection (T01, T04–T07, F01–F03).
-- Scopes, lifecycle callbacks and JDK proxies through the context's collaborator constructor (T02, T03, T08–T11, F04–F05).
-- The metrics decorator (T12 and T13's counting and scope semantics).
-- Venue registration rules and wiring, including receipt, record, `@Qualifier` and interface lookup.
-- Library borrowing rules, state transitions and event delivery (T15, T16), the SMS adapter (T17), and library email/SMS wiring (part of T18).
-
-Default context wiring (ADR-006), the demo entry points, and the remaining proxy integration tests (T13b, T14 and the AOP portion of T18) are pending.
+- Container registration, constructor injection, scopes, lifecycle callbacks and JDK proxies through the default context (T01–T13, F01–F05).
+- The metrics decorator stays outside `DefaultBeanFactory`, so it does not change lookup, scope or proxy semantics (T12, T13).
+- Venue registration with receipt, record, notification and `@Monitored` trace (T14, V01–V02).
+- Library borrowing rules, state transitions, event delivery, SMS/email assemblies and AOP through the default context (T15–T18, L01–L08).
+- Two executable demo entry points use only `new MiniApplicationContext()` and public interfaces.
 
 ## Requirements
 
@@ -30,11 +28,23 @@ mvn clean verify
 
 ## Demo commands
 
-The intended entry points depend on the planned default context wiring (ADR-006).
+```bash
+mvn clean install
+mvn -f demo-venue/pom.xml exec:java
+mvn -f demo-library/pom.xml exec:java
+mvn -f demo-library/pom.xml exec:java -Dexec.args=email
+```
+
+`LibraryApplication` defaults to the SMS adapter; pass `email` to run the same borrow/return flow through the email implementation. If `exec:java` is unavailable, run the compiled classes directly after `mvn clean verify`:
 
 ```bash
-mvn -pl demo-venue -am exec:java -Dexec.mainClass=edu.course.demo.venue.app.VenueApplication
-mvn -pl demo-library -am exec:java -Dexec.mainClass=edu.course.demo.library.app.LibraryApplication
+# Windows
+java -cp "demo-venue/target/classes;minispring-core/target/classes" edu.course.demo.venue.app.VenueApplication
+java -cp "demo-library/target/classes;minispring-core/target/classes" edu.course.demo.library.app.LibraryApplication
+
+# macOS / Linux
+java -cp "demo-venue/target/classes:minispring-core/target/classes" edu.course.demo.venue.app.VenueApplication
+java -cp "demo-library/target/classes:minispring-core/target/classes" edu.course.demo.library.app.LibraryApplication
 ```
 
 ## Modules

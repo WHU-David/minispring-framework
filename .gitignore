@@ -15,3 +15,6 @@ deliverables/
 .env
 *.key
 *.pem
+
+# 成员 D 的本地进度表：只在本地维护，不进仓库
+docs/tasks/D-progress.md

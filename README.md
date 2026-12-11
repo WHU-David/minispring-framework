@@ -7,21 +7,15 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-Currently `mvn clean verify` runs 31 tests with 0 failures:
+The latest `mvn clean verify` ran 44 tests with 0 failures. See the test ledger in `docs/04-test-plan.md` §5.
 
-- container registration and constructor injection (T01, T04–T07, F01–F03);
-- the metrics decorator (T12, and T13's counting and scope semantics);
-- the venue registration business rules and wiring (receipt, record, `@Qualifier`, interface lookup);
-- the SMS adapter (T17);
-- the library business tests (T15 borrowing rules and state transitions, T16 success events and listener isolation).
+- Container registration and constructor injection (T01, T04–T07, F01–F03).
+- Scopes, lifecycle callbacks and JDK proxies through the context's collaborator constructor (T02, T03, T08–T11, F04–F05).
+- The metrics decorator (T12 and T13's counting and scope semantics).
+- Venue registration rules and wiring, including receipt, record, `@Qualifier` and interface lookup.
+- Library borrowing rules, state transitions and event delivery (T15, T16), the SMS adapter (T17), and library email/SMS wiring (part of T18).
 
-Not done yet, and therefore not claimed as working:
-
-- the production no-arg `new MiniApplicationContext()` assembly (proposal in `docs/adr/ADR-006-production-wiring.md`),
-  so the two demo entry classes cannot run yet;
-- scopes, lifecycle and the JDK proxy (owner B), so `@Monitored` tracing (T09–T11, T13b, T14, V02) is unverified;
-- the container-level library/proxy integration (T18, L06–L08) and the demo entry classes.
-
+Default context wiring (ADR-006), the demo entry points, and the remaining proxy integration tests (T13b, T14 and the AOP portion of T18) are pending.
 
 ## Requirements
 
@@ -36,8 +30,7 @@ mvn clean verify
 
 ## Demo commands
 
-Not runnable yet: they need the production context assembly (see Status and ADR-006). The commands
-below are the intended entry points and will be verified here once that assembly lands.
+The intended entry points depend on the planned default context wiring (ADR-006).
 
 ```bash
 mvn -pl demo-venue -am exec:java -Dexec.mainClass=edu.course.demo.venue.app.VenueApplication

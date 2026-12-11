@@ -176,11 +176,12 @@ LibraryService.borrow(...)
 
 ```text
 close():
-    若 state == CLOSED: 直接返回            # 幂等
+    保存当前 state，设置 state = CLOSED
+    若原 state 不是 RUNNING: 返回
     按“成功初始化完成顺序”的逆序遍历 T 中的 singleton 目标
     对每个目标反射调用 @Destroy:
         捕获异常 → 记录 bean 名称与异常 → 继续下一个
-    清空 S 与 T；state = CLOSED
+    清空 S 与 T
     若有异常 → 全部清理完后汇总抛出
 ```
 

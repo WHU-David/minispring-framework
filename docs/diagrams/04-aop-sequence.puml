@@ -10,7 +10,7 @@ participant "TimingInterceptor" as Timer
 participant "VenueService" as Target
 
 Caller -> Proxy: reserve("A-801", "教学楼201", "小林")
-Proxy -> Invocation: invoke(proxy, method, args)
+Proxy -> Invocation: new invocation + proceed()
 Invocation -> Log: intercept(invocation)
 note over Log: log-enter
 Log -> Invocation: proceed()
@@ -18,13 +18,17 @@ Invocation -> Timer: intercept(invocation)
 note over Timer: timer-start
 Timer -> Invocation: proceed()
 Invocation -> Target: reserve(...)
-Target --> Invocation: receipt
+alt normal return
+  Target --> Invocation: receipt
+else target throws RuntimeException
+  Target --> Invocation: same RuntimeException
+end
 note over Timer: timer-end (finally)
-Invocation --> Timer: receipt
-Timer --> Invocation: receipt
+Invocation --> Timer: receipt or failure
+Timer --> Invocation: same
 note over Log: log-exit (finally)
-Invocation --> Log: receipt
-Log --> Invocation: receipt
-Invocation --> Proxy: receipt
-Proxy --> Caller: receipt
+Invocation --> Log: receipt or failure
+Log --> Invocation: same
+Invocation --> Proxy: receipt or failure
+Proxy --> Caller: receipt or same failure
 @enduml

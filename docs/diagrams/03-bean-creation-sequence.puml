@@ -1,6 +1,7 @@
 @startuml
 title Bean creation and injection sequence
 
+skinparam ParticipantPadding 24
 autonumber
 actor Caller
 participant "MiniApplicationContext" as Context
@@ -11,17 +12,26 @@ participant "Scope" as Scope
 participant "LifecycleManager" as Lifecycle
 participant "ProxyFactory" as Proxy
 
+Caller -> Context: register("venueService", VenueService.class, SINGLETON)
+Context -> Registry: save BeanDefinition
+note over Registry: name / class / scope only, no instance
+
+Caller -> Context: start()
 Caller -> Context: getBean(VenueOperations.class)
 Context -> Metrics: getBean(VenueOperations.class)
+note over Metrics: count this external request
 Metrics -> Factory: getBean(VenueOperations.class)
 Factory -> Registry: find definitions by type
 Registry --> Factory: matching BeanDefinition
 Factory -> Scope: get(definition, creator)
-Scope -> Factory: create target
+Scope -> Factory: creator.get()
 Factory -> Factory: resolve constructor dependencies
-Factory -> Lifecycle: initialize(target, definition)
-Factory -> Proxy: createProxy(target, interfaces)
-Proxy --> Factory: proxy or target
+note right of Factory: recursive resolution stays internal, not counted
+Factory -> Lifecycle: initializeAndExpose(target, def, expose)
+Lifecycle -> Lifecycle: invoke @Init
+Lifecycle -> Proxy: expose(target, def)
+Proxy --> Lifecycle: proxy or target
+Lifecycle --> Factory: final external object
 Factory --> Scope: final external object
 Scope --> Factory: cached or new object
 Factory --> Metrics: final external object

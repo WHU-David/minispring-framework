@@ -2,6 +2,9 @@
 title MiniSpring core structure
 
 skinparam componentStyle rectangle
+skinparam ranksep 28
+skinparam nodesep 26
+skinparam defaultFontSize 12
 
 package "minispring-core" {
   [MiniApplicationContext] as Context
@@ -15,13 +18,13 @@ package "minispring-core" {
   [MethodInterceptor] as Interceptor
 }
 
-Context --> Metrics : external getBean
-Metrics --> Factory : delegate original lookup
-Factory --> Registry : find definition
+Context --> Metrics : getBean
+Metrics --> Factory : delegate
+Factory --> Registry : find
 Factory --> Scope : create/reuse
-Factory --> Lifecycle : init/destroy
-Factory --> Proxy : create proxy
-Proxy --> Interceptor : fixed chain
+Factory --> Lifecycle : init, expose
+Lifecycle --> Proxy : expose
+Proxy --> Interceptor : chain
 
 note right of Metrics
   Decorator: same BeanFactory

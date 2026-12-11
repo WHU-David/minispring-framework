@@ -86,7 +86,7 @@ MiniApplicationContext implements AutoCloseable
 
 ## 5. 对象管理边界
 
-由容器管理：`VenueService`、`VenueStore`、`NoticeSender` 实现、`LibraryService`、`BorrowPolicyRouter`、`BorrowRecordStore`、`BorrowEventPublisher`、两个监听器、`SmsNoticeAdapter`。
+由容器管理：`VenueService`、`VenueStore`、两个场地 `NoticeSender` 实现、`LibraryService`、`BorrowWorkflow`、`ReturnWorkflow`、`StudentPolicy`、`TeacherPolicy`、`BorrowPolicyRouter`、`BookStore`、`BorrowRecordStore`、`BorrowEventPublisher`、`NoticeListener`、`AuditListener`、`SmsNoticeAdapter`、`LegacySmsClient`。
 
 由业务直接 `new`：`Book`、`BorrowRequest`、`BorrowRecord` 等领域数据，不注册为 Bean，也不依赖容器。
 

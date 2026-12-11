@@ -28,7 +28,7 @@
 
 ## 3. 创建与构造器注入
 
-- 每个注册 Bean 必须是具体类，且恰好有一个 `public` 构造器（可为无参）；零个或多个 `public` 构造器都抛 `InvalidBeanDefinitionException`。
+- 每个注册 Bean 必须是可实例化的 `public` 具体类，且恰好有一个 `public` 构造器（可为无参）；非 `public`、抽象或构造器数量不为 1 都抛 `InvalidBeanDefinitionException`。
 - 解析构造器每个参数：按 §2 的查找规则（类型优先，多候选用 `@Qualifier`）；任一参数解析失败即整体失败。
 - 缺失依赖不得注入 `null`；不支持值类型、可选依赖、集合注入。
 - 检测 `A -> B -> A` 等构造器循环依赖，错误信息展示完整路径；不自动解决。

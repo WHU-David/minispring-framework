@@ -69,7 +69,8 @@ T10 异常路径断言同一顺序后原异常再抛出，即 `...-> log-exit ->
 | 2026-12-07 | C：T15、T16 | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 18 tests，0 failures；`LibraryBorrowRulesTest` 7 例 + `LibraryBorrowEventTest` 3 例 |
 | 2026-12-07 | 合并 main（含 C 的 T15/T16）后全量 | `mvn -B -s _local-maven-settings.xml clean verify` | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 31 tests，0 failures；合并冲突只在 README 与本节，已按“两边都不丢”解决 |
 | 2026-12-07 | D：T18 装配部分（两套 `LibraryConfig` + `LibraryAssemblyTest`） | 同上 | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 34 tests，0 failures；邮件装配 30 天、短信装配 14 天、只换渠道时 `NoticeListener` 与工作流零改动；AOP 仍待 B |
+| 2026-12-10 | C：交付前复验（最新 main） | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 34 tests，0 failures；C 的 T15/T16 10 例保持通过；B07/L06 仍未验证 |
 
-当前状态：T01、T04–T07、F01–F03、T12、T15、T16、T17 已通过；T13 部分通过（代理语义待 B）；T14、T18、T02、T03、T08–T11、F04–F05 未实现。
+当前状态：T01、T04–T07、F01–F03、T12、T15、T16、T17 已通过；T13 部分通过（代理语义待 B）；T18 装配部分通过（`LibraryAssemblyTest` 3 例，代理部分待 B）；T14、T02、T03、T08–T11、F04–F05 未实现。
 
 说明：本地因 `~/.m2` 不在工作区且中央仓库不可达，统一用工作区内仓库与镜像（`_local-maven-settings.xml`，位于仓库之外，不进提交包）；换到普通环境仍是标准 `mvn clean verify`。

@@ -31,4 +31,4 @@
 
 - 无参 `MiniApplicationContext()` 已落地；每个 Context 独立装配 `SingletonScope`、`PrototypeScope`、`DefaultLifecycleManager`、`ProxyFactory(SystemLoggerTraceSink)`，最外层只包一次 `MetricsBeanFactory`；`close()` 逆序销毁后清空 scope 缓存。
 - `LifecycleManager.initializeAndExpose(target, definition, expose)` 统一初始化与暴露顺序，避免代理对象被当成销毁目标。
-- 全量 49 tests 通过。
+- 合并 D 的集成测试后全量 56 tests 通过。

@@ -7,7 +7,7 @@
 
 ## 当前状态
 
-最近一次 `mvn -B -o -ntp clean verify` 的结果：5 个模块构建成功，49 tests，0 failures，0 errors，0 skipped。完整记录见 `docs/04-test-plan.md` §5。
+最近一次 `mvn -B -o -ntp clean verify` 的结果：5 个模块构建成功，15 个测试类共 56 tests，0 failures，0 errors，0 skipped。完整记录见 `docs/04-test-plan.md` §5。
 
 - 容器注册、构造器注入、作用域、生命周期回调和 JDK 接口代理均由默认 Context 打通（T01–T13、F01–F05）。
 - 统计装饰器包装在 `DefaultBeanFactory` 外层，不改变查找、作用域或代理语义（T12、T13）。

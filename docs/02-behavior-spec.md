@@ -55,7 +55,8 @@
 - 销毁按“成功初始化完成顺序”的逆序执行。
 - 某个销毁方法抛异常后，继续清理其他 singleton，最后汇总报告；不能因一个异常跳过剩余对象。
 - `close()` 重复调用不重复执行销毁。
-- `@Init/@Destroy` 方法必须是 `public`、无参、`void`；不满足时给出明确错误。
+- 获取 Bean 时检查 `@Init/@Destroy` 签名。回调必须是 `public`、非静态、无参、`void`，签名错误抛 `LifecycleException`。同一目标有多个同类回调时按方法名依次调用。
+- `@Init` 抛出的异常作为 `BeanCreationException` 的 cause。销毁阶段的 `LifecycleException` 通过 `getSuppressed()` 保留各失败回调及其原始异常。
 
 ## 6. JDK 代理与拦截器
 
@@ -68,6 +69,7 @@
 log-enter -> timer-start -> target -> timer-end -> log-exit
 ```
 
+- `timer-end` 同时向 `TraceSink` 提供 `System.nanoTime()` 的纳秒差值（ADR-007）。
 - 业务方法抛运行时异常时，原异常原样向调用者传播；`timer-end` 与 `log-exit` 仍执行（`finally` 语义）。
 - 每次代理调用创建新的 `MethodInvocation`；`proceed()` 按链顺序推进，业务目标只执行一次。
 - 不增强 `Object` 的 `equals/hashCode/toString`；不做类代理、事务、复杂切点。

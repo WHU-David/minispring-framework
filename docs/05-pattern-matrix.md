@@ -9,7 +9,7 @@
 | P01 | 框架 | 工厂思想（非 GoF 工厂方法） | 创建事先未知的 Bean 类型 | `DefaultBeanFactory`、`BeanDefinition`、`ConstructorResolver` | `obtain / ConstructorResolver.create` | 按定义反射创建，core 不写死任何 demo 类 | 写死 if/else：新增 Bean 就要改 core | T01、T04、T14 |
 | P02 | 框架 | 策略 | singleton 与 prototype 规则不同 | `Scope`、`SingletonScope`、`PrototypeScope` | `Scope#get` | 把“是否复用实例”封装成可替换策略，工厂不堆分支 | 工厂内按 `ScopeType` 分支：规则扩散 | T02、T03 |
 | P03 | 框架 | 外观 | 使用方不应操作多个子系统 | `MiniApplicationContext` | `register/start/getBean/close` | 统一入口，内部委托 registry、factory、scope、lifecycle、metrics | 调用方自己组装：重复代码、顺序易错 | T01、T14、T18 |
-| P04 | 框架 | 代理 | 不改业务方法即可加日志/计时 | `ProxyFactory`、`MethodInvocation`、JDK `Proxy` | `createProxy`、`invoke` | 对外只暴露业务接口，调用前后插入增强 | 每个方法手写日志：侵入、易漏 | T09、T10、T11 |
+| P04 | 框架 | 代理 | 不改业务方法即可加日志/计时 | `ProxyFactory`、`MethodInvocation`、JDK `Proxy` | `expose`、`invoke` | 对外只暴露业务接口，调用前后插入增强 | 每个方法手写日志：侵入、易漏 | T09、T10、T11 |
 | P05 | 框架 | 责任链 | 多种增强按固定顺序执行 | `MethodInterceptor`、`LoggingInterceptor`、`TimingInterceptor`、`ReflectiveMethodInvocation` | `intercept`、`proceed` | 日志外、计时内，`finally` 保证异常路径退出 | 前后手写：顺序难证明，异常路径易漏 | T09、T10 |
 | P06 | 框架 | 装饰器 | 无侵入统计 Bean 获取 | `BeanFactory`、`DefaultBeanFactory`、`MetricsBeanFactory`、`BeanAccessStats` | `getBean` | 同接口组合，原工厂逻辑不变，只叠加统计 | 改 `DefaultBeanFactory` 加计数器：职责混杂 | T12、T13 |
 | P07 | 业务 | 策略 | 学生/教师借期不同 | `BorrowPolicy`、`StudentPolicy`、`TeacherPolicy`、`BorrowPolicyRouter` | `loanDays`、`select` | 每次请求按身份动态选策略，规则独立可测 | `if (type == STUDENT)`：新增身份改多处 | T15、L01、L02 |

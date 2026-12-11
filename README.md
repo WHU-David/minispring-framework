@@ -7,7 +7,7 @@ A lightweight Java IoC/AOP container built from scratch, with two in-memory demo
 
 ## Status
 
-The container registration and constructor-injection tests (T01, T04–T07, F01–F03) pass with test collaborators. Production wiring awaits the scope, lifecycle, proxy and metrics implementations. See the test ledger in `docs/04-test-plan.md` §5.
+Registration, constructor injection, scopes, lifecycle callbacks and JDK proxies are implemented. The framework tests exercise these components through the context's collaborator constructor. Default context wiring and the demo application entry points are pending. See the test ledger in `docs/04-test-plan.md` §5.
 
 ## Requirements
 

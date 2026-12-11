@@ -13,16 +13,16 @@
 | ID | 类别 | 关键断言 | Owner | 状态 |
 |---|---|---|---|---|
 | T01 | 框架 | 注册后按名称与业务接口类型获取成功 | A | 已通过 |
-| T02 | 框架 | singleton 两次获取同一最终引用；构造/初始化各一次 | B | 未开始 |
-| T03 | 框架 | prototype 两次获取不同实例；各执行初始化 | B | 未开始 |
+| T02 | 框架 | singleton 两次获取同一最终引用；构造/初始化各一次 | B | 已通过 |
+| T03 | 框架 | prototype 两次获取不同实例；各执行初始化 | B | 已通过 |
 | T04 | 框架 | 构造器依赖 `A(B)` 正确解析；singleton 依赖按规则复用 | A | 已通过 |
 | T05 | 框架 | 两个同类型候选无 `@Qualifier` 时报歧义 | A | 已通过 |
 | T06 | 框架 | `@Qualifier` 指定名称成功；名称不存在/类型错误明确失败 | A | 已通过 |
 | T07 | 框架 | `A->B->A` 报完整循环路径；创建标记复位 | A | 已通过 |
-| T08 | 框架 | `@Init/@Destroy` 次数、逆序清理、重复 `close` 不重复释放 | B | 未开始 |
-| T09 | 框架 | 轨迹 `log-enter/timer-start/target/timer-end/log-exit`；目标一次 | B | 未开始 |
-| T10 | 框架 | 目标抛运行时异常：原异常传播，两层 `finally` 仍执行 | B | 未开始 |
-| T11 | 框架 | 增强 Bean 经其他 Bean 接口注入仍经过代理；实现类获取明确失败 | B | 未开始 |
+| T08 | 框架 | `@Init/@Destroy` 次数、逆序清理、重复 `close` 不重复释放 | B | 已通过 |
+| T09 | 框架 | 轨迹 `log-enter/timer-start/target/timer-end/log-exit`；目标一次 | B | 已通过 |
+| T10 | 框架 | 目标抛运行时异常：原异常传播，两层 `finally` 仍执行 | B | 已通过 |
+| T11 | 框架 | 增强 Bean 经其他 Bean 接口注入仍经过代理；实现类获取明确失败 | B | 已通过 |
 | T12 | 框架 | 装饰器外部 2 成功 + 1 失败统计准确；异常不被吞 | D | 未开始 |
 | T13 | 框架 | 递归依赖不增加外部统计；装饰器不改变作用域/代理语义 | D | 未开始 |
 | T14 | 集成 | 场地回执、记录数、通知内容正确；监控增强生效 | D | 未开始 |
@@ -64,3 +64,6 @@ T10 异常路径断言同一顺序后原异常再抛出，即 `...-> log-exit ->
 | 2026-12-05 | — | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 骨架复验：5 模块编译通过，surefire 无测试可执行 |
 | 2026-12-05 | A：T01、T04–T07、F01–F03 | 离线 clean verify | Java 21 / Maven 3.9.16 | BUILD FAILURE | 本机缺少 Byte Buddy 依赖，测试尚未执行 |
 | 2026-12-05 | A：T01、T04–T07、F01–F03 | mvn -B clean verify | Java 21 / Maven 3.9.16 | BUILD SUCCESS | 8 tests，0 failures/errors/skipped；作用域等使用测试协作者 |
+| 2026-12-07 | T01–T11、F01–F05 | `mvn -B -ntp -Dmaven.repo.local=bin/task-b-tools/m2 clean verify` | JDK 26（编译目标 21）/ Maven 3.9.16 | BUILD SUCCESS | 5 模块通过。18 tests，0 failures/errors/skipped |
+| 2026-12-07 | T01–T11、F01–F05 | `mvn -B -o -ntp -Dmaven.repo.local=bin/task-b-tools/m2 clean verify` | JDK 21.0.10 / Maven 3.9.16 | BUILD SUCCESS | 5 模块通过。18 tests，0 failures/errors/skipped，其中 B 新增 10 项 |
+| 2026-12-11 | T01–T11、F01–F05 | `mvn -B -o -ntp -Dmaven.repo.local=bin/task-b-tools/m2 -pl minispring-tests -am test` | JDK 21.0.10 / Maven 3.9.16 | BUILD SUCCESS | 推送前复验。18 tests，0 failures/errors/skipped |

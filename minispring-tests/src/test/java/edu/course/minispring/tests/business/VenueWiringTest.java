@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class VenueWiringTest {
 
     @Test
-    void venueConfigRegistersQualifierAndInterfaceLookup() {
+    void v01_venueConfigRegistersQualifierAndInterfaceLookup() {
         try (var ctx = new MiniApplicationContext(message -> {})) {
             VenueConfig.register(ctx);
             ctx.start();
@@ -37,7 +37,7 @@ class VenueWiringTest {
     }
 
     @Test
-    void bothChannelsStayRegisteredSoTypeLookupIsAmbiguous() {
+    void v02_bothChannelsStayRegisteredSoTypeLookupIsAmbiguous() {
         try (var ctx = new MiniApplicationContext(message -> {})) {
             VenueConfig.register(ctx);
             ctx.start();

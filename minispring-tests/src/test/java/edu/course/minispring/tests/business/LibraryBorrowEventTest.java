@@ -22,9 +22,9 @@ class LibraryBorrowEventTest {
 
         service.borrow("s-1", BorrowerType.STUDENT, "b-1");
 
-        assertEquals(1, f.sender.sent.size());
-        assertEquals("s-1", f.sender.sent.get(0).recipient());
-        assertEquals("借阅成功:b-1:14天", f.sender.sent.get(0).message());
+        assertEquals(1, f.sender.count());
+        assertEquals("s-1", f.sender.lastRecipient());
+        assertEquals("借阅成功:b-1:14天", f.sender.lastMessage());
         assertEquals(1, f.audit.entries().size());
         assertEquals("b-1", f.audit.entries().get(0).bookId());
         assertTrue(f.publisher.failures().isEmpty());
@@ -38,7 +38,7 @@ class LibraryBorrowEventTest {
         assertThrows(IllegalStateException.class,
                 () -> service.borrow("s-1", BorrowerType.STUDENT, "b-3"));
 
-        assertTrue(f.sender.sent.isEmpty());
+        assertEquals(0, f.sender.count());
         assertTrue(f.audit.entries().isEmpty());
         assertTrue(f.publisher.failures().isEmpty());
     }
@@ -57,7 +57,7 @@ class LibraryBorrowEventTest {
         assertEquals("b-1", record.bookId());
         assertEquals(1, f.publisher.failures().size());
         assertEquals("ThrowingListener", f.publisher.failures().get(0).listener());
-        assertEquals(1, f.sender.sent.size());
+        assertEquals(1, f.sender.count());
         assertEquals(1, f.audit.entries().size());
     }
 }

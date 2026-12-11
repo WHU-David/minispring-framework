@@ -12,7 +12,7 @@ public class DefinitionFailureTest {
         public Multiple(String arg) {}
     }
 
-    @Test void f01Duplicate() {
+    @Test void f01_duplicateRegistrationIsRejected() {
         try (var ctx = context()) {
             ctx.register("one", Object.class, SINGLETON);
             assertThrows(DuplicateBeanException.class, () -> ctx.register("one", Multiple.class, SINGLETON));
@@ -21,7 +21,7 @@ public class DefinitionFailureTest {
         }
     }
 
-    @Test void f02Missing() {
+    @Test void f02_missingBeanReportsNameAndType() {
         try (var ctx = context()) {
             ctx.start();
             assertTrue(assertThrows(BeanNotFoundException.class, () -> ctx.getBean("missing"))
@@ -31,7 +31,7 @@ public class DefinitionFailureTest {
         }
     }
 
-    @Test void f03Constructors() {
+    @Test void f03_multiplePublicConstructorsAreReported() {
         try (var ctx = context()) {
             ctx.register("multiple", Multiple.class, SINGLETON);
             ctx.start();

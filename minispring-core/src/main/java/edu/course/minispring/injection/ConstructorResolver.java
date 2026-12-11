@@ -16,9 +16,10 @@ import java.util.function.Function;
 public final class ConstructorResolver {
     public Object create(Class<?> type, Function<Parameter, Object> resolve) {
         Constructor<?>[] constructors = type.getConstructors();
-        if (Modifier.isAbstract(type.getModifiers()) || constructors.length != 1) {
+        int modifiers = type.getModifiers();
+        if (!Modifier.isPublic(modifiers) || Modifier.isAbstract(modifiers) || constructors.length != 1) {
             throw new InvalidBeanDefinitionException(type.getName()
-                    + " requires a concrete class with exactly one public constructor: "
+                    + " requires a public concrete class with exactly one public constructor: "
                     + Arrays.toString(constructors));
         }
         Constructor<?> constructor = constructors[0];

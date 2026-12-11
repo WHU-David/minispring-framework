@@ -28,7 +28,6 @@ public class AopTest {
         final List<Long> timings = new ArrayList<>();
         final IllegalStateException failure = new IllegalStateException("target failed");
         int count;
-
     }
 
     public static class Service implements Operations {

@@ -3,7 +3,6 @@ package edu.course.minispring.metrics;
 import edu.course.minispring.factory.BeanFactory;
 
 import java.util.Objects;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 
 /**
@@ -12,12 +11,14 @@ import java.util.function.Supplier;
  * <p>查找、创建和注入仍由被装饰对象完成。递归解析构造器依赖发生在
  * {@code DefaultBeanFactory} 内部，不经过本装饰器，因此不会重复计数。
  * 快照由成功、失败两个计数器相加得到，始终满足 {@code total = success + failed}。</p>
+ *
+ * <p>容器只保证单线程正确，计数器使用普通 {@code long}，不引入并发开销。</p>
  */
 public final class MetricsBeanFactory implements BeanFactory {
 
     private final BeanFactory delegate;
-    private final AtomicLong successfulRequests = new AtomicLong();
-    private final AtomicLong failedRequests = new AtomicLong();
+    private long successfulRequests;
+    private long failedRequests;
 
     public MetricsBeanFactory(BeanFactory delegate) {
         this.delegate = Objects.requireNonNull(delegate, "delegate must not be null");
@@ -37,18 +38,16 @@ public final class MetricsBeanFactory implements BeanFactory {
      * 计数器快照；读取快照本身不算一次访问，不计数。
      */
     public BeanAccessStats snapshot() {
-        long succeeded = successfulRequests.get();
-        long failed = failedRequests.get();
-        return new BeanAccessStats(succeeded + failed, succeeded, failed);
+        return new BeanAccessStats(successfulRequests + failedRequests, successfulRequests, failedRequests);
     }
 
     private <T> T recordAccess(Supplier<T> access) {
         try {
             T value = access.get();
-            successfulRequests.incrementAndGet();
+            successfulRequests++;
             return value;
         } catch (RuntimeException failure) {
-            failedRequests.incrementAndGet();
+            failedRequests++;
             throw failure;
         }
     }

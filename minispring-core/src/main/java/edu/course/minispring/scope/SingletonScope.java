@@ -17,7 +17,9 @@ public final class SingletonScope implements Scope {
     public <T> T get(BeanDefinition definition, Supplier<T> creator) {
         String name = definition.name();
         if (!instances.containsKey(name)) {
-            // 解析依赖时可能已提前写入缓存，因此先判断名称是否存在。
+            // 创建本 Bean 期间会创建并缓存它的依赖，等于在 creator.get() 里回写本表；
+            // computeIfAbsent 的映射函数修改同一 Map 会抛 ConcurrentModificationException，
+            // 因此先判断、后写入。
             instances.put(name, creator.get());
         }
         return (T) instances.get(name);

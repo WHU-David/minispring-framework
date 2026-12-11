@@ -6,9 +6,9 @@ import edu.course.minispring.aop.trace.TraceSink;
 import edu.course.minispring.definition.BeanDefinition;
 import edu.course.minispring.definition.DefaultBeanDefinitionRegistry;
 import edu.course.minispring.exception.ContainerClosedException;
-import edu.course.minispring.factory.BeanFactory;
 import edu.course.minispring.factory.DefaultBeanFactory;
 import edu.course.minispring.lifecycle.DefaultLifecycleManager;
+import edu.course.minispring.lifecycle.LifecycleManager;
 import edu.course.minispring.metrics.BeanAccessStats;
 import edu.course.minispring.metrics.MetricsBeanFactory;
 import edu.course.minispring.scope.PrototypeScope;
@@ -17,7 +17,6 @@ import edu.course.minispring.scope.ScopeType;
 import edu.course.minispring.scope.SingletonScope;
 
 import java.util.Map;
-import java.util.function.Supplier;
 
 import static edu.course.minispring.scope.ScopeType.PROTOTYPE;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
@@ -28,11 +27,11 @@ import static edu.course.minispring.scope.ScopeType.SINGLETON;
 public final class MiniApplicationContext implements AutoCloseable {
     private enum State { NEW, RUNNING, CLOSED }
 
-    private State state = State.NEW;
     private final DefaultBeanDefinitionRegistry registry = new DefaultBeanDefinitionRegistry();
-    private final BeanFactory external;
-    private final Supplier<BeanAccessStats> stats;
-    private final Runnable cleanup;
+    private final SingletonScope singletons = new SingletonScope();
+    private final LifecycleManager lifecycle = new DefaultLifecycleManager();
+    private final MetricsBeanFactory metrics;
+    private State state = State.NEW;
 
     /**
      * 生产装配：每个 Context 各创建一套 scope、lifecycle 与 proxy 协作者，
@@ -46,8 +45,6 @@ public final class MiniApplicationContext implements AutoCloseable {
      * 复用同一套生产装配，仅替换轨迹接收器；测试用它断言拦截器顺序。
      */
     public MiniApplicationContext(TraceSink trace) {
-        var singletons = new SingletonScope();
-        var lifecycle = new DefaultLifecycleManager();
         var proxies = new ProxyFactory(trace);
         Map<ScopeType, Scope> scopes = Map.of(
                 SINGLETON, singletons,
@@ -56,16 +53,7 @@ public final class MiniApplicationContext implements AutoCloseable {
         var base = new DefaultBeanFactory(registry, scopes,
                 (target, definition) -> lifecycle.initializeAndExpose(target, definition,
                         () -> proxies.expose(target, definition)));
-        var metrics = new MetricsBeanFactory(base);
-        this.external = metrics;
-        this.stats = metrics::snapshot;
-        this.cleanup = () -> {
-            try {
-                lifecycle.close();
-            } finally {
-                singletons.clear();
-            }
-        };
+        this.metrics = new MetricsBeanFactory(base);
     }
 
     public void register(String name, Class<?> beanClass, ScopeType scopeType) {
@@ -93,23 +81,32 @@ public final class MiniApplicationContext implements AutoCloseable {
 
     public Object getBean(String name) {
         requireRunning();
-        return external.getBean(name);
+        return metrics.getBean(name);
     }
 
     public <T> T getBean(Class<T> type) {
         requireRunning();
-        return external.getBean(type);
+        return metrics.getBean(type);
     }
 
     public BeanAccessStats getBeanAccessStats() {
-        return stats.get();
+        return metrics.snapshot();
     }
 
+    /**
+     * 只在 RUNNING 时执行一次实际清理；重复调用或 NEW 状态直接进入 CLOSED。
+     * 即使某个 {@code @Destroy} 失败，也会先清空 singleton 缓存再抛出汇总异常。
+     */
     public void close() {
-        State previous = state;
+        if (state != State.RUNNING) {
+            state = State.CLOSED;
+            return;
+        }
         state = State.CLOSED;
-        if (previous == State.RUNNING) {
-            cleanup.run();
+        try {
+            lifecycle.close();
+        } finally {
+            singletons.clear();
         }
     }
 }

@@ -54,6 +54,10 @@ public final class DefaultBeanFactory implements BeanFactory {
         return typed(type, candidates.get(0));
     }
 
+    /**
+     * 先校验“注册实现类可赋值”，让 {@code @Qualifier} 指错同名 Bean 时在创建前失败；
+     * 创建后再校验对外对象，代理不能转成实现类时给出可定位的类型错误（T06、T11）。
+     */
     private <T> T typed(Class<T> type, BeanDefinition definition) {
         if (!type.isAssignableFrom(definition.beanClass())) {
             throw new InvalidBeanDefinitionException(definition.name() + " is incompatible with " + type.getName());

@@ -8,7 +8,6 @@ import edu.course.demo.library.event.BorrowEventPublisher;
 import edu.course.demo.library.event.BorrowSucceededEvent;
 import edu.course.demo.library.listener.AuditListener;
 import edu.course.demo.library.listener.NoticeListener;
-import edu.course.demo.library.notice.NoticeSender;
 import edu.course.demo.library.policy.BorrowPolicyRouter;
 import edu.course.demo.library.policy.StudentPolicy;
 import edu.course.demo.library.policy.TeacherPolicy;
@@ -17,22 +16,20 @@ import edu.course.demo.library.store.BookStore;
 import edu.course.demo.library.store.BorrowRecordStore;
 import edu.course.demo.library.workflow.BorrowWorkflow;
 import edu.course.demo.library.workflow.ReturnWorkflow;
-
-import java.util.ArrayList;
-import java.util.List;
+import edu.course.minispring.tests.support.RecordingLibraryNotice;
 
 /**
  * 图书业务的手工装配夹具。
  *
  * <p>这些测试只验证业务规则，使用手工装配；监听器顺序由测试决定，
- * 便于验证失败隔离。</p>
+ * 便于验证失败隔离。通知替身复用 {@code tests/support} 的记录型实现。</p>
  */
 final class LibraryTestFixture {
 
     final BookStore books = new BookStore();
     final BorrowRecordStore records = new BorrowRecordStore();
     final BorrowEventPublisher publisher = new BorrowEventPublisher();
-    final RecordingSender sender = new RecordingSender();
+    final RecordingLibraryNotice sender = new RecordingLibraryNotice();
     final AuditListener audit = new AuditListener();
 
     LibraryTestFixture() {
@@ -57,20 +54,6 @@ final class LibraryTestFixture {
     /** 常用顺序：通知在前、审计在后。 */
     LibraryOperations standardService() {
         return serviceWith(new NoticeListener(sender), audit);
-    }
-
-    /** 记录型通知器：只保存“收件人 + 正文”，不发送真实消息。 */
-    static final class RecordingSender implements NoticeSender {
-
-        final List<Sent> sent = new ArrayList<>();
-
-        @Override
-        public void send(String recipient, String message) {
-            sent.add(new Sent(recipient, message));
-        }
-
-        record Sent(String recipient, String message) {
-        }
     }
 
     /** 故意抛异常的监听器，用来证明一个监听器失败不会阻断后续监听器。 */

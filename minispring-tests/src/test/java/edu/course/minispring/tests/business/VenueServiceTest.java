@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class VenueServiceTest {
 
     @Test
-    void venueRegistrationSavesReceiptAndNotifiesLeader() {
+    void v01_savesReceiptAndNotifiesLeader() {
         VenueStore store = new VenueStore();
         RecordingVenueNotice notice = new RecordingVenueNotice();
         VenueService service = new VenueService(store, notice);
@@ -33,7 +33,7 @@ class VenueServiceTest {
     }
 
     @Test
-    void repeatedRegistrationsAccumulateOneRecordEach() {
+    void v01_repeatedRegistrationsAccumulateOneRecordEach() {
         VenueStore store = new VenueStore();
         VenueService service = new VenueService(store, new RecordingVenueNotice());
 

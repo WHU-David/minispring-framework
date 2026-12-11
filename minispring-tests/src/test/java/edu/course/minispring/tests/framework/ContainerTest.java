@@ -28,7 +28,7 @@ public class ContainerTest {
         }
     }
 
-    @Test void t01Lookup() {
+    @Test void t01_lookupByNameAndInterfaceType() {
         try (var ctx = context()) {
             ctx.register("first", First.class, SINGLETON);
             assertThrows(IllegalStateException.class, () -> ctx.getBean("first"));
@@ -39,7 +39,7 @@ public class ContainerTest {
         }
     }
 
-    @Test void t04Injection() {
+    @Test void t04_constructorDependencyIsInjected() {
         try (var ctx = context()) {
             ctx.register("client", Client.class, SINGLETON);
             ctx.register("first", First.class, SINGLETON);
@@ -48,7 +48,7 @@ public class ContainerTest {
         }
     }
 
-    @Test void t05Ambiguous() {
+    @Test void t05_ambiguousTypeWithoutQualifierIsReported() {
         try (var ctx = context()) {
             ctx.register("first", First.class, SINGLETON);
             ctx.register("second", Second.class, SINGLETON);
@@ -58,7 +58,7 @@ public class ContainerTest {
         }
     }
 
-    @Test void t06Qualifier() {
+    @Test void t06_qualifierSelectsByNameAndRejectsMismatch() {
         try (var ctx = context()) {
             ctx.register("first", First.class, SINGLETON);
             ctx.register("second", Second.class, SINGLETON);
@@ -72,7 +72,7 @@ public class ContainerTest {
         }
     }
 
-    @Test void t07CycleAndRetry() {
+    @Test void t07_circularPathIsReportedAndCreationPathResets() {
         try (var ctx = context()) {
             ctx.register("a", A.class, SINGLETON);
             ctx.register("b", B.class, SINGLETON);

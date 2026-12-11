@@ -49,7 +49,7 @@ class LibraryBorrowRulesTest {
         LibraryOperations service = f.standardService();
         service.borrow("s-1", BorrowerType.STUDENT, "b-1");
         int recordsBefore = service.getBorrowRecordCount();
-        int noticesBefore = f.sender.sent.size();
+        int noticesBefore = f.sender.count();
         int auditsBefore = f.audit.entries().size();
 
         IllegalStateException error = assertThrows(IllegalStateException.class,
@@ -58,7 +58,7 @@ class LibraryBorrowRulesTest {
         assertTrue(error.getMessage().contains("BORROWED"));
         assertEquals(BookStatus.BORROWED, service.getBookStatus("b-1"));
         assertEquals(recordsBefore, service.getBorrowRecordCount());
-        assertEquals(noticesBefore, f.sender.sent.size());
+        assertEquals(noticesBefore, f.sender.count());
         assertEquals(auditsBefore, f.audit.entries().size());
     }
 
@@ -73,7 +73,7 @@ class LibraryBorrowRulesTest {
         assertTrue(error.getMessage().contains("MAINTENANCE"));
         assertEquals(BookStatus.MAINTENANCE, service.getBookStatus("b-3"));
         assertEquals(0, service.getBorrowRecordCount());
-        assertTrue(f.sender.sent.isEmpty());
+        assertEquals(0, f.sender.count());
         assertTrue(f.audit.entries().isEmpty());
     }
 

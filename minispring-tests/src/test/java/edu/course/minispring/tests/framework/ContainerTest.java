@@ -2,31 +2,15 @@ package edu.course.minispring.tests.framework;
 
 import edu.course.minispring.annotation.Qualifier;
 import edu.course.minispring.context.MiniApplicationContext;
-import edu.course.minispring.definition.BeanDefinition;
 import edu.course.minispring.exception.*;
-import edu.course.minispring.metrics.BeanAccessStats;
-import edu.course.minispring.scope.*;
-import java.util.*;
-import java.util.function.Supplier;
+import edu.course.minispring.tests.support.ManagedContexts;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 
 public class ContainerTest {
-    // Test collaborator until the production scopes from B are integrated.
     public static MiniApplicationContext context() {
-        Scope singletons = new Scope() {
-            final Map<String, Object> cache = new HashMap<>();
-            @SuppressWarnings("unchecked")
-            public <T> T get(BeanDefinition definition, Supplier<T> creator) {
-                if (!cache.containsKey(definition.name())) {
-                    cache.put(definition.name(), creator.get());
-                }
-                return (T) cache.get(definition.name());
-            }
-        };
-        return new MiniApplicationContext(Map.of(SINGLETON, singletons), (target, def) -> target,
-                factory -> factory, BeanAccessStats::empty, () -> {});
+        return ManagedContexts.withTrace(message -> {});
     }
 
     interface Port {}

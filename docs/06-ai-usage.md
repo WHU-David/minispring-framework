@@ -17,6 +17,7 @@
 | 2026-12-10 | Doubao | C 交付审查：业务规则、测试证据与 B07 缺口 | `docs/tasks/C-library-domain.md` | 逐条对照任务书 B01–B07、L01–L05；确认 B07 无证据，不写成通过 | `mvn -B clean verify`：34 tests，0 failures | ACCEPT |
 | 2026-12-10 | Doubao | C↔D 互审：图书装配与短信适配 | `LibraryConfig`、`LibraryEmailConfig`、`LibrarySmsConfig`、`SmsNoticeAdapter`、`LibraryAssemblyTest` | 核对单一 `NoticeSender`、`attachListeners` 一次、入口 seed、`false → NotificationException` | T17/T18 装配测试 34 tests | MODIFY：D 的入口需补 seed，`attachListeners` 加一次性说明 |
 | 2026-12-10 | Doubao | C 答辩材料与个人总结整理 | 主项目目录 `C-答辩材料.md`、`C-个人总结.md` | 与代码、测试、任务卡逐项核对，不虚构未实现项 | 文档交叉检查；`04` 台账有真实 34-test 记录 | ACCEPT |
+| 2026-12-07 | Codex | B 作用域、生命周期与代理 | `scope`、`lifecycle`、`aop`、B 验收测试 | 评审时核对代理创建失败的登记时机、逆序销毁与异常汇总 | JDK 21.0.10 下 `clean verify` 通过，见 `04` §5 | ACCEPT |
 
 ## 3. 阶段一：任务书冲突核对
 

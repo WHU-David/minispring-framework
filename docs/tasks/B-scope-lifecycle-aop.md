@@ -1,7 +1,7 @@
 # B 作用域、生命周期与代理
 
 - Owner：B
-- 状态：未开始
+- 状态：已实现并通过本地验收（`04` §5），待小组评审与生产 Context 装配。
 - 目标：完成对象创建之后的作用域、生命周期与接口代理增强。
 
 ## 范围内
@@ -28,6 +28,13 @@
 
 - 依赖 A 的 `BeanDefinition`、`BeanFactory`、异常族。
 - 向 A 提供 `Scope`、`LifecycleManager`；向 D 提供 `ProxyFactory` 行为与测试支持需求。
+
+## Context 装配交接
+
+- 每个 Context 各创建一个 `SingletonScope`、`PrototypeScope`、`DefaultLifecycleManager` 和 `ProxyFactory`。
+- 在 `initializeAndExpose` 协作者中调用 `lifecycle.initializeAndExpose(target, definition, () -> proxies.expose(target, definition))`。该方法先初始化原始目标，成功暴露后再登记 singleton 目标。
+- 清理协作者用 `try` 调 `lifecycle.close()`，用 `finally` 调 `singletons.clear()`。`SystemLoggerTraceSink` 输出耗时，测试可传入记录轨迹的 `TraceSink`。
+- `minispring-tests` 的 `ManagedContexts.withTrace(...)` 给出使用现有 Context 构造器的完整接线示例。A/D 在生产装配时可接入统计装饰器。
 
 ## 风险
 

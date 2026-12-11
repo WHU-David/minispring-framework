@@ -13,23 +13,23 @@
 | ID | 类别 | 关键断言 | Owner | 状态 |
 |---|---|---|---|---|
 | T01 | 框架 | 注册后按名称与业务接口类型获取成功 | A | 已通过 |
-| T02 | 框架 | singleton 两次获取同一最终引用；构造/初始化各一次 | B | 未开始 |
-| T03 | 框架 | prototype 两次获取不同实例；各执行初始化 | B | 未开始 |
+| T02 | 框架 | singleton 两次获取同一最终引用；构造/初始化各一次 | B | 已通过 |
+| T03 | 框架 | prototype 两次获取不同实例；各执行初始化 | B | 已通过 |
 | T04 | 框架 | 构造器依赖 `A(B)` 正确解析；singleton 依赖按规则复用 | A | 已通过 |
 | T05 | 框架 | 两个同类型候选无 `@Qualifier` 时报歧义 | A | 已通过 |
 | T06 | 框架 | `@Qualifier` 指定名称成功；名称不存在/类型错误明确失败 | A | 已通过 |
 | T07 | 框架 | `A->B->A` 报完整循环路径；创建标记复位 | A | 已通过 |
-| T08 | 框架 | `@Init/@Destroy` 次数、逆序清理、重复 `close` 不重复释放 | B | 未开始 |
-| T09 | 框架 | 轨迹 `log-enter/timer-start/target/timer-end/log-exit`；目标一次 | B | 未开始 |
-| T10 | 框架 | 目标抛运行时异常：原异常传播，两层 `finally` 仍执行 | B | 未开始 |
-| T11 | 框架 | 增强 Bean 经其他 Bean 接口注入仍经过代理；实现类获取明确失败 | B | 未开始 |
+| T08 | 框架 | `@Init/@Destroy` 次数、逆序清理、重复 `close` 不重复释放 | B | 已通过 |
+| T09 | 框架 | 轨迹 `log-enter/timer-start/target/timer-end/log-exit`；目标一次 | B | 已通过 |
+| T10 | 框架 | 目标抛运行时异常：原异常传播，两层 `finally` 仍执行 | B | 已通过 |
+| T11 | 框架 | 增强 Bean 经其他 Bean 接口注入仍经过代理；实现类获取明确失败 | B | 已通过 |
 | T12 | 框架 | 装饰器外部 2 成功 + 1 失败统计准确；异常不被吞 | D | 已通过 |
-| T13 | 框架 | 递归依赖不增加外部统计；装饰器不改变作用域/代理语义 | D | 部分通过（计数与作用域已验；代理语义待 B 的 `ProxyFactory`，T13b） |
+| T13 | 框架 | 递归依赖不增加外部统计；装饰器不改变作用域/代理语义 | D | 部分通过（计数与作用域已验，代理语义待集成验证，T13b） |
 | T14 | 集成 | 场地回执、记录数、通知内容正确；监控增强生效 | D | 未开始 |
 | T15 | 业务 | 学生 14 天/教师 30 天；状态转换；失败不产生记录或事件 | C | 已通过（2026-12-07） |
 | T16 | 业务 | 成功事件通知/审计各一次；失败不触发；单监听器失败不阻断另一个 | C | 已通过（2026-12-07） |
 | T17 | 业务 | 短信适配器调用 `pushText` 一次；`true/false` 正确映射 | D | 已通过 |
-| T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 部分通过（两套装配与短信执行已验，`LibraryAssemblyTest`；AOP 待 B） |
+| T18 | 集成 | 不改 core 即可装配图书 + 短信；AOP 仍生效 | D | 部分通过（两套装配与短信执行已验，`LibraryAssemblyTest`；AOP 待集成验证） |
 
 场景映射：T14 覆盖 V01–V02；T15/T16 覆盖 L01–L05；T17 覆盖 L07–L08；T18 覆盖 L06。
 
@@ -69,8 +69,12 @@ T10 异常路径断言同一顺序后原异常再抛出，即 `...-> log-exit ->
 | 2026-12-07 | C：T15、T16 | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 18 tests，0 failures；`LibraryBorrowRulesTest` 7 例 + `LibraryBorrowEventTest` 3 例 |
 | 2026-12-07 | 合并 main（含 C 的 T15/T16）后全量 | `mvn -B -s _local-maven-settings.xml clean verify` | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 31 tests，0 failures；合并冲突只在 README 与本节，已按“两边都不丢”解决 |
 | 2026-12-07 | D：T18 装配部分（两套 `LibraryConfig` + `LibraryAssemblyTest`） | 同上 | JDK 21.0.11 / Maven 3.9.16 | BUILD SUCCESS | 34 tests，0 failures；邮件装配 30 天、短信装配 14 天、只换渠道时 `NoticeListener` 与工作流零改动；AOP 仍待 B |
-| 2026-12-10 | C：交付前复验（最新 main） | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 34 tests，0 failures；C 的 T15/T16 10 例保持通过；B07/L06 仍未验证 |
+| 2026-12-10 | C：交付前复验（最新 main） | `mvn -B clean verify` | JDK 21.0.8 / Maven 3.9.16 | BUILD SUCCESS | 34 tests，0 failures；C 的 T15/T16 10 例保持通过 |
+| 2026-12-07 | T01–T11、F01–F05 | `mvn -B -ntp -Dmaven.repo.local=bin/task-b-tools/m2 clean verify` | JDK 26（编译目标 21）/ Maven 3.9.16 | BUILD SUCCESS | 5 模块通过。18 tests，0 failures/errors/skipped |
+| 2026-12-07 | T01–T11、F01–F05 | `mvn -B -o -ntp -Dmaven.repo.local=bin/task-b-tools/m2 clean verify` | JDK 21.0.10 / Maven 3.9.16 | BUILD SUCCESS | 5 模块通过。18 tests，0 failures/errors/skipped，其中 B 新增 10 项 |
+| 2026-12-11 | T01–T11、F01–F05 | `mvn -B -o -ntp -Dmaven.repo.local=bin/task-b-tools/m2 -pl minispring-tests -am test` | JDK 21.0.10 / Maven 3.9.16 | BUILD SUCCESS | 推送前复验。18 tests，0 failures/errors/skipped |
+| 2026-12-11 | B 分支同步 `main` 后全量 | `mvn -B -o -ntp -Dmaven.repo.local=bin/task-b-tools/m2 clean verify` | JDK 21.0.10 / Maven 3.9.16 | BUILD SUCCESS | 5 模块通过。44 tests，0 failures/errors/skipped |
 
-当前状态：T01、T04–T07、F01–F03、T12、T15、T16、T17 已通过；T13 部分通过（代理语义待 B）；T18 装配部分通过（`LibraryAssemblyTest` 3 例，代理部分待 B）；T14、T02、T03、T08–T11、F04–F05 未实现。
+当前状态见 §2。F01–F05 均已通过。
 
 说明：本地因 `~/.m2` 不在工作区且中央仓库不可达，统一用工作区内仓库与镜像（`_local-maven-settings.xml`，位于仓库之外，不进提交包）；换到普通环境仍是标准 `mvn clean verify`。

@@ -10,9 +10,8 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
- * Venue business rules, checked without a container: saving, receipt format, notice
- * content and count. Container wiring, {@code @Qualifier} selection and the
- * {@code @Monitored} proxy are covered by T14 (integration).
+ * 场地业务规则：不依赖容器，检查保存内容、回执格式、通知内容与计数。
+ * 容器装配、{@code @Qualifier} 选择与 {@code @Monitored} 代理由 T14（集成）覆盖。
  */
 class VenueServiceTest {
 

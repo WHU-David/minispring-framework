@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * TraceSink test double: records interceptor trace lines so tests can assert the fixed
- * order instead of reading the console.
+ * 轨迹接收器的替身：记录拦截器写下的轨迹行，测试据此断言固定顺序，
+ * 不必读控制台输出。
  */
 public class RecordingTraceSink implements TraceSink {
 

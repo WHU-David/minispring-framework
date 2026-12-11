@@ -6,7 +6,7 @@ import java.util.List;
 /**
  * 内存场次记录；每条成功登记保存为 {@code activityId:room}。
  */
-public class VenueStore {
+public final class VenueStore {
 
     private final List<String> records = new ArrayList<>();
 

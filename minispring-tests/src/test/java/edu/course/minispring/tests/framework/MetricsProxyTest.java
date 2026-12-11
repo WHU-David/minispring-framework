@@ -18,12 +18,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * T13b: the metrics decorator must not change proxy or scope semantics.
+ * T13b：统计装饰器不得改变代理或作用域语义。
  *
- * <p>Every assertion here compares behaviour with the decorator installed against the
- * contract T09/T11 already pinned down: same cached proxy for a singleton, a fresh proxy
- * per prototype request, the four-segment interceptor trace, and a clear type error when
- * a proxied bean is requested by its implementation class.</p>
+ * <p>这里把装好装饰器的容器与 T09/T11 已固定的契约逐条对齐：singleton 复用同一个
+ * 缓存代理，prototype 每次给出新代理，轨迹仍是四段，按实现类查找仍得到清晰的类型错误。</p>
  */
 class MetricsProxyTest {
 

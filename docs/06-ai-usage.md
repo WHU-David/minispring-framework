@@ -17,7 +17,7 @@
 | 2026-12-07 | Codex | B 的 scope、lifecycle 与 AOP 实现 | `scope`、`lifecycle`、`aop`、B 验收测试 | 核对代理创建失败的登记时机、逆序销毁和异常汇总 | JDK 21 下 `clean verify` 通过 | ACCEPT |
 | 2026-12-10 | Doubao | C 模块业务规则、测试证据与 B07 缺口审查 | `docs/tasks/C-library-domain.md` | 逐条对照任务书 B01–B07、L01–L05；B07 缺代理证据时不写成通过 | 定向运行 T15/T16 | ACCEPT |
 | 2026-12-10 | Doubao | C↔D 图书装配与短信适配互审 | `LibraryConfig`、`LibraryEmailConfig`、`LibrarySmsConfig`、`SmsNoticeAdapter`、`LibraryAssemblyTest` | 核对单一 `NoticeSender`、监听器只登记一次、入口 seed、`false → NotificationException` | T17/T18 装配测试通过 | MODIFY：入口补 seed，`attachListeners` 明确只调用一次 |
-| 2026-12-11 | Doubao | 全项目收口：合并 B、无参 Context、两个入口、T13b/T14/T18、最终打包 | `MiniApplicationContext`、`VenueApplication`、`LibraryApplication`、`VenueIntegrationTest`、`LibraryAssemblyTest`、`MetricsBeanFactoryTest`、README、ADR-006 | 逐项核对接口契约、代理轨迹、统计边界和 demo 输出；`target` 只作为测试目标自记标记 | `mvn -B -o -ntp clean verify`：49 tests，0 failures；两个入口冒烟通过 | ACCEPT |
+| 2026-12-11 | Doubao | 全项目收口：合并 B、无参 Context、两个入口、T13b/T14/T18、最终打包 | `MiniApplicationContext`、`VenueApplication`、`LibraryApplication`、`VenueIntegrationTest`、`LibraryAssemblyTest`、`MetricsBeanFactoryTest`、README、ADR-006 | 逐项核对接口契约、代理轨迹、统计边界和 demo 输出；`target` 只作为测试目标自记标记 | `mvn -B -o -ntp clean verify`：49 tests，0 failures（合并 D 的测试前的基线）；两个入口冒烟通过 | ACCEPT |
 | 2026-12-11 | Doubao | 交付前全量审查：代码去冗余、文档与任务书逐项核对、合并 D 的集成测试 | core 各包、全部测试类、`README`、`docs/00–04`、设计文档、交付清单 | 逐类核对测试与 T-ID 的对应关系；D 的测试改用真实 `MiniApplicationContext` 后仍断言原有的代理/轨迹/统计；删除与生产 scope 重复的测试脚手架 | `mvn -B -o -ntp clean verify`：15 个类共 56 tests，0 failures | MODIFY：修正 `SingletonScope` 注释、构造器可见性校验、统计字段类型；删除重复测试夹具 |
 
 ## 3. 任务书冲突核对

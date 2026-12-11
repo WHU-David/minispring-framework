@@ -1,4 +1,4 @@
 /**
- * Framework exception family.
+ * 框架异常族。
  */
 package edu.course.minispring.exception;

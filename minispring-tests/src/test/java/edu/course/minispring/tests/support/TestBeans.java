@@ -3,32 +3,31 @@ package edu.course.minispring.tests.support;
 import edu.course.minispring.annotation.Monitored;
 
 /**
- * Minimal beans for framework tests. They carry no business meaning; each one isolates
- * one container rule.
+ * 框架测试用的最小 Bean：没有业务含义，每个只隔离一条容器规则。
  */
 public final class TestBeans {
 
     private TestBeans() {
     }
 
-    /** No dependencies. Used for lookup, singleton identity and prototype identity. */
+    /** 无依赖；用于名称查找、singleton 与 prototype 的身份断言。 */
     public static class Leaf {
     }
 
-    /** Constructor dependency used to prove recursive resolution is not counted. */
+    /** 构造器依赖；用于证明递归解析不计入外部统计。 */
     public record UsesLeaf(Leaf leaf) {
     }
 
-    /** Separate type so a prototype bean is not confused with a singleton one. */
+    /** 独立类型；避免 prototype 与 singleton 混淆。 */
     public static class Prototyped {
     }
 
-    /** Interface needed by the JDK proxy used in the metrics/proxy integration test. */
+    /** JDK 代理所需接口；供统计与代理的集成测试使用。 */
     public interface Greeting {
         String greet(String name);
     }
 
-    /** A bean with one monitored method and no dependencies. */
+    /** 只有一个被监控方法、无依赖的 Bean。 */
     public static class MonitoredGreeting implements Greeting {
         @Override
         @Monitored

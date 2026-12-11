@@ -17,6 +17,9 @@ import static edu.course.minispring.scope.ScopeType.PROTOTYPE;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * T02、T03、T08：作用域身份、初始化与逆序销毁、失败回调的处理。
+ */
 public class ScopeLifecycleTest {
     interface ResourcePort {
         Events events();

@@ -6,18 +6,20 @@ import edu.course.demo.venue.store.VenueStore;
 import edu.course.minispring.annotation.Monitored;
 import edu.course.minispring.annotation.Qualifier;
 
+import java.util.Objects;
+
 /**
  * 场地登记流程：保存记录、生成回执、通知负责人、返回回执。
  * 通知渠道由装配决定，本类只依赖 {@link NoticeSender} 边界。
  */
-public class VenueService implements VenueOperations {
+public final class VenueService implements VenueOperations {
 
     private final VenueStore store;
     private final NoticeSender sender;
 
     public VenueService(VenueStore store, @Qualifier("emailNotice") NoticeSender sender) {
-        this.store = store;
-        this.sender = sender;
+        this.store = Objects.requireNonNull(store, "store must not be null");
+        this.sender = Objects.requireNonNull(sender, "sender must not be null");
     }
 
     @Override

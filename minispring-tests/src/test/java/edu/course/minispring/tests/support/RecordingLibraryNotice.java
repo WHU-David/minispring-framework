@@ -6,8 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Recording test double for the library notification boundary. Also usable as the
- * counterpart that must not be called when a borrowing is rejected.
+ * 图书通知边界的记录型替身；借阅被拒绝时也用它证明通知没有被调用。
  */
 public class RecordingLibraryNotice implements NoticeSender {
 

@@ -10,6 +10,9 @@ import org.junit.jupiter.api.Test;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * F04、F05：容器关闭后的查找，以及缺少接口时的代理失败。
+ */
 public class ScopeAopFailureTest {
     public static class Attempts {
         int created;

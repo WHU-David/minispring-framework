@@ -23,13 +23,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * T18 (AOP half) and L06: the library demo, assembled with the SMS adapter, still runs on
- * a container that proxies {@code LibraryService.borrow}.
+ * T18（AOP 半边）与 L06：短信装配下的图书示例，仍然运行在会代理
+ * {@code LibraryService.borrow} 的容器上。
  *
- * <p>The SMS delivery itself is only observable through {@code pushText}, which the
- * unmodifiable third-party class does not record; that call is asserted in T17 with a mock.
- * Here the proof is the assembly: one borrow, one record, one audit entry, one
- * four-segment trace, and a clear type error for a concrete-class lookup.</p>
+ * <p>短信投递只能通过 {@code pushText} 观察，而不可修改的第三方类不记录调用，
+ * 因此那条断言放在 T17 用替身完成。这里证明的是装配：一次借阅对应一条记录、
+ * 一条审计、四段轨迹，并且按具体实现类查找会得到清晰的类型错误。</p>
  */
 class LibraryAopIntegrationTest {
 

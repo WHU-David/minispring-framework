@@ -34,9 +34,9 @@ public final class LibraryApplication {
             LibraryConfig.attachListeners(context);
 
             LibraryOperations library = context.getBean(LibraryOperations.class);
-            BorrowRecord record = library.borrow("s-2026-001", BorrowerType.STUDENT, "b-1");
-
             System.out.println("通知渠道=" + (email ? "邮件" : "短信适配器"));
+
+            BorrowRecord record = library.borrow("s-2026-001", BorrowerType.STUDENT, "b-1");
             System.out.println("借阅记录=" + record);
             System.out.println("借后状态=" + library.getBookStatus("b-1"));
             System.out.println("借阅记录数=" + library.getBorrowRecordCount());

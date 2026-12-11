@@ -19,12 +19,11 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * T14 and V01/V02: the venue demo runs on a container that really owns scope, lifecycle
- * and the JDK proxy, not on test-collaborator scopes.
+ * T14 与 V01/V02：场地示例运行在真正拥有 scope、lifecycle 和 JDK 代理的容器上，
+ * 而不是测试自造的协作对象。
  *
- * <p>What is proven here: the receipt, the stored record and the registration count; the
- * {@code @Qualifier} channel choice; and the four-segment interceptor trace on
- * {@code reserve}, with query methods left untouched.</p>
+ * <p>这里证明四件事：回执、落库记录与登记数量一致；{@code @Qualifier} 选中指定渠道；
+ * {@code reserve} 上的轨迹固定四段；查询方法不经过拦截器。</p>
  */
 class VenueIntegrationTest {
 
@@ -54,8 +53,8 @@ class VenueIntegrationTest {
     void t14_qualifierSelectsTheEmailChannelAndNoticeMatchesReceipt() {
         var trace = new RecordingTraceSink();
         try (var ctx = new MiniApplicationContext(trace)) {
-            // Both channels stay registered; only the recording one is observable, so a
-            // notification arriving here proves @Qualifier("emailNotice") picked it.
+            // 两个渠道都注册着，只有记录型替身可观察；这里收到通知，
+            // 就说明 @Qualifier("emailNotice") 确实选中了邮件渠道。
             ctx.register("venueStore", VenueStore.class, SINGLETON);
             ctx.register("campusNotice", CampusNoticeSender.class, SINGLETON);
             ctx.register("emailNotice", RecordingVenueNotice.class, SINGLETON);

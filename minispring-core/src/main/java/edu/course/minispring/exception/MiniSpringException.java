@@ -1,7 +1,7 @@
 package edu.course.minispring.exception;
 
 /**
- * Base type for all framework-level failures.
+ * 框架语义异常的基类；调用时机与参数错误仍使用 JDK 标准异常。
  */
 public class MiniSpringException extends RuntimeException {
 

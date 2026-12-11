@@ -70,4 +70,4 @@ public MiniApplicationContext(TraceSink trace) {
 - 任务书示例命令可编译、可运行；V01/T14/T18 解锁。
 - `VenueApplication`、`LibraryApplication` 只负责注册、seed、启动和调用接口，不再拼装容器。
 - `LibraryApplication` 默认走短信适配器，传 `email` 参数可切换邮件渠道；两条路径共用同一套 `LibraryConfig` 和工作流。
-- 证据：`VenueIntegrationTest`（T14）、`LibraryAssemblyTest`（T18）、`MetricsBeanFactoryTest#t13b`、`ScopeLifecycleTest#t08_defaultContext...`。
+- 证据：`VenueIntegrationTest`（T14）、`LibraryAssemblyTest` 与 `LibraryAopIntegrationTest`（T18）、`MetricsProxyTest`（T13b）、`ScopeLifecycleTest#t08_defaultContext...`。

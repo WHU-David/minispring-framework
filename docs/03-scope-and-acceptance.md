@@ -62,7 +62,7 @@
 ## 6. 提交边界
 
 ```text
-小组名_MiniSpring.zip
+这是一个小组_MiniSpring.zip
 ├── MiniSpring项目设计文档.docx
 └── MiniSpring源代码.zip
 ```

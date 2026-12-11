@@ -3,7 +3,7 @@ package edu.course.demo.venue.notice;
 /**
  * 模拟邮件通知；以 {@code emailNotice} 注册，由 {@code @Qualifier} 选中。
  */
-public class EmailNoticeSender implements NoticeSender {
+public final class EmailNoticeSender implements NoticeSender {
 
     @Override
     public void send(String recipient, String message) {

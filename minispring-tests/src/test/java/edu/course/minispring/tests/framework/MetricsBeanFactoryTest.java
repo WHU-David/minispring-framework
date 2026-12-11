@@ -18,8 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * T12/T13: the decorator counts external getBean requests only, keeps the original
- * exception, and changes neither scope nor lookup behaviour.
+ * T12/T13：装饰器只统计外部 {@code getBean} 请求，保留原异常，
+ * 且不改变作用域与查找行为。
  */
 class MetricsBeanFactoryTest {
 
@@ -64,7 +64,7 @@ class MetricsBeanFactoryTest {
             assertEquals(0, ctx.getBeanAccessStats().totalRequests());
             assertEquals(0, ctx.getBeanAccessStats().totalRequests());
         }
-        // Reading a snapshot is not an access; closing adds nothing either.
+        // 读取快照不算访问；关闭容器同样不计数。
     }
 
     @Test
@@ -75,7 +75,7 @@ class MetricsBeanFactoryTest {
             ctx.start();
 
             assertNotNull(ctx.getBean(TestBeans.UsesLeaf.class).leaf());
-            // Inner "leaf" was resolved inside DefaultBeanFactory, not through the context.
+            // 内部 leaf 由 DefaultBeanFactory 解析，没有经过 Context。
             assertEquals(1, ctx.getBeanAccessStats().totalRequests());
         }
     }
@@ -105,7 +105,7 @@ class MetricsBeanFactoryTest {
             assertNotSame(ctx.getBean("prototyped"), ctx.getBean("prototyped"));
 
             assertEquals(4, ctx.getBeanAccessStats().totalRequests());
-            // Proxy semantics are asserted by T13b below.
+            // 代理语义由下面的 T13b 断言。
         }
     }
 

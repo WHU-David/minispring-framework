@@ -6,8 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Recording test double for the venue notification boundary. It never prints or sends
- * anything; tests assert on the captured calls instead.
+ * 场地通知边界的记录型替身：不打印、不发送，测试改为断言捕获到的调用。
  */
 public class RecordingVenueNotice implements NoticeSender {
 

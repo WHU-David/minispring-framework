@@ -37,10 +37,12 @@ public final class DefaultBeanFactory implements BeanFactory {
         return registry.find(name).orElseThrow(() -> new BeanNotFoundException("Unknown bean: " + name));
     }
 
+    @Override
     public Object getBean(String name) {
         return obtain(named(name));
     }
 
+    @Override
     public <T> T getBean(Class<T> type) {
         var candidates = registry.getAll().stream()
                 .filter(d -> type.isAssignableFrom(d.beanClass())).toList();

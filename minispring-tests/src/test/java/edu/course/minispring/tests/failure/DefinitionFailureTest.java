@@ -6,6 +6,9 @@ import static edu.course.minispring.tests.framework.ContainerTest.context;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * F01–F03：重复注册、缺失 Bean 与非法构造器定义。
+ */
 public class DefinitionFailureTest {
     public static class Multiple {
         public Multiple() {}

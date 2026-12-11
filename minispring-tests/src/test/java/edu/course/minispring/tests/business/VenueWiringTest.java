@@ -13,12 +13,12 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
- * Venue assembly through the real registry and factory: explicit registration, two
- * notice channels, {@code @Qualifier} selection and interface-type lookup.
+ * 用真实注册表与工厂装配场地示例：显式注册、两个通知渠道、
+ * {@code @Qualifier} 选择，以及按接口类型获取。
  *
- * <p>Scope: this is the business half of V01. The same production wiring is used,
- * including the {@code @Monitored} proxy; the interceptor trace itself is asserted in
- * T14 by {@link edu.course.minispring.tests.integration.VenueIntegrationTest}.</p>
+ * <p>范围说明：这里是 V01 的业务半边，装配与生产一致，包含 {@code @Monitored} 代理；
+ * 拦截器轨迹本身由 T14 的 {@link edu.course.minispring.tests.integration.VenueIntegrationTest}
+ * 断言。</p>
  */
 class VenueWiringTest {
 

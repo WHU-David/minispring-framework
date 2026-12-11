@@ -12,6 +12,9 @@ import java.util.List;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * T09–T11：拦截器顺序、异常传播，以及注入与查找时的代理一致性。
+ */
 public class AopTest {
     private static final List<String> INVOCATION_TRACE =
             List.of("log-enter", "timer-start", "target", "timer-end", "log-exit");

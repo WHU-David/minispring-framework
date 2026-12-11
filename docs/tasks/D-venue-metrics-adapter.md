@@ -1,7 +1,7 @@
 # D 场地登记、统计与短信适配
 
 - Owner：D
-- 状态：代码与验证已完成，只剩两个 demo 入口类等 A 的无参 Context（`04` §5 最新一行：52 tests 全绿）。
+- 状态：代码与验证已完成，只剩两个 demo 入口类等 A 的无参 Context（`04` §5 最新一行：56 tests 全绿）。
 - 目标：完成场地 demo、访问统计装饰器、短信适配与集成打包。
 
 ## 范围内
@@ -57,12 +57,12 @@
 
 ## 集成验证补齐（2026-12-11，合并 B 之后）
 
-B 的作用域/生命周期/代理进主线后，D 的剩余三块验证已全部落地（`mvn clean verify`：52 tests，0 失败）：
+B 的作用域/生命周期/代理进主线后，D 的剩余三块验证已全部落地（`mvn clean verify`：56 tests，0 失败）：
 
 | 项 | 落点 | 断言 |
 |---|---|---|
 | T13b：装饰器不破坏代理语义 | `tests/framework/MetricsProxyTest`（3 例） | 单例返回同一代理且计数 2；原型不缓存、两个代理都被拦截；按实现类查找仍报清晰类型错误并计入 failed |
-| T14 + V01/V02 | `tests/integration/VenueIntegrationTest`（3 例） | 回执/记录/计数一致；`@Qualifier` 选中邮件渠道且通知内容等于回执；两次获取同一代理，查询方法不产生轨迹 |
+| T14 + V01/V02 | `tests/integration/VenueIntegrationTest`（4 例） | 回执/记录/计数一致；`@Qualifier` 选中邮件渠道且通知内容等于回执；两次获取同一代理，查询方法不产生轨迹；默认无参 Context 可直接跑通入口装配 |
 | T18 的 AOP 半边 + L06 | `tests/integration/LibraryAopIntegrationTest`（2 例） | 短信装配下 `borrow` 经代理、四段轨迹、审计 1 条；按 `LibraryService` 查找报错；查询/归还方法不拦截 |
 
 说明：L07 的“`pushText` 被调用一次”只能在适配器层用 Mockito 证明（第三方类不记录调用），已由 T17 覆盖；此处证明的是装配与代理语义。

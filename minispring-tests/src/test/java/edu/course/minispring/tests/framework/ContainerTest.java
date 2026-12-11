@@ -7,6 +7,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import static edu.course.minispring.scope.ScopeType.SINGLETON;
 
+/**
+ * T01、T04–T07：注册与查找、构造器注入、{@code @Qualifier} 选择与循环依赖。
+ */
 public class ContainerTest {
     public static MiniApplicationContext context() {
         return new MiniApplicationContext(message -> {});

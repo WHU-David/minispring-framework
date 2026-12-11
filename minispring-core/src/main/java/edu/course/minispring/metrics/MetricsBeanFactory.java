@@ -7,13 +7,11 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 
 /**
- * Decorator over {@link BeanFactory} that counts external getBean requests.
+ * {@link BeanFactory} 的统计装饰器，只统计外部 getBean 请求。
  *
- * <p>The delegate keeps all lookup, creation and injection logic; this class only adds
- * counters. Recursive constructor-dependency resolution happens inside
- * {@code DefaultBeanFactory} and therefore never reaches this decorator, so it is not
- * counted. The snapshot is computed from the two counters instead of keeping a third
- * counter, so {@code total = success + failed} always holds.</p>
+ * <p>查找、创建和注入仍由被装饰对象完成。递归解析构造器依赖发生在
+ * {@code DefaultBeanFactory} 内部，不经过本装饰器，因此不会重复计数。
+ * 快照由成功、失败两个计数器相加得到，始终满足 {@code total = success + failed}。</p>
  */
 public final class MetricsBeanFactory implements BeanFactory {
 
@@ -36,7 +34,7 @@ public final class MetricsBeanFactory implements BeanFactory {
     }
 
     /**
-     * Immutable snapshot of the counters. Reading it is not an access and is not counted.
+     * 计数器快照；读取快照本身不算一次访问，不计数。
      */
     public BeanAccessStats snapshot() {
         long succeeded = successfulRequests.get();

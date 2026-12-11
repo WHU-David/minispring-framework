@@ -1,8 +1,7 @@
 package edu.course.demo.venue.notice;
 
 /**
- * Simulated email notice for venue registration. Registered as {@code emailNotice} and
- * selected by {@code @Qualifier} in {@code VenueService}.
+ * 模拟邮件通知；以 {@code emailNotice} 注册，由 {@code @Qualifier} 选中。
  */
 public class EmailNoticeSender implements NoticeSender {
 

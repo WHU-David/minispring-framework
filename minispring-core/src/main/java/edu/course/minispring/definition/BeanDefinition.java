@@ -5,7 +5,7 @@ import edu.course.minispring.scope.ScopeType;
 import java.util.Objects;
 
 /**
- * Immutable registration metadata. It does not hold a bean instance.
+ * 注册元数据：名称、实现类和作用域；不可变，不持有 Bean 实例。
  */
 public record BeanDefinition(String name, Class<?> beanClass, ScopeType scopeType) {
 

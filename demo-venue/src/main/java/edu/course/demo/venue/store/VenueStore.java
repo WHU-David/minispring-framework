@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * In-memory venue register. Each successful registration is one record of the form
- * {@code activityId:room}.
+ * 内存场次记录；每条成功登记保存为 {@code activityId:room}。
  */
 public class VenueStore {
 
@@ -20,7 +19,7 @@ public class VenueStore {
     }
 
     /**
-     * Read-only view of saved records, used by tests to prove the stored content.
+     * 只读记录快照，供测试核对保存内容。
      */
     public List<String> records() {
         return List.copyOf(records);

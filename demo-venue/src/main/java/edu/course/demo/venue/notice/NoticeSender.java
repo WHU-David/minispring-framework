@@ -1,8 +1,7 @@
 package edu.course.demo.venue.notice;
 
 /**
- * Venue notification boundary. Implementations may be email or another
- * recording test double.
+ * 场地通知边界；实现可以是邮件、站内信或测试记录器。
  */
 public interface NoticeSender {
 

@@ -1,7 +1,7 @@
 package edu.course.minispring.scope;
 
 /**
- * The two supported bean scopes.
+ * 容器支持的两种作用域。
  */
 public enum ScopeType {
     SINGLETON,

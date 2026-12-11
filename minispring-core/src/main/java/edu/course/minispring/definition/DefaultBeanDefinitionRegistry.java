@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+/**
+ * 保持注册顺序的定义表；同名注册直接拒绝。
+ */
 public final class DefaultBeanDefinitionRegistry implements BeanDefinitionRegistry {
     private final Map<String, BeanDefinition> definitions = new LinkedHashMap<>();
 

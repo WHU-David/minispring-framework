@@ -1,7 +1,7 @@
 package edu.course.minispring.metrics;
 
 /**
- * Immutable snapshot of external getBean requests.
+ * 外部 getBean 请求的不可变统计快照。
  */
 public record BeanAccessStats(long totalRequests, long successfulRequests, long failedRequests) {
 

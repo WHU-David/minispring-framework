@@ -16,6 +16,9 @@ import java.util.Deque;
 import java.util.Map;
 import java.util.function.BiFunction;
 
+/**
+ * 按注册定义查找、创建和装配对象；依赖递归解析不经过外部统计装饰器。
+ */
 public final class DefaultBeanFactory implements BeanFactory {
     private final BeanDefinitionRegistry registry;
     private final Map<ScopeType, Scope> scopes;

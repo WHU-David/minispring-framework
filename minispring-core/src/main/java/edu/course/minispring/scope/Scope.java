@@ -5,7 +5,7 @@ import edu.course.minispring.definition.BeanDefinition;
 import java.util.function.Supplier;
 
 /**
- * Creates or reuses a bean according to its scope.
+ * 按作用域创建或复用对象。
  */
 public interface Scope {
 

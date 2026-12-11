@@ -4,7 +4,7 @@ import java.util.Collection;
 import java.util.Optional;
 
 /**
- * Stores bean definitions. Registration is not bean creation.
+ * 保存 Bean 定义；注册只记录元数据，不创建对象。
  */
 public interface BeanDefinitionRegistry {
 

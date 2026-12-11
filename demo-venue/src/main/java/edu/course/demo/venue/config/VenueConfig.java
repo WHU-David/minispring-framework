@@ -8,8 +8,7 @@ import edu.course.minispring.context.MiniApplicationContext;
 import edu.course.minispring.scope.ScopeType;
 
 /**
- * Explicit registration for the venue demo. Both notice channels stay registered; the
- * email one is chosen by {@code @Qualifier("emailNotice")} on the service constructor.
+ * 场地示例的显式注册；两个通知渠道都保留，邮件渠道由 {@code @Qualifier} 选中。
  */
 public final class VenueConfig {
 

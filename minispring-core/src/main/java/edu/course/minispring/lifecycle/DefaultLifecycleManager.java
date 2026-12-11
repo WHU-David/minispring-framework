@@ -19,6 +19,9 @@ import java.util.Deque;
 import java.util.List;
 import java.util.function.Supplier;
 
+/**
+ * 记录成功初始化的 singleton，关闭时逆序执行 @Destroy 并汇总异常。
+ */
 public final class DefaultLifecycleManager implements LifecycleManager {
     private record SingletonTarget(String name, Object target, List<Method> destroyMethods) {}
 
@@ -74,7 +77,7 @@ public final class DefaultLifecycleManager implements LifecycleManager {
     }
 
     private static List<Method> callbacks(BeanDefinition definition, Class<? extends Annotation> annotation) {
-        // getMethods includes inherited public callbacks, so check hidden declarations for invalid visibility.
+        // getMethods 会包含继承的 public 回调，因此还要检查被隐藏方法的可见性。
         for (Class<?> type = definition.beanClass(); type != null; type = type.getSuperclass()) {
             for (Method method : type.getDeclaredMethods()) {
                 if (method.isAnnotationPresent(annotation) && !Modifier.isPublic(method.getModifiers())) {

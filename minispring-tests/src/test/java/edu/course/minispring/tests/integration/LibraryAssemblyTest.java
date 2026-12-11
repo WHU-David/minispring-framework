@@ -27,8 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * T18: both library assemblies keep the same workflow when the notification channel
- * changes, and the @Monitored proxy still runs when the service is looked up by interface.
+ * T18：切换通知渠道时图书装配保持同一套流程；按接口获取时 @Monitored 代理仍生效。
  */
 class LibraryAssemblyTest {
 
@@ -81,7 +80,7 @@ class LibraryAssemblyTest {
     void t18_onlyTheChannelChangesWhenTheAssemblySwitches() {
         RecordingTraceSink trace = new RecordingTraceSink();
         try (var ctx = new MiniApplicationContext(trace)) {
-            // Same shared registration, different NoticeSender class: proves the seam.
+            // 共用同一套注册，只替换 NoticeSender 实现，验证装配缝。
             LibraryConfig.register(ctx, "recordingNotice", RecordingLibraryNotice.class);
             ctx.start();
 

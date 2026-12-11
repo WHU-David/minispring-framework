@@ -7,7 +7,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Selects a registered bean by exact name for a constructor parameter.
+ * 在构造器参数上按注册名称精确选择 Bean。
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

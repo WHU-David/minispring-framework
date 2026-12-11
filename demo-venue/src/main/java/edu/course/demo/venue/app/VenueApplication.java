@@ -6,8 +6,7 @@ import edu.course.demo.venue.store.VenueStore;
 import edu.course.minispring.context.MiniApplicationContext;
 
 /**
- * Venue demo entry point. The application only registers, starts, and calls the public
- * interface; all wiring and proxy creation stay inside the container.
+ * 场地示例入口：只注册、启动并调用公开接口，不拼装容器内部组件。
  */
 public final class VenueApplication {
 

@@ -3,7 +3,7 @@ package edu.course.minispring.aop.interceptor;
 import edu.course.minispring.aop.MethodInvocation;
 
 /**
- * A single enhancement in the fixed interceptor chain.
+ * 固定拦截器链中的一个增强节点。
  */
 public interface MethodInterceptor {
 

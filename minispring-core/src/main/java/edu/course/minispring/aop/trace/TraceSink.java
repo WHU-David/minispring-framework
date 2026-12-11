@@ -1,7 +1,7 @@
 package edu.course.minispring.aop.trace;
 
 /**
- * Sink for observable interceptor trace lines.
+ * 拦截器可观察轨迹的输出端口。
  */
 public interface TraceSink {
 

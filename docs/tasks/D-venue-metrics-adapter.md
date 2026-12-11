@@ -1,6 +1,5 @@
 # D 场地登记、统计与短信适配
 
-- Owner：D
 - 状态：已完成（2026-12-11，T12–T14、T17、T18 通过，全量 49 tests）。
 - 目标：完成场地 demo、访问统计装饰器、短信适配与集成打包。
 
@@ -27,28 +26,18 @@
 
 ## 依赖
 
-- 依赖 A 的 Context、B 的代理、C 的事件与监听器签名。
+- 依赖 A 的 Context、B 的代理、C 模块的事件与监听器签名。
 - 向 C 提供两套配置与短信适配器；向全员提供测试支持与构建命令。
 
-## 风险
-
-- `MetricsBeanFactory` 不能把 `DefaultBeanFactory` 变成空壳；统计只包外部请求。
-- 适配器不能修改 `LegacySmsClient` 类声明与公开方法签名；`false` 分支用 Mockito 测。
-- 文档汇总不能替代各 owner 的章节，D 只做总装与格式。
-
-## 进展（2026-12-11）
+## 实现结果
 
 | 项 | 落点 | 证据 |
 |---|---|---|
-| 统计装饰器 | `core/metrics/MetricsBeanFactory` | T12（2 成功 + 1 失败、异常不吞、生命周期不计数）、T13（递归不计数、失败只计一次、作用域不变）、T13b（生产装配下代理语义不变） |
-| 场地 demo | `store/VenueStore`、`notice/CampusNoticeSender`、`notice/EmailNoticeSender`、`service/VenueService`、`config/VenueConfig`、`app/VenueApplication` | `VenueServiceTest`、`VenueWiringTest`、`VenueIntegrationTest`（T14）、V01 冒烟 |
-| 短信适配 + 邮件实现 | `notice/SmsNoticeAdapter`、`notice/EmailNoticeSender`（library） | T17 三条（`pushText` 一次、false → `NotificationException`、第三方类声明与签名未变） |
-| 图书装配 | `LibraryConfig`、`LibraryEmailConfig`、`LibrarySmsConfig`、`app/LibraryApplication` | `LibraryAssemblyTest`（T18，两套装配、默认 Context、AOP 四段轨迹）、L01 冒烟 |
-| 生产装配 | `MiniApplicationContext()` | `MetricsBeanFactoryTest#t13b`、`VenueIntegrationTest`、`LibraryAssemblyTest`、`ScopeLifecycleTest#t08_defaultContext...` |
-| 测试支撑 | `tests/support`：`RecordingVenueNotice`、`RecordingLibraryNotice`、`RecordingTraceSink`、`TestBeans` | 被上述测试共用 |
-| 决策记录 | `docs/adr/ADR-006-production-wiring.md` | 已接受并落地 |
+| 统计装饰器 | `core/metrics/MetricsBeanFactory` | T12、T13、T13b |
+| 场地 demo | `VenueStore`、`CampusNoticeSender`、`EmailNoticeSender`、`VenueService`、`VenueConfig`、`VenueApplication` | T14、V01 冒烟 |
+| 短信适配与邮件实现 | `SmsNoticeAdapter`、`EmailNoticeSender` | T17 三条 |
+| 图书装配 | `LibraryConfig`、`LibraryEmailConfig`、`LibrarySmsConfig`、`LibraryApplication` | T18、L01 冒烟 |
+| 生产装配 | `MiniApplicationContext()` | T13b、T14、T18、默认 Context 生命周期测试 |
+| 测试支撑 | `tests/support` 的记录型通知器、轨迹与测试 Bean | 被上述测试共用 |
 
-## 交接记录
-
-- 2026-12-07：C 交付图书业务域（T15 7 例、T16 3 例）。装配名：`bookStore`、`borrowRecordStore`、`studentPolicy`、`teacherPolicy`、`borrowPolicyRouter`、`borrowEventPublisher`、`noticeListener`、`auditListener`、`borrowWorkflow`、`returnWorkflow`、`libraryService`；`@Monitored` 只在 `LibraryService.borrow`；同一容器只注册一个 `NoticeSender` 实现；监听器由入口在 `start()` 后显式加入一次；通知正文固定为 `借阅成功:{bookId}:{loanDays}天`。
-- 2026-12-11：C 侧 B07/L06 验收清单已按四段业务轨迹修正；`LibraryAssemblyTest` 的代理/AOP 断言已补齐。
+适配器把借阅者标识直接作为 `pushText` 的 phone 参数，这是任务书数据模型的已知限制；`LegacySmsClient` 的类声明与公开签名保持不变。

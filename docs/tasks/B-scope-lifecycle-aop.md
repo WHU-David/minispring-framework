@@ -1,7 +1,6 @@
 # B 作用域、生命周期与代理
 
-- Owner：B
-- 状态：已完成并合入 main（2026-12-11，合并时为 44 tests 基线；接入生产 Context 后最终全量为 49 tests）。
+- 状态：已完成并合入 main（2026-12-11，最终全量 49 tests）。
 - 目标：完成对象创建之后的作用域、生命周期与接口代理增强。
 
 ## 范围内
@@ -29,14 +28,9 @@
 - 依赖 A 的 `BeanDefinition`、`BeanFactory`、异常族。
 - 向 A 提供 `Scope`、`LifecycleManager`；向 D 提供 `ProxyFactory` 行为与测试支持需求。
 
-## Context 装配交接
+## 实现结果
 
 - 每个 Context 各创建一个 `SingletonScope`、`PrototypeScope`、`DefaultLifecycleManager` 和 `ProxyFactory`。
-- 在 `initializeAndExpose` 协作者中调用 `lifecycle.initializeAndExpose(target, definition, () -> proxies.expose(target, definition))`。该方法先初始化原始目标，成功暴露后再登记 singleton 目标。
-- 清理协作者用 `try` 调 `lifecycle.close()`，用 `finally` 调 `singletons.clear()`。`SystemLoggerTraceSink` 输出耗时，测试可传入记录轨迹的 `TraceSink`。
-- `minispring-tests` 通过 `new MiniApplicationContext(trace)` 复用生产装配并注入记录型 `TraceSink`，不再维护重复的测试接线。
-
-## 风险
-
-- `method.invoke(proxy, ...)` 递归、漏 `return`、`InvocationTargetException` 未拆 cause。
-- 自调用不增强是已知限制，不要用类代理绕过。
+- `LifecycleManager.initializeAndExpose` 先初始化原始目标，成功暴露后再登记 singleton 目标；清理时先逆序销毁，再清空 singleton 缓存。
+- `minispring-tests` 通过 `new MiniApplicationContext(trace)` 复用生产装配并注入记录型 `TraceSink`。
+- 自调用不增强是已知限制，不使用类代理绕过。

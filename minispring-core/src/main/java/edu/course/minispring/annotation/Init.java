@@ -7,7 +7,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a public no-arg method to run after construction and injection.
+ * 标记构造和注入完成后执行的 public 无参方法。
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

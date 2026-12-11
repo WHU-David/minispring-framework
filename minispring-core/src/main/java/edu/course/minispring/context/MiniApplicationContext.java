@@ -35,16 +35,15 @@ public final class MiniApplicationContext implements AutoCloseable {
     private final Runnable cleanup;
 
     /**
-     * Production assembly: one scope pair, one lifecycle manager and one proxy factory per
-     * context, with {@link MetricsBeanFactory} wrapped exactly once at the outer boundary.
+     * 生产装配：每个 Context 各创建一套 scope、lifecycle 与 proxy 协作者，
+     * {@link MetricsBeanFactory} 只在最外层包装一次。
      */
     public MiniApplicationContext() {
         this(new SystemLoggerTraceSink());
     }
 
     /**
-     * Same production wiring with an explicit trace sink, used by tests that need to
-     * inspect the interceptor sequence without capturing the system logger.
+     * 复用同一套生产装配，仅替换轨迹接收器；测试用它断言拦截器顺序。
      */
     public MiniApplicationContext(TraceSink trace) {
         var singletons = new SingletonScope();

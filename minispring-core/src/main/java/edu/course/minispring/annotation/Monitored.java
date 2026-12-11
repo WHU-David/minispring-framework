@@ -7,8 +7,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Enables the logging and timing interceptors for a public implementation
- * method reached through a JDK interface proxy.
+ * 标记需要通过 JDK 接口代理加日志和计时的 public 实现方法。
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

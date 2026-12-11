@@ -20,11 +20,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * T17/L07-L08: the adapter owns the impedance mismatch between the immutable third-party
- * SMS client and the {@code NoticeSender} boundary.
+ * T17/L07-L08：适配器负责不可修改的第三方短信客户端与 {@code NoticeSender} 边界之间的转换。
  *
- * <p>Mockito 5 uses the inline mock maker, so the final {@code LegacySmsClient} can be
- * mocked without adding another artifact or touching the class.</p>
+ * <p>Mockito 5 使用 inline mock maker，可以直接 mock final 的 {@code LegacySmsClient}，
+ * 不需要新增依赖，也不修改第三方类。</p>
  */
 @ExtendWith(MockitoExtension.class)
 class SmsNoticeAdapterTest {

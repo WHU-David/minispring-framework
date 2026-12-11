@@ -16,7 +16,7 @@ try (MiniApplicationContext ctx = new MiniApplicationContext()) {
 }
 ```
 
-`01-architecture` §4.1 也把无参构造列入公开 API 基线。此前 `MiniApplicationContext` 没有无参生产构造，生产入口、两个 demo 和 T14/T18 的 AOP 部分都无法落地。
+任务书示例要求直接 `new MiniApplicationContext()`，`01-architecture` §4.1 也把无参构造列入公开 API 基线。生产入口、两个 demo 和 T14/T18 的 AOP 验证都需要这条装配路径；测试另需注入记录型 `TraceSink`，因此保留一个测试装配构造器。
 
 ## 决策
 

@@ -1,8 +1,7 @@
 package edu.course.demo.venue.notice;
 
 /**
- * Simulated campus in-app notice. Kept registered next to the email channel so that
- * channel selection is an assembly decision, not a code branch in the service.
+ * 模拟校园站内信；与邮件渠道并列注册，渠道选择由装配决定。
  */
 public class CampusNoticeSender implements NoticeSender {
 

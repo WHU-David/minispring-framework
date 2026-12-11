@@ -17,6 +17,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
+/**
+ * 为标了 {@code @Monitored} 的 public 方法生成 JDK 接口代理；
+ * 每次调用创建新的调用上下文，按“日志外、计时内”的顺序执行。
+ */
 public final class ProxyFactory {
     private final List<MethodInterceptor> interceptors;
 

@@ -7,9 +7,8 @@ import edu.course.minispring.annotation.Monitored;
 import edu.course.minispring.annotation.Qualifier;
 
 /**
- * Venue registration flow: save the record, build the receipt, notify the leader, return
- * the receipt. Choosing the notification channel is an assembly concern; this class only
- * sees the {@link NoticeSender} boundary.
+ * 场地登记流程：保存记录、生成回执、通知负责人、返回回执。
+ * 通知渠道由装配决定，本类只依赖 {@link NoticeSender} 边界。
  */
 public class VenueService implements VenueOperations {
 

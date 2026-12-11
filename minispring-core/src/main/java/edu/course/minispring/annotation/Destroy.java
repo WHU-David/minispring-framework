@@ -7,8 +7,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * Marks a public no-arg method to run when the container closes a successfully
- * initialized singleton target.
+ * 标记容器关闭成功初始化的 singleton 时执行的 public 无参方法。
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)

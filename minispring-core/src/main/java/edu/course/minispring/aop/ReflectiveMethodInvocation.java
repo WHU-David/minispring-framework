@@ -6,6 +6,9 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
 
+/**
+ * 基于反射的调用上下文：按链顺序推进，业务目标只允许执行一次。
+ */
 final class ReflectiveMethodInvocation implements MethodInvocation {
     private final Object target;
     private final Method method;

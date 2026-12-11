@@ -1,10 +1,18 @@
 package edu.course.minispring.injection;
 
-import edu.course.minispring.exception.*;
-import java.lang.reflect.*;
+import edu.course.minispring.exception.BeanCreationException;
+import edu.course.minispring.exception.InvalidBeanDefinitionException;
+
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Modifier;
+import java.lang.reflect.Parameter;
 import java.util.Arrays;
 import java.util.function.Function;
 
+/**
+ * 解析唯一 public 构造器并创建目标对象；依赖参数由工厂递归解析。
+ */
 public final class ConstructorResolver {
     public Object create(Class<?> type, Function<Parameter, Object> resolve) {
         Constructor<?>[] constructors = type.getConstructors();

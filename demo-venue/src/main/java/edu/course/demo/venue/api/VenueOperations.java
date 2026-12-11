@@ -1,7 +1,7 @@
 package edu.course.demo.venue.api;
 
 /**
- * Public venue operations used by callers and tests.
+ * 场地登记对外接口。
  */
 public interface VenueOperations {
 

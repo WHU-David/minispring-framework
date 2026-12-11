@@ -26,18 +26,19 @@ minispring-tests -> demo-venue   -> minispring-core
 
 ### minispring-core
 
-| 包 | 职责 | Owner |
-|---|---|---|
-| `annotation` | `@Qualifier`、`@Init`、`@Destroy`、`@Monitored` | A |
-| `definition` | `BeanDefinition`、`BeanDefinitionRegistry` | A |
-| `factory` | `BeanFactory`、`DefaultBeanFactory` | A |
-| `injection` | 唯一 public 构造器解析、参数依赖解析、循环依赖检测 | A |
-| `context` | `MiniApplicationContext` 外观 | A |
-| `exception` | 统一异常族与错误信息 | A |
-| `scope` | `Scope`、singleton/prototype | B |
-| `lifecycle` | `@Init/@Destroy`、逆序销毁、异常继续 | B |
-| `aop` | `ProxyFactory`、`MethodInvocation`、JDK 代理、拦截器、`TraceSink` | B |
-| `metrics` | `MetricsBeanFactory`、`BeanAccessStats` | D |
+| 包 | 职责 |
+|---|---|
+| `annotation` | `@Qualifier`、`@Init`、`@Destroy`、`@Monitored` |
+| `definition` | `BeanDefinition`、`BeanDefinitionRegistry` |
+| `factory` | `BeanFactory`、`DefaultBeanFactory` |
+| `injection` | 唯一 public 构造器解析、参数依赖解析、循环依赖检测 |
+| `context` | `MiniApplicationContext` 外观 |
+| `exception` | 统一异常族与错误信息 |
+| `scope` | `Scope`、singleton/prototype |
+| `lifecycle` | `@Init/@Destroy`、逆序销毁、异常继续 |
+| `aop` | `ProxyFactory`、`MethodInvocation`、JDK 代理、拦截器 |
+| `aop.trace` | `TraceSink`、`SystemLoggerTraceSink` |
+| `metrics` | `MetricsBeanFactory`、`BeanAccessStats` |
 
 ### demo-venue
 
@@ -71,7 +72,8 @@ minispring-tests -> demo-venue   -> minispring-core
 
 ```text
 MiniApplicationContext implements AutoCloseable
-  MiniApplicationContext()          // production wiring, ADR-006
+  MiniApplicationContext()          // 生产装配，ADR-006
+  MiniApplicationContext(TraceSink) // 测试装配，注入记录型轨迹
   void register(String name, Class<?> beanClass, ScopeType scopeType)
   void start()
   Object getBean(String name)
@@ -80,7 +82,7 @@ MiniApplicationContext implements AutoCloseable
   void close()
 ```
 
-约束：`register` 只在 `NEW` 状态保存 `BeanDefinition`；`start` 只切状态；`getBean` 才触发创建；`close` 可重复调用。实现类落地前不创建空壳类，避免“有文件无行为”。
+约束：`register` 只在 `NEW` 状态保存 `BeanDefinition`；`start` 只切状态；`getBean` 才触发创建；`close` 可重复调用。每个 Context 独立装配 `SingletonScope`、`PrototypeScope`、`DefaultLifecycleManager`、`ProxyFactory(SystemLoggerTraceSink)`，最外层只包装一次 `MetricsBeanFactory`；接线细节见 ADR-006。
 
 ## 5. 对象管理边界
 
@@ -104,4 +106,3 @@ singleton 同时保存两份引用：原始目标（用于 `@Destroy`）与对�
 - 接口只放在边界：容器 API、两个业务 API、通知边界、事件监听边界；内部实现类不先抽接口。
 - 不硬套 `controller/repository/dto` 分层，`api/service/store/notice/config/app` 足够。
 - 异常信息要能定位问题：bean 名称、期望类型、实际类型、候选列表、依赖路径。
-当前 `MiniApplicationContext` 提供无参生产构造器和 `MiniApplicationContext(TraceSink)` 测试构造器；每个 Context 独立装配 `SingletonScope`、`PrototypeScope`、`DefaultLifecycleManager`、`ProxyFactory(SystemLoggerTraceSink)`，最外层只包装一次 `MetricsBeanFactory`；接线细节见 ADR-006。

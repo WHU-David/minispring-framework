@@ -46,7 +46,8 @@ public final class LibraryConfig {
     /**
      * 按固定顺序登记通知与审计监听器。
      *
-     * <p>监听器装配放在入口层：发布器是业务对象，容器不提供集合注入或事件总线。</p>
+     * <p>监听器装配放在入口层：发布器是业务对象，容器不提供集合注入或事件总线。
+     * 调用方只调用一次，重复调用会让通知和审计各执行两次。</p>
      */
     public static void attachListeners(MiniApplicationContext context) {
         BorrowEventPublisher publisher = context.getBean(BorrowEventPublisher.class);

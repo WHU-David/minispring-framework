@@ -6,8 +6,6 @@ import edu.course.demo.library.store.BookStore;
 
 /**
  * 归还流程：只改变图书状态，不产生新记录，因此使用默认空钩子。
- *
- * <p>归还的产物是恢复可用的图书，调用方通常只关心“操作成功”。
  */
 public final class ReturnWorkflow extends AbstractBorrowWorkflow<ReturnRequest, Book> {
 

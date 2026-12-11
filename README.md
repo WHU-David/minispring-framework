@@ -74,7 +74,7 @@ mvn -f demo-library/pom.xml exec:java -Dexec.args=email
 | `docs/04-test-plan.md` | T01–T18、F01–F05 与最终测试台账 |
 | `docs/05-pattern-matrix.md` | 十一处设计模式应用 |
 | `docs/06-ai-usage.md` | AI 使用边界、代表性记录与任务书冲突核对 |
-| `docs/07-division.md` | A/B/C/D 分工、接口交接、评审与贡献率 |
+| `docs/07-division.md` | 四人分工、接口交接、评审与贡献率 |
 | `docs/08-four-models.md` | 问题模型、两个计算模型、四条执行路径 |
 | `docs/adr/` | 设计决策记录 |
 | `docs/tasks/` | 四份任务卡 |

@@ -6,15 +6,16 @@
 - 测试按 T-ID 归属，测试类集中在 `minispring-tests`。
 - 公共接口变更先写 ADR，再通知全员并更新受影响测试。
 - 组长负责规范基线、最终审查与总 ZIP，不计入 A/B/C/D 工作包。
+- 工作包编号与成员：A=蔡尚成，B=刘新宇，C=郑世超，D=张佳乐；任务卡文件名沿用编号，如 `A-core-container.md`。
 
 ## 2. 分工总表
 
 | 成员 | 主责模块 | 必须交付 | 自动化测试 | 验收场景 | 答辩主线 |
 |---|---|---|---|---|---|
-| A | `core`：`annotation`、`definition`、`factory`、`injection`、`context`、`exception` | 显式注册、`BeanDefinition`、按名/按类型查找、唯一 public 构造器 DI、循环依赖完整路径、Context 外观、异常族 | T01、T04–T07；F01–F03 | — | 一个 Bean 从 `register` 到 `getBean` 的完整路径 |
-| B | `core`：`scope`、`lifecycle`、`aop` | singleton/prototype、`@Init/@Destroy` 逆序销毁、JDK 接口代理、MethodInvocation、日志与计时链、异常传播 | T02、T03、T08–T11；F04–F05 | — | 一次 Bean 从创建后管理到调用增强 |
-| C | `demo-library`：`api`、`domain`、`domain/state`、`policy`、`workflow`、`store`、`event`、`listener`、`service` | 借阅与归还、图书三态、学生/教师策略、模板方法、成功事件与两个监听器 | T15、T16 | L01–L05 | 规则如何随身份、状态、流程变化 |
-| D | `demo-venue` 全部；`core/metrics`；`demo-library` 的 `notice`、`legacy`、`exception`、`config`、`app`；集成测试与打包 | 场地登记、`MetricsBeanFactory`、`SmsNoticeAdapter`、邮件/短信两套装配、集成测试、README 与最终打包 | T12–T14、T17、T18 | V01–V02、L06–L08 | 无侵入统计、第三方适配、两个 demo 集成 |
+| 蔡尚成（A） | `core`：`annotation`、`definition`、`factory`、`injection`、`context`、`exception` | 显式注册、`BeanDefinition`、按名/按类型查找、唯一 public 构造器 DI、循环依赖完整路径、Context 外观、异常族 | T01、T04–T07；F01–F03 | — | 一个 Bean 从 `register` 到 `getBean` 的完整路径 |
+| 刘新宇（B） | `core`：`scope`、`lifecycle`、`aop` | singleton/prototype、`@Init/@Destroy` 逆序销毁、JDK 接口代理、MethodInvocation、日志与计时链、异常传播 | T02、T03、T08–T11；F04–F05 | — | 一次 Bean 从创建后管理到调用增强 |
+| 郑世超（C） | `demo-library`：`api`、`domain`、`domain/state`、`policy`、`workflow`、`store`、`event`、`listener`、`service` | 借阅与归还、图书三态、学生/教师策略、模板方法、成功事件与两个监听器 | T15、T16 | L01–L05 | 规则如何随身份、状态、流程变化 |
+| 张佳乐（D） | `demo-venue` 全部；`core/metrics`；`demo-library` 的 `notice`、`legacy`、`exception`、`config`、`app`；集成测试与打包 | 场地登记、`MetricsBeanFactory`、`SmsNoticeAdapter`、邮件/短信两套装配、集成测试、README 与最终打包 | T12–T14、T17、T18 | V01–V02、L06–L08 | 无侵入统计、第三方适配、两个 demo 集成 |
 
 测试放置：A/B 放 `tests/framework`、`tests/failure`；C 放 `tests/business`；D 放 `tests/framework`、`tests/business`、`tests/integration`。`tests/support` 和 `tests/integration` 的公共设施由 D 维护，测试类仍按 T-ID 归属。
 

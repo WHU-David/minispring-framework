@@ -60,6 +60,7 @@ public final class MiniApplicationContext implements AutoCloseable {
         if (state != State.NEW) {
             throw new IllegalStateException("Registration requires NEW context: " + state);
         }
+        // 只保存名称、实现类和复用规则。工厂在启动后的获取请求中按需创建 Bean。
         registry.register(new BeanDefinition(name, beanClass, scopeType));
     }
 
@@ -67,6 +68,7 @@ public final class MiniApplicationContext implements AutoCloseable {
         if (state == State.CLOSED) {
             throw new ContainerClosedException("Cannot restart closed context");
         }
+        // 启动后才接受获取请求。这里仅切换状态。
         state = State.RUNNING;
     }
 

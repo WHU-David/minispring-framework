@@ -23,6 +23,7 @@ import java.util.function.Supplier;
  * 记录成功初始化的 singleton，关闭时逆序执行 @Destroy 并汇总异常。
  */
 public final class DefaultLifecycleManager implements LifecycleManager {
+    // 销毁回调属于原始目标，因此保存 target，即使调用方拿到的是代理。
     private record SingletonTarget(String name, Object target, List<Method> destroyMethods) {}
 
     private final Deque<SingletonTarget> initializedSingletons = new ArrayDeque<>();
@@ -44,6 +45,7 @@ public final class DefaultLifecycleManager implements LifecycleManager {
             }
         }
 
+        // 先完成 @Init，再按需创建代理。任一步失败都会跳过后面的销毁登记。
         T exposed = expose.get();
         if (definition.scopeType() == ScopeType.SINGLETON) {
             initializedSingletons.addLast(new SingletonTarget(definition.name(), target, destroyMethods));
@@ -59,6 +61,7 @@ public final class DefaultLifecycleManager implements LifecycleManager {
         closed = true;
         List<LifecycleException> failures = new ArrayList<>();
         while (!initializedSingletons.isEmpty()) {
+            // 登记时追加到末尾，关闭时从末尾取。依赖方能在它依赖的对象之前清理。
             SingletonTarget singleton = initializedSingletons.removeLast();
             for (Method method : singleton.destroyMethods()) {
                 try {
@@ -68,6 +71,7 @@ public final class DefaultLifecycleManager implements LifecycleManager {
                 }
             }
         }
+        // 尝试完每个销毁回调后，再一起报告失败并保留各自的原因。
         if (!failures.isEmpty()) {
             String details = String.join(", ", failures.stream().map(Throwable::getMessage).toList());
             LifecycleException aggregate = new LifecycleException("Singleton destruction failed: " + details);

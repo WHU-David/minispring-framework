@@ -20,6 +20,7 @@ public final class TimingInterceptor implements MethodInterceptor {
         try {
             return invocation.proceed();
         } finally {
+            // 正常返回和抛异常都记录耗时。两次 nanoTime 的差值单位为纳秒。
             trace.log("timer-end", System.nanoTime() - start);
         }
     }

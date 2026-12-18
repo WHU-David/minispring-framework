@@ -26,6 +26,7 @@ public final class ProxyFactory {
 
     public ProxyFactory(TraceSink trace) {
         Objects.requireNonNull(trace, "trace");
+        // 先进入日志层，再进入计时层。业务结束后按相反顺序退出。
         interceptors = List.of(new LoggingInterceptor(trace), new TimingInterceptor(trace));
     }
 
@@ -62,8 +63,10 @@ public final class ProxyFactory {
             };
         }
 
+        // 代理收到的是接口方法，@Monitored 标在对应的实现方法上。
         Method implementation = target.getClass().getMethod(method.getName(), method.getParameterTypes());
         List<MethodInterceptor> chain = isMonitored(implementation) ? interceptors : List.of();
+        // 每次调用都有自己的参数和拦截器位置，即使两次调用使用同一个代理。
         return new ReflectiveMethodInvocation(target, implementation, arguments, chain).proceed();
     }
 

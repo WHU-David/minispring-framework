@@ -19,6 +19,7 @@ public final class LoggingInterceptor implements MethodInterceptor {
         try {
             return invocation.proceed();
         } finally {
+            // 即使后续调用抛异常，已经进入的日志层也会记录退出。
             trace.log("log-exit");
         }
     }

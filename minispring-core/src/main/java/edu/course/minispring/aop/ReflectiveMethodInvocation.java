@@ -28,11 +28,13 @@ final class ReflectiveMethodInvocation implements MethodInvocation {
     @Override
     public Object proceed() throws Throwable {
         if (nextInterceptor < interceptors.size()) {
+            // 先移动索引，当前拦截器再调用 proceed() 时就会进入下一层。
             return interceptors.get(nextInterceptor++).intercept(this);
         }
         if (targetInvoked) {
             throw new IllegalStateException("Target already invoked: " + method);
         }
+        // 链走完后只允许调用一次真实方法，即使它随后抛出异常。
         targetInvoked = true;
         try {
             if (!method.canAccess(target)) {
@@ -40,6 +42,7 @@ final class ReflectiveMethodInvocation implements MethodInvocation {
             }
             return method.invoke(target, arguments);
         } catch (InvocationTargetException failure) {
+            // 反射会包装业务异常，这里把原始异常交还调用方。
             throw failure.getCause();
         }
     }
